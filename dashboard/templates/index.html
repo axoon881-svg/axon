@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Your businesses</h1>
+    <p class="muted">Each business gets its own team of AI agents. Agents only write drafts; you approve everything.</p>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ stats.businesses }}</span><span class="label">Businesses</span></div>
+  <div class="stat"><span class="num">{{ stats.agents }}</span><span class="label">Agents</span></div>
+  <div class="stat"><span class="num">{{ stats.runs_done }}</span><span class="label">Completed runs</span></div>
+  <div class="stat"><span class="num">{{ stats.files }}</span><span class="label">Files produced</span></div>
+  <a class="stat {{ 'attention' if pending_count }}" href="/approvals"><span class="num">{{ pending_count }}</span><span class="label">Drafts to approve</span></a>
+</div>
+
+{% if businesses %}
+<div class="cards">
+  {% for b in businesses %}
+  <a class="card" href="/business/{{ b.slug }}">
+    <div class="card-top"><span class="avatar">{{ b.name[:1] }}</span><h2>{{ b.name }}</h2></div>
+    <p class="muted">{{ b.description[:150] }}{% if b.description|length > 150 %}…{% endif %}</p>
+    <p class="meta">{{ b.agent_count }} agent{{ 's' if b.agent_count != 1 }}
+      {% if b.running_count %} · <span class="status running">{{ b.running_count }} working</span>{% endif %}</p>
+  </a>
+  {% endfor %}
+  <a class="card card-new" href="/new"><span class="plus">+</span><span>New business</span></a>
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>No businesses yet</h2>
+  <p class="muted">Describe a business and the factory will propose a team of agents for it.</p>
+  <a class="button" href="/new">+ New business</a>
+</div>
+{% endif %}
+
+<h2>Latest runs</h2>
+{% include "_runs.html" %}
+{% endblock %}

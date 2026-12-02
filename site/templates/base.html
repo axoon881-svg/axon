@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ c.brand }}: {{ L.tagline1 }} {{ L.tagline2 }}{% endblock %}</title>
+  <meta name="description" content="{{ L.meta_description }}">
+  {% if auto_refresh %}<meta http-equiv="refresh" content="6">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v={{ asset_v }}">
+  <meta name="theme-color" content="#010102">
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
+  <link rel="stylesheet" href="/static/motion.css?v={{ asset_v }}">
+  <link rel="stylesheet" href="/static/theme-h.css?v={{ asset_v }}">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div class="frieze" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark brand" href="/" aria-label="{{ c.brand }}"><span class="orb" aria-hidden="true"></span><span class="wordmark">{{ c.brand|lower }}</span></a>
+    {% block nav %}
+    <nav class="nav-links nav-pill">
+      <a href="/agents" class="{{ 'active' if path == '/agents' }}">{{ L.ui.nav_catalog }}</a>
+      <a href="/#services">{{ L.ui.nav_services }}</a>
+      <a href="/#compare">{{ L.ui.nav_compare }}</a>
+      <a href="/#how">{{ L.ui.nav_how }}</a>
+      <a href="/#pricing">{{ L.ui.nav_pricing }}</a>
+      <a href="/#faq">{{ L.ui.nav_faq }}</a>
+    </nav>
+    {% endblock %}
+    <div class="nav-cta">
+      <details class="lang-menu">
+        <summary aria-label="{{ L.ui.language }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>{{ 'KZ' if lang == 'kk' else lang|upper }}</span>
+          <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="lang-list" role="menu">
+          {% for code, label in languages.items() %}
+          <a role="menuitem" href="{{ path }}?lang={{ code }}" hreflang="{{ code }}" class="{{ 'on' if code == lang }}">
+            <span class="lang-code">{{ 'KZ' if code == 'kk' else code|upper }}</span>{{ label }}{% if code == lang %}<span class="lang-tick">✓</span>{% endif %}</a>
+          {% endfor %}
+        </div>
+      </details>
+      {% if me %}
+        <a class="btn btn-secondary" href="/app">{{ L.ui.my_agents }}</a>
+        <form method="post" action="/logout"><button class="btn btn-tertiary">{{ L.ui.log_out }}</button></form>
+      {% else %}
+        <a class="btn btn-tertiary" href="/login">{{ L.ui.log_in }}</a>
+        <a class="btn btn-primary" href="/signup">{{ L.ui.start_free }}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap footer">
+  <span class="mark brand"><span class="orb" aria-hidden="true"></span><span class="wordmark">{{ c.brand|lower }}</span></span>
+  <span>{{ L.ui.footer_1 }}</span>
+  <span>{{ L.ui.footer_2 }}</span>
+</footer>
+<script>
+  document.querySelectorAll("form[data-busy]").forEach(f => f.addEventListener("submit", () => {
+    const b = f.querySelector("button[type=submit]"); if (b) { b.disabled = true; b.textContent = f.dataset.busy; }
+    const n = f.querySelector(".busy-note"); if (n) n.hidden = false;
+  }));
+</script>
+<script src="/static/motion.js?v={{ asset_v }}" defer></script>
+</body>
+</html>

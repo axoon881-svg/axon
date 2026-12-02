@@ -1,0 +1,424 @@
+# O‘zbekcha (lotin yozuvi)
+meta_description: >-
+  Axon biznesingiz uchun sun’iy intellekt agentlari jamoasini tuzadi: mijoz topadi, ularga yozadi,
+  xaridorlarga javob beradi, postlarni rejalashtiradi. Faqat qoralamalar — qarorni siz qabul qilasiz.
+tagline1: "Siz uchun ishlaydigan"
+tagline2: "intellekt"
+
+ui:
+  nav_services: Xizmatlar
+  nav_compare: SI yoki xodim
+  nav_how: Qanday ishlaydi
+  nav_pricing: Narxlar
+  nav_faq: Savollar
+  my_agents: Mening agentlarim
+  log_out: Chiqish
+  log_in: Kirish
+  start_free: Bepul boshlash
+  footer_1: Kompyuteringizdagi SI agentlari · Faqat qoralamalar, qarorni siz qilasiz · Noutbukda ishlaydi
+  footer_2: "To‘lov: to‘lov tizimi ulanmaguncha sinov rejimida"
+  language: Til
+  pay_in_app: "{bank} ilovasini oching → To‘lovlar → Axon'ni toping → hisob raqamini kiriting <b>{id}</b> → {amount} to‘lang. Hisob avtomatik to‘langan bo‘ladi."
+  pay_with: "{p} orqali to‘lash"
+  pay_back_notice: "To‘lov tekshirilmoqda. To‘lov tizimi tasdiqlashi bilan hisob to‘langan bo‘ladi, odatda bir daqiqada."
+  why_eyebrow: "Nega oddiy ChatGPT emas"
+  why_h2: "ChatGPT sizga javob beradi. Axon siz uchun ishlaydi."
+  why_col_need: "Biznesga nima kerak"
+  why_col_gpt: "ChatGPT / Claude o‘zi"
+  why_1: "Mijozlarga Telegram’da javob berish"
+  why_1_gpt: "qo‘lda nusxalash"
+  why_1_ax: "bir bosishda bot"
+  why_2: "O‘zbek va qozoq tilidagi ovozli xabarlar"
+  why_2_gpt: "Telegram’ingizni eshitmaydi"
+  why_2_ax: "tushunadi va javob tayyorlaydi"
+  why_3: "Narxlaringiz va qoidalaringizni bilish"
+  why_3_gpt: "har safar qayta tushuntirish"
+  why_3_ax: "narxlarni bir marta yuklaysiz"
+  why_4: "Har kuni o‘zi ishlash"
+  why_4_gpt: "faqat siz so‘raganda"
+  why_4_ax: "9:00 da, hisobot 20:00 da"
+  why_5: "Prompt yozish"
+  why_5_gpt: "bilish kerak"
+  why_5_ax: "tayyor shablonlar, 5 daqiqa"
+  why_6: "Narx va yordam"
+  why_6_gpt: "karta bilan $20, inglizcha"
+  why_6_ax: "129 000 so‘mdan, sozlab beramiz"
+  auto_h: "Avtomatlashtirish"
+  auto_saved: "Saqlandi."
+  auto_save: "Saqlash"
+  auto_run_t: "Agentlar o‘zi ishlaydi"
+  auto_run_d: "Kundalik agentlar har kuni 9:00 da, haftalik agentlar dushanba kunlari 9:00 da ishga tushadi (Toshkent/Olmaota vaqti). Qoralamalar baribir sizni kutadi."
+  auto_rep_t: "Telegram’da kechki hisobot"
+  auto_rep_d: "Har kuni 20:00 da: agentlar nima qildi va sizni nima kutmoqda."
+  auto_rep_need_tg: "Quyidagi botni ulab, Start bosganingizdan keyin Telegram’ga 20:00 da keladi."
+  auto_daily: "Har kuni 9:00 da"
+  auto_weekly: "Dushanba kunlari 9:00 da"
+  auto_next: "keyingisi:"
+  auto_paused: "to‘xtatilgan"
+  kn_h: "Biznes haqida bilimlar"
+  kn_filled: "to‘ldirilgan"
+  kn_empty: "bo‘sh"
+  kn_sub: "Agentlarga haqiqiy narxlaringiz, javoblaringiz va qoidalaringizni bir marta ayting. Ular buni har bir javob va postda ishlatadi, bu yerda yo‘q narsani o‘ylab topmaydi."
+  kn_prices: "Mahsulotlar, xizmatlar va narxlar"
+  kn_prices_ph: "masalan, Osh — 35 000 so‘m\nShashlik — 18 000 so‘m\nNukus bo‘ylab yetkazish — 100 000 so‘mdan bepul"
+  kn_faq: "Ko‘p beriladigan savollar va javoblar"
+  kn_faq_ph: "S: Yetkazib berish bormi?\nJ: Ha, 10:00–22:00, Nukus bo‘ylab, taxminan 40 daqiqa."
+  kn_contacts: "Manzil, ish vaqti, aloqa"
+  kn_contacts_ph: "Nukus, Do‘stlik ko‘chasi 12. Har kuni 9:00–23:00. +998 90 000 00 00, @plovhouse"
+  kn_rules: "Qoidalar: to‘lov, qaytarish, muomala"
+  kn_rules_ph: "To‘lov: Click, Payme, naqd. Yetkazilgandan keyin qaytarish yo‘q. Xushmuomala, «Siz» deb gapirish."
+  kn_file: "Yoki narxlar faylini yuklang (.xlsx, .csv, .txt):"
+  kn_file_to: "Faylni qo‘shish"
+  kn_save: "Bilimlarni saqlash"
+  kn_saved: "Saqlandi. Agentlar va Telegram-bot endi shundan foydalanadi."
+  kn_bad_file: "Bu fayl o‘qilmaydi. 2 MB gacha .xlsx, .csv yoki .txt bo‘lsin."
+  tg_code: "Yoki Telegram ilovasida botni oching va ushbu kodni xabar qilib yuboring:"
+  tg_h: "Telegram-bot"
+  tg_sub: "O‘z botingizni ulang: mijozlar unga yozadi, agent javob tayyorlaydi, siz esa Telegram’da bir bosishda yuborasiz."
+  tg_token: "Bot tokeni"
+  tg_token_ph: "@BotFather bergan tokenni qo‘ying, masalan 7412345678:AAH…"
+  tg_connect: "Ulash"
+  tg_how: "Tokenni olish: Telegram’da @BotFather’ni oching → /newbot → nom va «bot» bilan tugaydigan manzil o‘ylang."
+  tg_bad_token: "Bu token ishlamadi. Uni @BotFather’dan to‘liq qayta nusxalang."
+  tg_on: "ulangan"
+  tg_link: "Oxirgi qadam: botingizni oching va Start bosing. Shundan so‘ng javob qoralamalari sizga o‘sha yerga keladi."
+  tg_open: "Botni ochish"
+  tg_owner_ok: "Qoralamalar Telegram’ga «Yuborish» va «O‘tkazish» tugmalari bilan keladi."
+  tg_stats: "Kutmoqda: {p} · mijozlarga yuborildi: {s}"
+  tg_disconnect: "Botni uzish"
+  packs_h1: "Biznesingizni tanlang"
+  packs_sub: "Bir bosishda tayyor jamoa: faqat nomi va shahri. Prompt yozish shart emas."
+  pack_agents: "{n} ta agent"
+  pack_busy: "Jamoa tuzilmoqda…"
+  pack_city: "Shahar"
+  pack_city_ph: "masalan, Nukus"
+  pack_btn: "Jamoani ishga tushirish →"
+  pack_or: "Yoki biznesingizni o‘z so‘zlaringiz bilan tasvirlang"
+  pack_done: "Jamoa tayyor: {n} ta agent yaratildi."
+  pack_limited: "Tarifingizga shablondagi {m} ta agentdan {n} tasi sig‘adi."
+  packs_eyebrow: "Tayyor shablonlar"
+  packs_h2: "5 daqiqada ishga tushiring. Promptsiz."
+  packs_land_sub: "Biznes turini tanlang va tayyor agentlar jamoasini oling. Siz faqat nomini yozasiz."
+  pack_land_btn: "5 daqiqada ishga tushirish"
+  setup_eyebrow: "Biz sozlab beramiz"
+  setup_h2: "Vaqtingiz yo‘qmi? Hammasini o‘zimiz sozlaymiz"
+  setup_sub: "Jamoamiz agentlarni sozlaydi, Telegram’ingizni ulaydi va ularni narxlaringiz hamda mahsulotlaringizga o‘rgatadi. Aloqada qolamiz."
+  setup_1: "Agentlar biznesingizga sozlangan"
+  setup_2: "Telegram-bot ulangan"
+  setup_3: "Narxlar va ko‘p savollar yuklangan"
+  setup_4: "Telegram’da 30 kun yordam"
+  setup_once: "bir marta"
+  setup_name: "Ismingiz"
+  setup_contact: "Telefon yoki Telegram"
+  setup_business: "Biznes (ixtiyoriy)"
+  setup_message: "Nima kerak? (ixtiyoriy)"
+  setup_btn: "Sozlashga buyurtma berish"
+  setup_ok: "Rahmat! Bir kun ichida bog‘lanamiz."
+  setup_invalid: "Ismingiz va telefon yoki @Telegram kiriting."
+  hs_min: "daq"
+  hero_kicker: "{n} ta agent · bitta jamoa"
+  hero_cta: "Jamoangizni tuzing"
+  fl_1_t: "Mijoz qidirish"
+  fl_1: "6 daqiqada 10 ta kompaniya topdi"
+  fl_2_t: "SI operator"
+  fl_2: "o‘zbekcha 3 ta javob tayyor"
+  fl_3_t: "Nexora’ga xat"
+  fl_3: "«Tasdiqlash»ingizni kutmoqda"
+  fl_4_t: "SMM reja"
+  fl_4: "haftalik 7 ta post tayyor"
+  hs_agents: "ta agent"
+  hs_langs: "ta til"
+  hs_leads: "10 ta lid uchun"
+  hs_save: "yollashga nisbatan"
+  demo_h: "Bu qanday ko‘rinadi"
+  hero_p1: "14 kun bepul, kartasiz"
+  hero_p2: "{n} ta tayyor agent"
+  hero_p3: "Sizsiz hech narsa yuborilmaydi"
+  save_badge: "{p}% tejash"
+  team_title: "4 kishilik jamoa"
+  ai_title: "Axon"
+  nav_catalog: "Agentlar"
+  catalog_h1: "{n} ta tayyor SI agenti"
+  catalog_sub: "Keraklisini tanlang. Har biri qoralama yozadi, qarorni siz qilasiz. «veb» belgili agentlar internetdan qidiradi."
+  catalog_search: "Agent qidirish…"
+  catalog_all: "Hammasi"
+  catalog_more: "Barcha {n} ta agent"
+  catalog_link: "Barcha {n} ta agentni ko‘rish →"
+  catalog_cta: "Bepul boshlab, agentlarni tanlash"
+  stat_agents: "ta tanlash uchun tayyor agent"
+  web: "veb"
+  cur_USD: "$"
+  cur_UZS: "so‘m"
+  cur_KZT: "₸"
+  currency: "Valyuta"
+  hero_chip: "Birinchi mijozlarni qabul qilyapmiz"
+  outcome_eyebrow: "Birinchi haftada nima olasiz"
+  outcome_h2: "Haqiqiy natija, yana bitta dastur o‘rganish emas"
+  outcome_1_t: "10+ tekshirilgan lid"
+  outcome_1: "Sizga mos kompaniyalar, e’lon qilingan aloqa ma’lumoti va sababi bilan. Birinchi mijoz 10 tasini taxminan 6 daqiqada oldi."
+  outcome_2_t: "Yuborishga tayyor xatlar"
+  outcome_2: "Har bir lidga shaxsiy birinchi xat va mijozlaringizga javoblar. Siz tasdiqlaysiz — keyin yuborasiz."
+  outcome_3_t: "Bir haftalik postlar"
+  outcome_3: "Instagram va Telegram uchun matn va foto g‘oyalari bilan yettita post — taxminan 5 daqiqada."
+  guarantee_eyebrow: "Bizning va’damiz"
+  guarantee_h3: "14 kunda foydali natija — bo‘lmasa birga sozlaymiz"
+  guarantee_text: "Sinov muddatida kamida 10 ta foydali lid yoki qoralama olmasangiz, siz bilan birga o‘tirib, hammasini bepul sozlab beramiz. Baribir foydasiz bo‘lsa, birinchi oyni to‘lamaysiz."
+  founding_eyebrow: "Birinchi mijozlar"
+  founding_h3: "Atigi {n} ta joy, narx umrbod qotiriladi"
+  founding_text: "Agentlar bizning kompyuterlarimizda ishlaydi, shuning uchun joy kam. Birinchi {n} ta mijoz biz bilan qolguncha bugungi narxni saqlaydi, sozlashda yordam va 15 daqiqalik qo‘ng‘iroq oladi."
+  founding_btn: "Joy olish"
+  beta: "beta"
+  beta_note: "O‘zbek va qozoq tilidagi qoralamalar beta versiyada: hozir rus va ingliz tillari eng kuchli."
+  open_gmail: "Nusxalab, Gmail ochish"
+
+  hero_eyebrow: Kichik biznes uchun SI agentlari fabrikasi
+  hero_lead: "Biznesingiz haqida bitta gap yozing, SI agentlari mijoz qidirib, ularga yozib, xaridorlarga javob bera boshlaydi. Har bir qoralamani siz tasdiqlaysiz."
+  cta_trial: 14 kun bepul sinab ko‘ring
+  see_how: Qanday ishlaydi
+  mock_you: Siz
+  mock_request: Nukusda qahvaxonam bor. Instagram postlari va mijozlar savollariga javob berishda yordam kerak.
+  mock_intro: "<i>Nukus Coffee</i> uchun tavsiya qiladigan jamoam:"
+  mock_pick1: "<b>SMM rejalashtiruvchi</b> · Instagram va Telegram uchun bir haftalik postlar va matnlar"
+  mock_pick2: "<b>SI operator</b> · mijozlarga RU / UZ / EN tillarida javob beradi"
+  mock_pick3: "<b>Bozor tahlilchisi</b> · yaqin atrofdagi qahvaxonalar nima taklif qilyapti, har hafta"
+  mock_button: Tasdiqlash va 2 ta agent yaratish
+  stat_languages: tilda mijozlarga javob
+  stat_247: siz uxlaganingizda ham agentlar ishlaydi
+
+  services_eyebrow: SI jamoangiz nima qiladi
+  services_h2: "Oltita asosiy vazifa va yana 150+ tayyor agent"
+  compare_eyebrow: SI jamoasi yoki xodim yollash
+  compare_h2: O‘sha vazifalar — ancha arzon
+  col_role: Lavozim
+  col_human: Xodim (misol)
+  col_ai: SI agenti
+  per_month: /oy
+  included: tarifga kiradi
+  total: Oyiga jami
+  total_human: 4 xodim, ish vaqti
+  total_ai: Business tarifi, to‘rtala rol
+  compare_note: >-
+    Xodimlar maoshi — kichik biznes uchun misol raqamlar; o‘zingiznikini site/content.yaml faylida ko‘rsating.
+    SI vaqti bepul lokal modellar o‘rnatilgan oddiy noutbukda o‘lchangan. Kichik lokal model tajribali mutaxassisdan
+    zaifroq, shuning uchun har bir qoralamani inson tekshiradi.
+
+  how_eyebrow: Qanday ishlaydi
+  how_h2: Bitta gapdan tayyor jamoagacha
+  how_1_t: Tasvirlang
+  how_1: Biznesingiz nima qilishini va qanday yordam kerakligini oddiy so‘zlar bilan yozing.
+  how_2_t: 3 ta savolga javob bering
+  how_2: Mijozlar, tillar, muomala uslubi. Fabrikaga boshqa hech narsa kerak emas.
+  how_3_t: Jamoani tasdiqlang
+  how_3: Fabrika agentlarni taklif qiladi va sababini tushuntiradi. Keraklisini belgilang — ungacha hech narsa yaratilmaydi.
+  how_4_t: Tekshiring va yuboring
+  how_4: Agentlar ishlab, qoralamalar qoldiradi. Siz tasdiqlab, o‘z Gmail yoki Instagram’ingizdan yuborasiz.
+
+  offline_eyebrow: Internetsiz ham ishlaydi
+  offline_h3: Oddiy noutbukda ishga tushadi
+  offline_text: >-
+    Bepul lokal SI modellari (Ollama) to‘g‘ridan-to‘g‘ri kompyuteringizda ishlaydi. SI uchun oylik to‘lov yo‘q,
+    mijozlaringiz ma’lumotlari kompyuterdan chiqmaydi. Eng yuqori sifat kerakmi? Bitta sozlama bilan Claude’ga o‘ting.
+  safe_eyebrow: Boshidanoq xavfsiz
+  safe_h3: Sizsiz hech narsa yuborilmaydi
+  safe_text: >-
+    Agentlar faqat qoralama yoza oladi: yuborish va to‘lov ularning kodida umuman yo‘q. O‘ylab topilgan telefon va
+    havolalar avtomatik o‘chiriladi, har bir qadam jurnalga yoziladi.
+  case_eyebrow: Birinchi mijoz
+
+  pricing_eyebrow: Narxlar
+  pricing_h2: Oddiy oylik tariflar
+  pricing_sub: 14 kun bepul boshlang. Karta kerak emas.
+  per_month_long: /oy
+  most_popular: Eng ommabop
+  choose: Tanlash
+  faq_eyebrow: Savollar
+  faq_h2: Ko‘p beriladigan savollar
+  cta_h2: SI jamoangizni bugun tuzing
+  cta_sub: Biznesingizni tasvirlang — bir necha daqiqada agentlar oling.
+
+  signup_title: Akkaunt yaratish
+  signup_plan: "Siz <b>{plan}</b> tarifini tanladingiz. To‘lovni keyingi sahifada tasdiqlaysiz."
+  signup_trial: 14 kun bepul boshlang. Karta kerak emas.
+  f_your_name: Ismingiz
+  f_company: Kompaniya
+  optional: ixtiyoriy
+  f_email: Email
+  f_password: Parol
+  password_hint: kamida 8 ta belgi
+  create_account: Akkaunt yaratish
+  have_account: Akkauntingiz bormi?
+  login_title: Kirish
+  new_here: Bu yerda birinchi marta?
+  create_account_link: Akkaunt yaratish
+
+  nav_my_businesses: Mening bizneslarim
+  nav_new_agents: + Yangi agentlar
+  nav_billing: To‘lov
+  strip_plan: "<b>{plan}</b> tarifi · agentlar: {agents} / {max_agents} · bizneslar: {businesses} / {max_businesses}"
+  strip_plan_unlimited: "<b>{plan}</b> tarifi · agentlar: {agents} · bizneslar: {businesses} / {max_businesses}"
+  strip_trial_ends: "· sinov muddati {date} gacha"
+  upgrade: Tarifni oshirish
+  strip_pending: Tarifingiz to‘lovni kutmoqda.
+  strip_overdue: Oxirgi hisobning muddati o‘tib ketdi.
+  strip_ended: Sinov muddati tugadi.
+  strip_paused: Ungacha agentlar to‘xtatilgan.
+  go_billing: To‘lovga o‘tish
+
+  welcome: "Assalomu alaykum, {name}"
+  my_businesses_h1: Mening bizneslarim
+  new_agents_btn: + Yangi agentlar
+  pending_notice: "Qaroringizni kutayotgan qoralamalar: <b>{n}</b>."
+  agents_count: "agentlar: {n}"
+  empty_h2: Birinchi SI jamoangizni tuzaylik
+  empty_text: Biznesingizni va qanday yordam kerakligini tasvirlang. Fabrika agentlarni tavsiya qiladi.
+  empty_btn: Biznesimni tasvirlash
+
+  step_describe: Tavsif
+  step_questions: Savollar
+  step_approve: Tasdiqlash
+  new_h1: Sizga qanday yordam kerak?
+  new_sub: Oddiy so‘zlar bilan, istalgan tilda yozavering.
+  f_business_name: Biznes nomi
+  f_business_name_ph: masalan, Nukus Coffee
+  f_description: Biznesingiz nima bilan shug‘ullanadi?
+  f_description_ph: "masalan, Nukusdagi qahvaxona, Qoraqalpog‘iston: qahva, choy va pishiriqlar."
+  f_request: Qanday agentlar va nima uchun kerak?
+  f_request_ph: >-
+    masalan, Har hafta Instagram postlarini rejalashtirish va mijozlar savollariga javob berish. Keyinroq —
+    uchrashuvlar uchun qahva buyurtma qilishi mumkin bo‘lgan yaqin ofislarni topish.
+  next: Keyingisi →
+  busy_questions: Savollar tayyorlanmoqda…
+  busy_note: SI o‘ylamoqda. Noutbukda bu bir daqiqagacha davom etishi mumkin.
+  questions_h1: "{name} haqida bir nechta savol"
+  questions_sub: Qisqa javob yetarli. Istalgan savolni o‘tkazib yuborishingiz mumkin.
+  your_answer: Javobingiz
+  recommend_btn: Agentlarni tanlash →
+  busy_choosing: Sizga mos agentlarni tanlayapmiz…
+  review_h1: Sizga tavsiya etilgan SI jamoasi
+  review_sub: Tavsiya etilgan agentlar belgilangan. Siz tasdiqlamaguningizcha hech narsa yaratilmaydi.
+  room_left: "{plan} tarifingizga yana <b>{n}</b> ta agent qo‘shish mumkin."
+  why: "Nega:"
+  produces: "Natija:"
+  approve_btn: ✓ Tasdiqlash va agentlarni yaratish
+
+  add_agents: + Agent qo‘shish
+  agents_h: Agentlar
+  last_run: "Oxirgi ishga tushirish:"
+  not_run: Hali ishga tushirilmagan.
+  run_now: ▶ Ishga tushirish
+  stop: ■ To‘xtatish
+  working: Ishlamoqda… sahifa o‘zi yangilanadi.
+  drafts_h: Sizni kutayotgan qoralamalar
+  drafts_hint: Qoralamani tasdiqlang, nusxa oling va o‘z Gmail yoki Instagram’ingizdan yuboring. Hech narsa avtomatik yuborilmaydi.
+  to: "Kimga:"
+  approve: Tasdiqlash
+  reject: Rad etish
+  copy_text: Matnni nusxalash
+  copied: Nusxalandi
+  by: agent
+  no_drafts: Kutayotgan qoralama yo‘q.
+  files_h: Fayllar
+  no_files: Hisobotlar, lidlar jadvali va post rejalari shu yerda paydo bo‘ladi.
+  no_agents: Hozircha agent yo‘q.
+  add_some: Qo‘shish
+
+  billing_h1: To‘lov
+  paid_notice: To‘lov yozib olindi (sinov rejimi). Tarifingiz faol.
+  to_pay: To‘lash uchun
+  invoice: Hisob
+  due: to‘lov muddati
+  pay_now: Hozir to‘lash (sinov rejimi)
+  bank_transfer: Bank o‘tkazmasi orqali to‘lash
+  bank_text: "{amount} summani <code>INV-{id}</code> izohi bilan o‘tkazing. To‘lov tasdiqlanganda tarif yoqiladi. (Bank rekvizitlarini egasi qo‘shadi.)"
+  test_note: >-
+    Sinov rejimi: «Hozir to‘lash» tugmasi demo-to‘lovni yozadi, pul yechilmaydi. Karta orqali to‘lov (Payme, Click
+    yoki Stripe) keyinroq ulanadi.
+  plans_h: Tariflar
+  your_plan: Sizning tarifingiz
+  switch_to: O‘tish
+  history: Tarix
+  col_invoice: Hisob
+  col_description: Tavsif
+  col_amount: Summa
+  col_status: Holat
+  col_due: Muddat
+  no_invoices: Hozircha hisob yo‘q.
+  on_trial: Hozir sizda bepul sinov muddati.
+
+status:
+  stopped: to‘xtatilgan
+  starting: ishga tushmoqda
+  running: ishlamoqda
+  stopping: to‘xtamoqda
+  done: tayyor
+  failed: xato
+  paid: to‘langan
+  unpaid: to‘lanmagan
+  void: bekor qilingan
+  active: faol
+  trialing: sinov
+  pending_payment: to‘lov kutilmoqda
+  past_due: muddati o‘tgan
+  daily: har kuni
+  weekly: har hafta
+  manual: qo‘lda
+
+errors:
+  name_required: Ismingizni kiriting.
+  email_invalid: To‘g‘ri email kiriting.
+  password_short: Parol kamida 8 ta belgidan iborat bo‘lishi kerak.
+  email_exists: Bu email bilan akkaunt mavjud. Kiring.
+  wrong_login: Email yoki parol noto‘g‘ri.
+  fill_all: Uchala maydonni to‘ldiring.
+  name_taken: Bu nom band. Shahringizni qo‘shing, masalan «Nukus Coffee Center».
+  no_room_business: Tarifingizda yana bitta biznes uchun joy yo‘q. «To‘lov» bo‘limida tarifni oshiring.
+  tick_one: Kamida bitta agentni belgilang.
+  not_active: Obuna faol emas. Agent yaratish uchun «To‘lov» bo‘limida tarif tanlang.
+  plan_limit: "{plan} tarifi yana {n} ta agent qo‘shishga ruxsat beradi. Belgilarni olib tashlang yoki tarifni oshiring."
+
+services:
+  find: {title: Mijoz topish, agent: Lid qidiruvchi, text: "Sizga kerakli kompaniyalarni internetdan qidirib, nomi, sayti, e’lon qilingan aloqa ma’lumoti va nega mos ekanini saqlaydi."}
+  write: {title: Kompaniyalarga xat, agent: Xat yozuvchi, text: "Har bir lidga o‘z tilida shaxsiy birinchi xat — tasdiqlaganingizdan so‘ng Gmail yoki Instagram’dan yuborishga tayyor."}
+  operator: {title: SI operator, agent: SI operator, text: "Mijozlarga ingliz, rus, turk va o‘zbek tillarida javob beradi. Narxlarni o‘ylab topmaydi; kerak bo‘lsa qo‘ng‘iroq taklif qiladi."}
+  smm: {title: SMM, agent: SMM rejalashtiruvchi, text: "Har hafta Instagram va Telegram uchun matn, heshteg va foto g‘oyalari bilan postlar rejasi."}
+  crm: {title: CRM jadvali, agent: Ichiga o‘rnatilgan, text: "Barcha lidlar, xatlar va javoblar bitta jadvalda va to‘liq harakatlar jurnalida. Hech narsa yo‘qolmaydi."}
+  research: {title: Bozor tahlili, agent: Bozor tahlilchisi, text: "Trendlar, raqobatchilar takliflari va narxlari bo‘yicha haftalik sharh, har bir faktga manba havolasi."}
+
+compare:
+  smm: {role: SMM menejer, human: "Haftalik kontent-rejaga yarim kun ketadi; faqat ish vaqtida", ai: "Matnlari bilan 7 kunlik reja taxminan 5 daqiqada, har hafta"}
+  sales: {role: Mijoz qidiruvchi menejer, human: "Taxminan 10 ta tekshirilgan lidga butun ish kuni ketadi", ai: "Aloqa ma’lumotlari bilan 10 ta tekshirilgan lid taxminan 6 daqiqada"}
+  operator: {role: Qo‘llab-quvvatlash operatori, human: "Ish vaqti, odatda 1–2 til, javob bir necha soatda", ai: "4 tilda javob qoralamalari taxminan bir daqiqada, istalgan vaqtda"}
+  crm: {role: CRM administratori, human: "Mijozlar jadvalini qo‘lda yangilaydi", ai: "Har bir lid va xat avtomatik saqlanadi, to‘liq jurnal bilan"}
+
+case_text: Turkiya, O‘zbekiston, Qozog‘iston va BAAdagi kichik va o‘rta biznes, ta’lim va ko‘chmas mulk sohasiga xizmat ko‘rsatuvchi xalqaro konsalting kompaniyasi.
+case_stats:
+  leads: ta tekshirilgan lid taxminan 6 daqiqada
+  languages: tilda javob (EN, RU, TR, UZ)
+  drafts: ta qoralama inson qarorini kutmoqda
+  sent: ta xat tasdiqlanmasdan yuborilgan
+
+faq:
+  send: {q: "Agentlar xatni o‘zlari yuboradimi?", a: "Yo‘q. Har bir xat — qoralama. Siz o‘qib, tasdiqlaysiz va o‘z Gmail yoki Instagram’ingizdan yuborasiz. Ilovaning o‘zidan yuborish rejada bor, lekin u ham sizning tasdig‘ingizni talab qiladi."}
+  offline: {q: "Internetsiz va pullik SI’siz ishlaydimi?", a: "Ha. Hammasi noutbukingizda Ollama orqali bepul lokal modellar bilan ishlaydi. Internetdan qidiradigan agentlarga internet faqat o‘sha qadam uchun kerak. Sifatni oshirish uchun bitta sozlama bilan Claude’ga o‘tish mumkin."}
+  languages: {q: "Qaysi tillar bor?", a: "Mijozlarga javob ingliz, rus, turk va o‘zbek (lotin yoki kirill) tillarida, til avtomatik aniqlanadi. Sayt ingliz, rus, qozoq va o‘zbek tillarida."}
+  cancel: {q: "Obunani bekor qilsa bo‘ladimi?", a: "Ha, tariflar oylik. Agentlaringiz, lidlaringiz va qoralamalaringiz akkauntda qoladi."}
+  privacy: {q: "Ma’lumotlarim xavfsizmi?", a: "Ma’lumotlar fabrika ishlaydigan kompyuterda saqlanadi. Boshqa mijozlarga hech narsa berilmaydi."}
+
+plans:
+  trial: {name: Sinov, blurb: 14 kun bepul, features: ["1 ta biznes", "2 tagacha agent", "Faqat qoralamalar, qarorni siz qilasiz"]}
+  starter: {name: Starter, blurb: Bitta kichik biznes uchun, features: ["1 ta biznes", "3 tagacha agent", "Lid qidirish, mijozlarga javob, xat qoralamalari", "Email orqali yordam"]}
+  business: {name: Business, blurb: O‘sib borayotgan jamoa uchun, features: ["3 tagacha biznes", "6 tagacha agent", "Barcha agentlar, SMM va bozor tahlili bilan", "4 til: EN, RU, TR, UZ", "Ustuvor yordam"]}
+  pro: {name: Pro, blurb: Agentliklar va tarmoqlar uchun, features: ["10 tagacha biznes", "Cheksiz agentlar", "Maxsus agentlar va shablonlar", "Ulash bo‘yicha qo‘ng‘iroq"]}
+
+agents:
+  lead-finder: {name: Lid qidiruvchi, role: "Internetdan potentsial mijoz yoki hamkorlarni topib, kimligi, qanday bog‘lanish mumkinligi va nega mosligini saqlaydi.", outputs: "Lidlar jadvali (nomi, sayti, mamlakati, sohasi, aloqasi, sababi)"}
+  outreach-writer: {name: Xat yozuvchi, role: "Har bir lidga shaxsiy birinchi xat yozadi — tasdiqlaganingizdan so‘ng Gmail yoki Instagram’dan yuborishga tayyor.", outputs: "Tasdiqlash uchun xat qoralamalari + har bir lidga bir sahifalik taklif"}
+  ai-operator: {name: SI operator, role: "Mijozlar savollariga ingliz, rus, turk yoki o‘zbek tilida siz tasdiqlaydigan qoralama shaklida javob beradi.", outputs: "Har bir xatga mijoz tilidagi javob qoralamasi"}
+  smm-planner: {name: SMM rejalashtiruvchi, role: "Instagram va Telegram uchun tayyor matn, heshteg va foto g‘oyalari bilan bir haftalik postlarni rejalashtiradi.", outputs: "7 kunlik post rejasi"}
+  market-researcher: {name: Bozor tahlilchisi, role: "Har hafta bozor trendlari, raqobatchilar takliflari va narxlarini manbalari bilan to‘playdi.", outputs: "Manba havolalari bilan haftalik hisobot"}
+
+fallback_questions:
+  - Mijozlaringiz kimlar va qaysi shahar yoki mamlakatda?
+  - Mijozlaringiz qaysi tillarda yozadi?
+  - Xatlar uslubi qanday bo‘lishi kerak (samimiy, rasmiy...)?
+

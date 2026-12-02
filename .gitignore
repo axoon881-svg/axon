@@ -1,0 +1,15 @@
+# secrets and local settings
+.env
+.claude/settings.local.json
+.claude/launch.json
+
+# databases, client businesses (real customer data), generated files
+data/
+businesses/
+*.db
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

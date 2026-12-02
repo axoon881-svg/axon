@@ -1,0 +1,10 @@
+.venv
+.env
+data
+businesses
+tests
+founder
+**/__pycache__
+*.db
+*.log
+.git

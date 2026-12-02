@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Action log · Agent Factory{% endblock %}
+{% block content %}
+<h1>Action log</h1>
+<p class="muted">Everything the factory, agents and you have done, newest first (last 300).</p>
+<table class="log">
+  <thead><tr><th>Time (UTC)</th><th>Who</th><th>Action</th><th>Details</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td class="muted">{{ r.ts[:19].replace('T', ' ') }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td class="detail">{{ r.detail[:300] }}</td></tr>
+  {% else %}
+    <tr><td colspan="4" class="empty">Nothing logged yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

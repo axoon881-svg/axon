@@ -1,0 +1,66 @@
+# Agent types the factory can build for any business. Each one has a guided workflow that works on
+# small local models. The factory (LLM + keywords) picks the ones that fit a client's request.
+agents:
+  - key: lead-finder
+    name: Lead Finder
+    role: Finds potential customers or partners online and saves who they are, how to reach them and why they fit.
+    schedule: daily
+    workflow: lead_finder
+    tools: [web_search, web_read, read_files, spreadsheet_export]
+    outputs: outputs/lead-finder/leads.xlsx (name, website, country, industry, contact, source, reason)
+    keywords: [lead, client, customer, prospect, sales, b2b, find, partner, клиент, лид, mijoz, müşteri]
+    instructions: >-
+      Find businesses or organisations that match the owner's target customers. Open each website, take only
+      published contact details, and write one concrete reason each one fits. Never invent contacts.
+
+  - key: outreach-writer
+    name: Outreach Writer
+    role: Writes a personal first message for each lead, ready to send from Gmail or Instagram after your approval.
+    schedule: daily
+    workflow: proposal_writer
+    max_leads_per_run: 5
+    tools: [read_files, web_read, email_draft, save_document]
+    outputs: message drafts in Approvals + a one-page offer per lead
+    keywords: [outreach, email, gmail, instagram, message, write, proposal, offer, cold, хат, письмо, рассылка, xat]
+    instructions: >-
+      For each new lead, read their website and write a short, personal message in their language with one specific
+      detail, plus a one-page offer. Drafts only: the owner approves and sends.
+
+  - key: ai-operator
+    name: AI Operator
+    role: Answers customer questions in English, Russian, Turkish or Uzbek, as drafts you approve.
+    schedule: manual
+    workflow: inbox_assistant
+    ollama_model: gemma3:4b
+    tools: [inbox, read_files, email_draft]
+    outputs: one reply draft per incoming message, in the customer's language
+    keywords: [operator, support, inbox, reply, answer, questions, customer service, chat, оператор, ответ, javob, operatör]
+    instructions: >-
+      Read each incoming customer message and draft a polite reply in the same language. Never invent prices,
+      addresses or phone numbers; suggest a call when a person must confirm.
+
+  - key: smm-planner
+    name: SMM Planner
+    role: Plans a week of Instagram and Telegram posts with ready-to-copy captions, hashtags and photo ideas.
+    schedule: weekly
+    workflow: smm_planner
+    ollama_model: gemma3:4b
+    tools: [save_document]
+    outputs: documents/smm-plan-<date>.md (7 days of posts)
+    keywords: [smm, social, instagram, telegram, post, content, marketing, reels, контент, пост, ijtimoiy, sosyal]
+    instructions: >-
+      Write a 7-day plan of posts for Instagram and Telegram in the customers' language, mixing product, behind the
+      scenes, stories, offers and tips. Nothing is posted automatically.
+
+  - key: market-researcher
+    name: Market Researcher
+    role: Every week, summarises market trends, competitor offers and prices, with sources.
+    schedule: weekly
+    workflow: market_researcher
+    pages_to_read: 6
+    tools: [web_search, web_read, read_files, save_document]
+    outputs: documents/weekly-report-<date>.md
+    keywords: [market, research, competitor, trend, price, analysis, конкурент, рынок, raqobat, rakip]
+    instructions: >-
+      Search for this week's trends and competitor offers, read the best sources, and write a short report where every
+      claim has a source link.

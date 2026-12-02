@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Questions · New business{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / New business</p>
+<ol class="steps"><li class="done">Describe</li><li class="current">Questions</li><li>Approve agents</li></ol>
+<h1>A few questions about {{ form.name }}</h1>
+<p class="muted">Short answers are enough. Leave any blank to skip it.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/new/design" class="form" data-busy="Designing the team…">
+  <input type="hidden" name="name" value="{{ form.name }}">
+  <input type="hidden" name="description" value="{{ form.description }}">
+  <input type="hidden" name="goals" value="{{ form.goals }}">
+  {% for q in questions %}
+  <label>{{ loop.index }}. {{ q }}
+    <input type="hidden" name="question" value="{{ q }}">
+    <input name="answer" placeholder="Your answer">
+  </label>
+  {% else %}
+  <p class="muted">No questions needed.</p>
+  {% endfor %}
+  <button type="submit">Next: propose agents →</button>
+  <p class="busy-note muted small" hidden>Designing the agent team. With a local model this can take a minute or two.</p>
+</form>
+{% endblock %}

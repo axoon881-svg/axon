@@ -1,0 +1,424 @@
+# English: the source text. Other languages fall back to these strings for any missing key.
+meta_description: >-
+  Axon builds a team of AI agents for your business: find clients, write to them, answer customers,
+  plan posts. Drafts only; you approve.
+tagline1: "Intelligence that"
+tagline2: "works for you"
+
+ui:
+  nav_services: Services
+  nav_compare: AI vs hiring
+  nav_how: How it works
+  nav_pricing: Pricing
+  nav_faq: FAQ
+  my_agents: My agents
+  log_out: Log out
+  log_in: Log in
+  start_free: Start free
+  footer_1: Local-first AI agents · Drafts only, you approve · Runs on your laptop
+  footer_2: "Payments: test mode until a provider is connected"
+  language: Language
+  pay_in_app: "Open the {bank} app → Payments → find Axon → enter account number <b>{id}</b> → pay {amount}. The invoice turns paid automatically."
+  pay_with: "Pay with {p}"
+  pay_back_notice: "Payment is being checked. The invoice turns paid as soon as the provider confirms it, usually within a minute."
+  why_eyebrow: "Why not just ChatGPT"
+  why_h2: "ChatGPT answers you. Axon works for you."
+  why_col_need: "What a business needs"
+  why_col_gpt: "ChatGPT / Claude on their own"
+  why_1: "Answer customers in Telegram"
+  why_1_gpt: "copy and paste by hand"
+  why_1_ax: "a bot in one click"
+  why_2: "Voice messages in Uzbek and Kazakh"
+  why_2_gpt: "can't hear your Telegram"
+  why_2_ax: "understands and drafts a reply"
+  why_3: "Know your prices and rules"
+  why_3_gpt: "explain again every time"
+  why_3_ax: "upload your price list once"
+  why_4: "Work every day by itself"
+  why_4_gpt: "only when you ask"
+  why_4_ax: "at 9:00, report at 20:00"
+  why_5: "Writing prompts"
+  why_5_gpt: "you need to know how"
+  why_5_ax: "ready templates, 5 minutes"
+  why_6: "Price and support"
+  why_6_gpt: "$20 by card, in English"
+  why_6_ax: "from 129 000 so‘m, we set it up for you"
+  auto_h: "Automation"
+  auto_saved: "Saved."
+  auto_save: "Save"
+  auto_run_t: "Agents work by themselves"
+  auto_run_d: "Daily agents run every day at 9:00, weekly ones on Mondays at 9:00 (Tashkent/Almaty time). Drafts still wait for you."
+  auto_rep_t: "Evening report in Telegram"
+  auto_rep_d: "Every day at 20:00: what the agents did and what waits for you."
+  auto_rep_need_tg: "Comes to your Telegram at 20:00 once the bot below is connected and you pressed Start."
+  auto_daily: "Every day at 9:00"
+  auto_weekly: "Mondays at 9:00"
+  auto_next: "next:"
+  auto_paused: "paused"
+  kn_h: "Business knowledge"
+  kn_filled: "filled in"
+  kn_empty: "empty"
+  kn_sub: "Tell the agents your real prices, answers and rules once. They use them in every reply and post, and never guess what isn't here."
+  kn_prices: "Products, services and prices"
+  kn_prices_ph: "e.g. Plov — 35 000 so‘m\nShashlik — 18 000 so‘m\nDelivery in Nukus — free from 100 000 so‘m"
+  kn_faq: "Frequent questions and answers"
+  kn_faq_ph: "Q: Do you deliver?\nA: Yes, 10:00–22:00 in Nukus, about 40 minutes."
+  kn_contacts: "Address, hours, contacts"
+  kn_contacts_ph: "Nukus, Doslik street 12. Every day 9:00–23:00. +998 90 000 00 00, @plovhouse"
+  kn_rules: "Rules: payment, returns, tone"
+  kn_rules_ph: "Payment: Click, Payme, cash. No refunds after delivery. Speak politely, use «Siz»."
+  kn_file: "Or upload a price list (.xlsx, .csv, .txt):"
+  kn_file_to: "Add the file to"
+  kn_save: "Save knowledge"
+  kn_saved: "Saved. Agents and the Telegram bot will use it from now on."
+  kn_bad_file: "This file can't be read. Use .xlsx, .csv or .txt up to 2 MB."
+  tg_code: "Or open the bot in the Telegram app and send it this code as a message:"
+  tg_h: "Telegram bot"
+  tg_sub: "Connect your own bot: customers write to it, the agent drafts a reply, and you send it with one tap in Telegram."
+  tg_token: "Bot token"
+  tg_token_ph: "Paste the token from @BotFather, e.g. 7412345678:AAH…"
+  tg_connect: "Connect"
+  tg_how: "How to get a token: open @BotFather in Telegram → /newbot → choose a name and an address ending in «bot»."
+  tg_bad_token: "This token didn't work. Copy it again from @BotFather, the whole line."
+  tg_on: "connected"
+  tg_link: "Last step: open your bot and tap Start. Reply drafts will then come to you there."
+  tg_open: "Open the bot"
+  tg_owner_ok: "Drafts come to you in Telegram with «Send» and «Skip» buttons."
+  tg_stats: "Waiting: {p} · sent to customers: {s}"
+  tg_disconnect: "Disconnect the bot"
+  packs_h1: "Pick your business"
+  packs_sub: "A ready team in one click: just the name and the city. No prompts to write."
+  pack_agents: "{n} agents"
+  pack_busy: "Building your team…"
+  pack_city: "City"
+  pack_city_ph: "e.g. Nukus"
+  pack_btn: "Launch the team →"
+  pack_or: "Or describe your business in your own words"
+  pack_done: "Your team is ready: {n} agents created."
+  pack_limited: "Your plan holds {n} of the template's {m} agents."
+  packs_eyebrow: "Ready templates"
+  packs_h2: "Launch in 5 minutes. No prompts."
+  packs_land_sub: "Pick your type of business and get a ready team of agents. You only type the name."
+  pack_land_btn: "Launch in 5 minutes"
+  setup_eyebrow: "Set up for you"
+  setup_h2: "Too busy? We set everything up for you"
+  setup_sub: "Our team sets up your agents, connects your Telegram and teaches them your prices and products. Then we stay in touch."
+  setup_1: "Agents set up for your business"
+  setup_2: "Telegram bot connected"
+  setup_3: "Your price list and FAQ loaded"
+  setup_4: "30 days of support in Telegram"
+  setup_once: "one-time"
+  setup_name: "Your name"
+  setup_contact: "Phone or Telegram"
+  setup_business: "Business (optional)"
+  setup_message: "What do you need? (optional)"
+  setup_btn: "Request setup"
+  setup_ok: "Thank you! We will contact you within a day."
+  setup_invalid: "Please enter your name and a phone number or @Telegram."
+  hs_min: "min"
+  hero_kicker: "{n} agents · one team"
+  hero_cta: "Build your team"
+  fl_1_t: "Lead Finder"
+  fl_1: "found 10 companies in 6 min"
+  fl_2_t: "AI Operator"
+  fl_2: "3 replies in Uzbek ready"
+  fl_3_t: "Letter to Nexora"
+  fl_3: "waiting for your «Approve»"
+  fl_4_t: "SMM plan"
+  fl_4: "7 posts for the week ready"
+  hs_agents: "agents"
+  hs_langs: "languages"
+  hs_leads: "for 10 leads"
+  hs_save: "vs hiring"
+  demo_h: "See it in action"
+  hero_p1: "14 days free, no card"
+  hero_p2: "{n} ready agents"
+  hero_p3: "Nothing is sent without you"
+  save_badge: "Save {p}%"
+  team_title: "A team of 4 people"
+  ai_title: "Axon"
+  nav_catalog: "Agents"
+  catalog_h1: "{n} ready AI agents"
+  catalog_sub: "Pick the ones you need. Each one drafts, you approve. Agents marked «web» search the internet."
+  catalog_search: "Search agents…"
+  catalog_all: "All"
+  catalog_more: "All {n} agents"
+  catalog_link: "See all {n} agents →"
+  catalog_cta: "Start free and choose your agents"
+  stat_agents: "ready agents to choose from"
+  web: "web"
+  cur_USD: "$"
+  cur_UZS: "so‘m"
+  cur_KZT: "₸"
+  currency: "Currency"
+  hero_chip: "Now taking founding clients"
+  outcome_eyebrow: "What you get in your first week"
+  outcome_h2: "Real results, not another tool to learn"
+  outcome_1_t: "10+ verified leads"
+  outcome_1: "Businesses that fit you, with a published contact and a reason. Our first client got 10 in about 6 minutes."
+  outcome_2_t: "Messages ready to send"
+  outcome_2: "A personal first message for every lead, plus replies to your customers. You approve, then send."
+  outcome_3_t: "A week of posts"
+  outcome_3: "Seven Instagram and Telegram posts with captions and photo ideas, in about 5 minutes."
+  guarantee_eyebrow: "Our promise"
+  guarantee_h3: "Usable results in 14 days, or we set it up with you"
+  guarantee_text: "If your trial doesn't give you at least 10 usable leads or drafts, we sit down with you and set it up personally, free. Still not useful? You don't pay the first month."
+  founding_eyebrow: "Founding clients"
+  founding_h3: "Only {n} places, price locked for life"
+  founding_text: "Agents run on our own machines, so capacity is limited. The first {n} clients keep today's price for as long as they stay, and get setup help and a 15-minute onboarding call."
+  founding_btn: "Claim a founding place"
+  beta: "beta"
+  beta_note: "Uzbek and Kazakh drafts are in beta: Russian and English are strongest today."
+  open_gmail: "Copy & open Gmail"
+
+  hero_eyebrow: AI agent factory for small businesses
+  hero_lead: "One sentence about your business, and AI agents start finding clients, writing to them and answering customers. You approve every draft."
+  cta_trial: Start your free 14-day trial
+  see_how: See how it works
+  mock_you: You
+  mock_request: I run a coffee shop in Nukus. I need help with Instagram posts and answering customer questions.
+  mock_intro: "Here's the team I recommend for <i>Nukus Coffee</i>:"
+  mock_pick1: "<b>SMM Planner</b> · a week of Instagram & Telegram posts with captions"
+  mock_pick2: "<b>AI Operator</b> · replies to customers in RU / UZ / EN"
+  mock_pick3: "<b>Market Researcher</b> · what nearby cafés offer, weekly"
+  mock_button: Approve and create 2 agents
+  stat_languages: languages for customer replies
+  stat_247: agents work while you sleep
+
+  services_eyebrow: What your AI team does
+  services_h2: "Six core jobs, and 150+ more agents ready"
+  compare_eyebrow: AI team vs hiring
+  compare_h2: The same jobs, at a fraction of the cost
+  col_role: Role
+  col_human: A person (example)
+  col_ai: An AI agent
+  per_month: /mo
+  included: included
+  total: Total per month
+  total_human: 4 people, office hours
+  total_ai: Business plan, all four roles
+  compare_note: >-
+    Human costs are example figures for a small business; set your own in site/content.yaml. AI times were measured
+    on an ordinary laptop with free local models. A small local model is less skilled than an experienced specialist,
+    so a person reviews every draft before it goes out.
+
+  how_eyebrow: How it works
+  how_h2: From one sentence to a working team
+  how_1_t: Describe
+  how_1: Write what your business does and what help you need, in plain words.
+  how_2_t: Answer 3 questions
+  how_2: Customers, languages, tone. That's all the factory needs.
+  how_3_t: Approve the team
+  how_3: The factory recommends agents and says why. Tick what you want; nothing is built before that.
+  how_4_t: Review & send
+  how_4: Agents work and leave drafts. You approve, then send from your Gmail or Instagram.
+
+  offline_eyebrow: Works offline
+  offline_h3: Runs on a normal laptop
+  offline_text: >-
+    Free local AI models (Ollama) do the work on your own computer. No monthly AI bills, and your customers' data
+    never leaves your machine. Want top quality? Switch to Claude with one setting.
+  safe_eyebrow: Safe by design
+  safe_h3: Nothing goes out without you
+  safe_text: >-
+    Agents can only write drafts: sending and payments don't exist in their code. Invented phone numbers or links
+    are removed automatically, and every step is logged.
+  case_eyebrow: First client
+
+  pricing_eyebrow: Pricing
+  pricing_h2: Simple monthly plans
+  pricing_sub: Start with a 14-day free trial. No card needed.
+  per_month_long: /month
+  most_popular: Most popular
+  choose: Choose
+  faq_eyebrow: FAQ
+  faq_h2: Questions
+  cta_h2: Build your AI team today
+  cta_sub: Describe your business. Get agents in minutes.
+
+  signup_title: Create your account
+  signup_plan: "You chose the <b>{plan}</b> plan. You'll confirm payment on the next page."
+  signup_trial: Start with a 14-day free trial. No card needed.
+  f_your_name: Your name
+  f_company: Company
+  optional: optional
+  f_email: Email
+  f_password: Password
+  password_hint: at least 8 characters
+  create_account: Create account
+  have_account: Already have an account?
+  login_title: Log in
+  new_here: New here?
+  create_account_link: Create an account
+
+  nav_my_businesses: My businesses
+  nav_new_agents: + New agents
+  nav_billing: Billing
+  strip_plan: "<b>{plan}</b> plan · {agents} of {max_agents} agents · {businesses} of {max_businesses} businesses"
+  strip_plan_unlimited: "<b>{plan}</b> plan · {agents} agents · {businesses} of {max_businesses} businesses"
+  strip_trial_ends: "· trial ends {date}"
+  upgrade: Upgrade
+  strip_pending: Your plan is waiting for payment.
+  strip_overdue: Your last invoice is overdue.
+  strip_ended: Your trial has ended.
+  strip_paused: Agents are paused until then.
+  go_billing: Go to billing
+
+  welcome: "Welcome, {name}"
+  my_businesses_h1: My businesses
+  new_agents_btn: + New agents
+  pending_notice: "You have <b>{n}</b> draft(s) waiting for your approval."
+  agents_count: "{n} agent(s)"
+  empty_h2: Let's build your first AI team
+  empty_text: Describe your business and what you need help with. The factory will recommend agents.
+  empty_btn: Describe my business
+
+  step_describe: Describe
+  step_questions: Questions
+  step_approve: Approve
+  new_h1: What do you need help with?
+  new_sub: Plain words are fine, in any language.
+  f_business_name: Business name
+  f_business_name_ph: e.g. Nukus Coffee
+  f_description: What does your business do?
+  f_description_ph: "e.g. A coffee shop in Nukus, Karakalpakstan: coffee, tea and pastries."
+  f_request: Which agents do you need, and for what?
+  f_request_ph: >-
+    e.g. Plan our Instagram posts every week and answer customers' questions. Later, find offices nearby that
+    could order coffee for meetings.
+  next: Next →
+  busy_questions: Thinking of questions…
+  busy_note: The AI is thinking. On a laptop this can take up to a minute.
+  questions_h1: "A few questions about {name}"
+  questions_sub: Short answers are enough. Skip any you like.
+  your_answer: Your answer
+  recommend_btn: Recommend my agents →
+  busy_choosing: Choosing the right agents for you…
+  review_h1: Your recommended AI team
+  review_sub: Recommended agents are ticked. Nothing is created until you approve.
+  room_left: "Your {plan} plan has room for <b>{n}</b> more agent(s)."
+  why: "Why:"
+  produces: "Produces:"
+  approve_btn: ✓ Approve and create agents
+
+  add_agents: + Add agents
+  agents_h: Agents
+  last_run: "Last run:"
+  not_run: Not run yet.
+  run_now: ▶ Run now
+  stop: ■ Stop
+  working: Working… this page refreshes itself.
+  drafts_h: Drafts waiting for you
+  drafts_hint: Approve a draft, then copy it and send it from your Gmail or Instagram. Nothing is sent automatically.
+  to: "To:"
+  approve: Approve
+  reject: Reject
+  copy_text: Copy text
+  copied: Copied
+  by: by
+  no_drafts: No drafts waiting.
+  files_h: Files
+  no_files: Reports, lead tables and post plans will appear here.
+  no_agents: No agents yet.
+  add_some: Add some
+
+  billing_h1: Billing
+  paid_notice: Payment recorded (test mode). Your plan is active.
+  to_pay: To pay
+  invoice: Invoice
+  due: due
+  pay_now: Pay now (test mode)
+  bank_transfer: Pay by bank transfer
+  bank_text: "Transfer {amount} with reference <code>INV-{id}</code>. Your plan activates when the payment is confirmed. (Bank details are added by the owner.)"
+  test_note: >-
+    Test mode: the "Pay now" button records a demo payment and no money moves. Real card payments (Payme, Click or
+    Stripe) will be connected later.
+  plans_h: Plans
+  your_plan: Your plan
+  switch_to: Switch to
+  history: History
+  col_invoice: Invoice
+  col_description: Description
+  col_amount: Amount
+  col_status: Status
+  col_due: Due
+  no_invoices: No invoices yet.
+  on_trial: "You're on the free trial."
+
+status:
+  stopped: stopped
+  starting: starting
+  running: running
+  stopping: stopping
+  done: done
+  failed: failed
+  paid: paid
+  unpaid: unpaid
+  void: void
+  active: active
+  trialing: trial
+  pending_payment: pending payment
+  past_due: past due
+  daily: daily
+  weekly: weekly
+  manual: manual
+
+errors:
+  name_required: Please enter your name.
+  email_invalid: Please enter a valid email address.
+  password_short: The password must be at least 8 characters.
+  email_exists: An account with this email already exists. Log in instead.
+  wrong_login: Wrong email or password.
+  fill_all: Please fill in all three fields.
+  name_taken: That business name is already taken. Add your city, e.g. "Nukus Coffee Center".
+  no_room_business: Your plan has no room for another business. Upgrade in Billing.
+  tick_one: Tick at least one agent.
+  not_active: Your subscription isn't active. Choose a plan in Billing to create agents.
+  plan_limit: "Your {plan} plan allows {n} more agent(s). Untick some, or upgrade in Billing."
+
+services:
+  find: {title: Find clients, agent: Lead Finder, text: "Searches the web for businesses that need you and saves name, website, published contact and why they fit."}
+  write: {title: Write to businesses, agent: Outreach Writer, text: "A personal first message for every lead, in their language, ready to send from your Gmail or Instagram after you approve."}
+  operator: {title: AI operator, agent: AI Operator, text: "Answers customer questions in English, Russian, Turkish and Uzbek. Never invents prices; suggests a call when needed."}
+  smm: {title: SMM, agent: SMM Planner, text: "A week of Instagram and Telegram posts with captions, hashtags and photo ideas, every week."}
+  crm: {title: CRM table, agent: Built in, text: "Every lead, message and reply is kept in one table and a full action log, so nothing gets lost."}
+  research: {title: Market research, agent: Market Researcher, text: "A weekly brief on trends, competitor offers and prices, every claim with a source link."}
+
+compare:
+  smm: {role: SMM manager, human: "Weekly content plan takes about half a day; office hours only", ai: "7-day plan with captions in about 5 minutes, every week"}
+  sales: {role: Sales researcher, human: "Around 10 researched leads takes a full day", ai: "10 verified leads with published contacts in about 6 minutes"}
+  operator: {role: Operator / support, human: "Office hours, usually 1–2 languages, replies within hours", ai: "Reply drafts in 4 languages in about a minute, any time"}
+  crm: {role: CRM / admin assistant, human: "Updates the client table by hand", ai: "Every lead and message saved automatically, with a full log"}
+
+case_text: A global consulting firm targeting SMEs, education and real estate in Türkiye, Uzbekistan, Kazakhstan and the UAE.
+case_stats:
+  leads: verified leads found in ~6 minutes
+  languages: languages answered (EN, RU, TR, UZ)
+  drafts: drafts waiting for human approval
+  sent: messages sent without approval
+
+faq:
+  send: {q: "Does it send messages by itself?", a: "No. Every message is a draft. You read it, approve it, and send it from your own Gmail or Instagram. Direct sending from inside the app is on the roadmap, and it will still need your approval."}
+  offline: {q: "Does it work without the internet or paid AI?", a: "Yes. It runs on your laptop with free local models through Ollama. Agents that search the web need internet for that step. You can switch to Claude for higher quality with one setting."}
+  languages: {q: "Which languages?", a: "Customer replies in English, Russian, Turkish and Uzbek (Latin or Cyrillic), detected automatically. This website is in English, Russian, Kazakh and Uzbek."}
+  cancel: {q: "Can I cancel?", a: "Yes, plans are monthly. Your agents, leads and drafts stay in your account."}
+  privacy: {q: "Is my data private?", a: "Your data stays on the machine that runs the factory. Nothing is shared with other clients."}
+
+plans:
+  trial: {name: Free trial, blurb: 14 days to try it, features: ["1 business", "Up to 2 agents", "Drafts only, you approve"]}
+  starter: {name: Starter, blurb: For one small business, features: ["1 business", "Up to 3 agents", "Lead finder, inbox replies, outreach drafts", "Email support"]}
+  business: {name: Business, blurb: For a growing team, features: ["Up to 3 businesses", "Up to 6 agents", "All agents incl. SMM and market research", "4 languages: EN, RU, TR, UZ", "Priority support"]}
+  pro: {name: Pro, blurb: For agencies and multi-branch, features: ["Up to 10 businesses", "Unlimited agents", "Custom agents and templates", "Onboarding call"]}
+
+agents:
+  lead-finder: {name: Lead Finder, role: "Finds potential customers or partners online and saves who they are, how to reach them and why they fit.", outputs: "A table of leads (name, website, country, industry, contact, reason)"}
+  outreach-writer: {name: Outreach Writer, role: "Writes a personal first message for each lead, ready to send from Gmail or Instagram after your approval.", outputs: "Message drafts for your approval + a one-page offer per lead"}
+  ai-operator: {name: AI Operator, role: "Answers customer questions in English, Russian, Turkish or Uzbek, as drafts you approve.", outputs: "One reply draft per message, in the customer's language"}
+  smm-planner: {name: SMM Planner, role: "Plans a week of Instagram and Telegram posts with ready-to-copy captions, hashtags and photo ideas.", outputs: "A 7-day post plan"}
+  market-researcher: {name: Market Researcher, role: "Every week, summarises market trends, competitor offers and prices, with sources.", outputs: "A weekly report with source links"}
+
+fallback_questions:
+  - Who are your customers, and in which city or country?
+  - Which languages do your customers write in?
+  - What tone should messages have (friendly, formal...)?
+

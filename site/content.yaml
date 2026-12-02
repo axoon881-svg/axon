@@ -1,0 +1,53 @@
+# Numbers and structure of the website (the same for every language).
+# All TEXT is in site/i18n/<lang>.yaml (en, ru, kk, uz).
+brand: Axon
+currency_symbol: "$"
+
+services: [find, write, operator, smm, crm, research]
+
+# Local prices per month. YOUR DECISION: edit freely (rounded proposals; USD comes from factory/billing.py).
+# default = which currency each site language shows first; visitors can switch $ / so'm / tenge.
+prices:
+  default: {en: USD, ru: UZS, kk: KZT, uz: UZS}
+  UZS: {starter: 129000, business: 249000, pro: 379000}
+  KZT: {starter: 4990, business: 9990, pro: 14990}
+
+# "We set it up for you" service. YOUR DECISION: one-time setup price (shown on the site) and what is included.
+setup:
+  price_uzs: 490000
+  price_kzt: 19990
+  price_usd: 39
+
+# Offer on the landing page. YOUR DECISION: these are commitments to customers.
+# guarantee: show the "usable results in 14 days, or we set it up with you / first month free" promise.
+# founding_spots: how many founding clients keep today's price for life (0 hides the block); founding_taken: already signed.
+offer:
+  guarantee: true
+  founding_spots: 20
+  founding_taken: 1
+
+# "AI team vs hiring": monthly cost of a person for each role. EXAMPLE figures: set your own local salaries.
+# AI figures were measured on a laptop CPU with free local models.
+compare:
+  - id: smm
+    human_cost: 400
+  - id: sales
+    human_cost: 450
+  - id: operator
+    human_cost: 350
+  - id: crm
+    human_cost: 300
+
+case:
+  name: Nexora
+  stats:
+    - id: leads
+      value: "10"
+    - id: languages
+      value: "4"
+    - id: drafts
+      value: "9"
+    - id: sent
+      value: "0"
+
+faq: [send, offline, languages, cancel, privacy]

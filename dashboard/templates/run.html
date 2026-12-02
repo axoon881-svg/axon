@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Run #{{ run.id }} · Agent Factory{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / <a href="/business/{{ run.business_slug }}">{{ run.business_name }}</a> / Run #{{ run.id }}</p>
+<h1>{{ run.agent_name }}: run #{{ run.id }} <span class="status {{ run.status }}">{{ run.status }}</span></h1>
+<p class="muted">Started {{ run.started_at[:19].replace('T', ' ') }}{% if run.finished_at %}, finished {{ run.finished_at[:19].replace('T', ' ') }}{% endif %} (UTC)</p>
+
+<h2>Summary</h2>
+<div class="summary-box">{{ run.summary or '(still working…)' }}</div>
+
+<h2>Files</h2>
+{% if outputs %}
+<ul class="files">
+  {% for o in outputs %}<li><span class="tag">{{ o.kind }}</span> <a href="/outputs/{{ o.id }}">{{ o.path.replace('\\', '/').split('/')[-1] }}</a></li>{% endfor %}
+</ul>
+{% else %}<p class="empty">No files.</p>{% endif %}
+
+{% if approvals %}
+<h2>Drafts from this run</h2>
+<ul class="files">
+  {% for ap in approvals %}{% set p = ap.payload|fromjson %}
+  <li><span class="status {{ ap.status }}">{{ ap.status }}</span> To {{ p.to }}: {{ p.subject }}</li>
+  {% endfor %}
+</ul>
+<p><a href="/approvals">Review drafts →</a></p>
+{% endif %}
+
+<h2>Steps</h2>
+<table class="log">
+  <thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Details</th></tr></thead>
+  <tbody>
+  {% for s in steps %}
+    <tr><td class="muted">{{ s.ts[11:19] }}</td><td>{{ s.actor }}</td><td>{{ s.action }}</td><td class="detail">{{ s.detail[:300] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

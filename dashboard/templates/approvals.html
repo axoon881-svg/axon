@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Approvals · Agent Factory{% endblock %}
+{% block content %}
+<h1>Approvals</h1>
+<p class="muted">Agents never send anything themselves. Approving a draft marks it as OK to send;
+  you then copy it and send it from your own email or messenger.</p>
+<p class="tabs">
+  <a href="/approvals" class="{{ 'active' if show == 'pending' }}">Waiting</a>
+  <a href="/approvals?show=all" class="{{ 'active' if show != 'pending' }}">All</a>
+</p>
+
+{% for ap in approvals %}{% set p = ap.payload|fromjson %}
+<article class="draft">
+  <header>
+    <div>
+      <strong>To:</strong> {{ p.to }} · <strong>Subject:</strong> {{ p.subject }}
+      <div class="muted small">#{{ ap.id }} · {{ ap.kind }} · {{ p.language }} · from {{ ap.agent_name or p.agent }}{% if ap.business_name %} ({{ ap.business_name }}){% endif %}</div>
+      {% if p.context %}<div class="muted small">Context: {{ p.context }}</div>{% endif %}
+    </div>
+    <span class="status {{ ap.status }}">{{ ap.status }}</span>
+  </header>
+  <pre class="body">{{ p.body }}</pre>
+  {% if ap.status == 'pending' %}
+  <div class="actions">
+    <form method="post" action="/approvals/{{ ap.id }}/approve"><button>Approve</button></form>
+    <form method="post" action="/approvals/{{ ap.id }}/reject"><button class="secondary">Reject</button></form>
+  </div>
+  {% endif %}
+</article>
+{% else %}
+<p class="empty">{{ 'Nothing is waiting for your approval.' if show == 'pending' else 'No drafts yet.' }}</p>
+{% endfor %}
+{% endblock %}

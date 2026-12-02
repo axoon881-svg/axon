@@ -1,0 +1,12 @@
+anthropic
+fastapi
+uvicorn
+jinja2
+python-dotenv
+httpx
+beautifulsoup4
+pyyaml
+openpyxl
+pytest
+mcp
+faster-whisper

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Agent Factory{% endblock %}</title>
+  {% if auto_refresh %}<meta http-equiv="refresh" content="5">{% endif %}
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="logo">AF</span> Agent Factory</a>
+  <nav>
+    <a href="/">Businesses</a>
+    <a href="/approvals">Approvals{% if pending_count %} <span class="badge">{{ pending_count }}</span>{% endif %}</a>
+    <a href="/finance">Finance</a>
+    <a href="/setup-requests">Setup requests</a>
+    <a href="/log">Action log</a>
+  </nav>
+  <div class="topbar-right">
+    {% if provider_label %}<span class="model-pill" title="Model running the agents (PROVIDER in .env)">{{ provider_label }}</span>{% endif %}
+    <a class="button" href="/new">+ New business</a>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<script>
+  // Show a "working" state on buttons that start slow model steps.
+  document.querySelectorAll("form[data-busy]").forEach(f => f.addEventListener("submit", () => {
+    const b = f.querySelector("button[type=submit], button:not([type])");
+    if (b) { b.disabled = true; b.textContent = f.dataset.busy; }
+    const note = f.querySelector(".busy-note"); if (note) note.hidden = false;
+  }));
+</script>
+</body>
+</html>

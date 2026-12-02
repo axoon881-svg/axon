@@ -1,0 +1,27 @@
+{% extends "app_base.html" %}
+{% block title %}{{ L.ui.my_businesses_h1 }} · {{ c.brand }}{% endblock %}
+{% block portal %}
+{% set u = L.ui %}
+<div class="page-head">
+  <div><p class="eyebrow">{{ u.welcome.format(name=me.name) }}</p><h1 class="h-page">{{ u.my_businesses_h1 }}</h1></div>
+  <a class="btn btn-primary" href="/app/new">{{ u.new_agents_btn }}</a>
+</div>
+{% if pending %}<a class="notice" href="#biz">{{ u.pending_notice.format(n=pending)|safe }}</a>{% endif %}
+{% if businesses %}
+<div class="grid-3" id="biz">
+  {% for b in businesses %}
+  <a class="card link-card" href="/app/b/{{ b.slug }}">
+    <span class="step">{{ u.agents_count.format(n=b.agent_count) }}</span>
+    <h3>{{ b.name }}</h3>
+    <p>{{ b.description[:140] }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <h2>{{ u.empty_h2 }}</h2>
+  <p class="muted">{{ u.empty_text }}</p>
+  <a class="btn btn-primary btn-lg" href="/app/new">{{ u.empty_btn }}</a>
+</div>
+{% endif %}
+{% endblock %}

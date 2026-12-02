@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ L.ui.login_title }} · {{ c.brand }}{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+{% set u = L.ui %}
+<section class="wrap auth">
+  <div class="auth-card">
+    <h1 class="h-auth">{{ u.login_title }}</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/login" class="form">
+      <label>{{ u.f_email }}<input name="email" type="email" value="{{ form.email or '' }}" required autocomplete="email"></label>
+      <label>{{ u.f_password }}<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit" class="btn btn-primary btn-lg">{{ u.login_title }}</button>
+    </form>
+    <p class="muted small">{{ u.new_here }} <a class="link" href="/signup">{{ u.create_account_link }}</a></p>
+  </div>
+</section>
+{% endblock %}

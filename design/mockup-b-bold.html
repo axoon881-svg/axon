@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+:root{--bg:#fff8e7;--ink:#111;--y:#ffd43b;--p:#ff8fab;--b:#74c0fc;--g:#8ce99a;--o:#ff922b}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Segoe UI",system-ui,sans-serif}
+.w{width:1220px;margin:0 auto}
+.box{border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.heavy{font-family:"Arial Black","Segoe UI Black","Segoe UI",sans-serif;font-weight:900}
+nav{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding:14px 18px;background:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-1px}
+.orb{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 34% 30%,#fff 0,#ffd2a6 16%,#ff7a3d 45%,#a43cff 85%)}
+.links{display:flex;gap:26px;font-size:15px}
+.btn{display:inline-block;padding:12px 22px;border:3px solid var(--ink);border-radius:12px;font-weight:800;font-size:15px;box-shadow:4px 4px 0 var(--ink);background:#fff}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding:70px 0 60px}
+h1{font-size:92px;line-height:.98;letter-spacing:-3px}
+.hl{background:var(--y);padding:0 12px;border:3px solid var(--ink);border-radius:14px;display:inline-block;transform:rotate(-1.5deg)}
+.lead{font-size:21px;margin:28px 0 34px;max-width:600px;font-weight:500}
+.sticker{position:absolute;padding:8px 16px;border:3px solid var(--ink);border-radius:999px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.panel{position:relative;background:var(--b);padding:26px}
+.msg{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.row{display:flex;gap:10px;align-items:center;margin-top:9px;font-size:14px}
+.ck{width:22px;height:22px;border:3px solid var(--ink);border-radius:6px;background:var(--g);display:grid;place-items:center;font-size:12px;font-weight:900}
+.marq{background:var(--ink);color:var(--y);padding:16px 0;font-size:22px;letter-spacing:1px;white-space:nowrap;overflow:hidden;width:1440px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+section{padding:90px 0 0}
+h2{font-size:62px;letter-spacing:-2px;line-height:1.02;max-width:900px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.c{padding:28px;background:#fff}
+.ic{width:62px;height:62px;border:3px solid var(--ink);border-radius:16px;display:grid;place-items:center;font-size:30px;margin-bottom:18px;box-shadow:3px 3px 0 var(--ink)}
+.c h3{font-size:26px;margin-bottom:8px;letter-spacing:-.5px}
+.c p{font-weight:500;font-size:15.5px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.num{font-size:84px;letter-spacing:-3px;line-height:1}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.pc{padding:30px;background:#fff}
+.pc ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:9px;font-size:15px}
+.pc li:before{content:"★ "}
+footer{margin:100px 0 0;padding:34px 0 50px;display:flex;justify-content:space-between;font-size:15px;border-top:3px solid var(--ink)}
+</style></head><body>
+<div class="w">
+<nav class="box"><div class="logo heavy"><span class="orb"></span>axon</div>
+<div class="links"><span>Агенты</span><span>Услуги</span><span>ИИ или найм</span><span>Цены</span><span>Вопросы</span></div>
+<div style="display:flex;gap:12px"><span class="btn">RU ▾</span><span class="btn">Войти</span><span class="btn" style="background:var(--p)">Начать бесплатно</span></div></nav>
+
+<div class="hero">
+<div>
+<h1 class="heavy">Ваш бизнес ведёт <span class="hl">ИИ-команда</span></h1>
+<p class="lead">Одно предложение о бизнесе, и агенты ищут клиентов, пишут им и отвечают покупателям. Вы только жмёте «Утвердить».</p>
+<span class="btn" style="background:var(--y);font-size:18px;padding:16px 30px">Попробовать бесплатно →</span>
+<span class="btn" style="margin-left:14px;font-size:18px;padding:16px 26px">Как это работает</span>
+</div>
+<div class="box panel">
+<span class="sticker" style="background:var(--g);top:-22px;right:30px;transform:rotate(4deg)">157 агентов!</span>
+<span class="sticker" style="background:var(--p);bottom:-20px;left:-24px;transform:rotate(-6deg)">0 сум первые 14 дней</span>
+<div class="msg">☕ У меня кофейня в Нукусе. Нужны посты в Instagram и ответы клиентам.</div>
+<div class="msg"><b>axon:</b> собрал команду для <b>Nukus Coffee</b>
+<div class="row"><span class="ck">✓</span><b>SMM-планировщик</b> · посты на неделю</div>
+<div class="row"><span class="ck">✓</span><b>ИИ-оператор</b> · ответы RU / UZ / EN</div>
+<div class="row"><span class="ck" style="background:#fff"> </span>Аналитик рынка · цены конкурентов</div></div>
+</div>
+</div>
+</div>
+
+<div class="marq heavy">✦ ПОИСК КЛИЕНТОВ ✦ ПИСЬМА В GMAIL И INSTAGRAM ✦ ИИ-ОПЕРАТОР ✦ SMM ✦ АНАЛИЗ РЫНКА ✦ CRM ✦ ПОИСК КЛИЕНТОВ ✦ ПИСЬМА</div>
+
+<div class="w">
+<section>
+<h2 class="heavy">Шесть главных задач. Ещё 150 агентов на выбор.</h2>
+<div class="g3">
+<div class="box c"><div class="ic" style="background:var(--y)">🔍</div><h3 class="heavy">Поиск клиентов</h3><p>Находит компании, которым вы нужны, с контактами и причиной.</p></div>
+<div class="box c"><div class="ic" style="background:var(--p)">✉️</div><h3 class="heavy">Письма компаниям</h3><p>Личное первое сообщение на языке клиента.</p></div>
+<div class="box c"><div class="ic" style="background:var(--b)">💬</div><h3 class="heavy">ИИ-оператор</h3><p>Отвечает на 4 языках и не выдумывает цены.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="heavy">Те же задачи. <span class="hl" style="background:var(--g)">В 19 раз дешевле.</span></h2>
+<div class="vs">
+<div class="box c" style="background:#eee"><p>Команда из 4 человек</p><div class="num heavy" style="color:#999;text-decoration:line-through;text-decoration-thickness:6px">$1500</div><p>только в рабочие часы</p></div>
+<div class="box c" style="background:var(--y)"><p>axon · Business</p><div class="num heavy">$79</div><p>все 4 роли, 24/7, черновики за минуты</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="heavy">Цены без сюрпризов</h2>
+<div class="price">
+<div class="box pc"><h3 class="heavy" style="font-size:24px">Starter</h3><div class="num heavy" style="font-size:46px">349 000</div><p>сум в месяц</p><ul><li>1 бизнес</li><li>3 агента</li><li>Поддержка по email</li></ul><span class="btn">Выбрать</span></div>
+<div class="box pc" style="background:var(--p);transform:rotate(-1deg)"><h3 class="heavy" style="font-size:24px">Business 🔥</h3><div class="num heavy" style="font-size:46px">990 000</div><p>сум в месяц</p><ul><li>3 бизнеса</li><li>6 агентов</li><li>Все агенты, 4 языка</li></ul><span class="btn" style="background:var(--y)">Выбрать</span></div>
+<div class="box pc"><h3 class="heavy" style="font-size:24px">Pro</h3><div class="num heavy" style="font-size:46px">2 490 000</div><p>сум в месяц</p><ul><li>10 бизнесов</li><li>Без лимита агентов</li><li>Звонок для подключения</li></ul><span class="btn">Выбрать</span></div>
+</div>
+</section>
+
+<footer><div class="logo heavy" style="font-size:19px"><span class="orb" style="width:22px;height:22px"></span>axon</div><span>Черновики · решаете вы · ничего не отправляется без вас</span></footer>
+</div></body></html>

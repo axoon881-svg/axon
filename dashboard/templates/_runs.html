@@ -1,0 +1,20 @@
+{% if runs %}
+<table>
+  <thead><tr><th>Run</th><th>Agent</th><th>Status</th><th>Started</th><th>Files</th><th>Waiting for you</th><th>Summary</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr>
+      <td><a href="/runs/{{ r.id }}">#{{ r.id }}</a></td>
+      <td>{{ r.agent_name }}</td>
+      <td><span class="status {{ r.status }}">{{ r.status }}</span></td>
+      <td class="muted">{{ r.started_at[:16].replace('T', ' ') }}</td>
+      <td>{{ r.output_count }}</td>
+      <td>{% if r.pending %}<a href="/approvals" class="badge">{{ r.pending }} draft{{ 's' if r.pending > 1 }}</a>{% else %}<span class="muted">-</span>{% endif %}</td>
+      <td class="summary">{{ r.summary[:140] }}{% if r.summary|length > 140 %}…{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No runs yet.</p>
+{% endif %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Approve agents · New business{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / New business</p>
+<ol class="steps"><li class="done">Describe</li><li class="done">Questions</li><li class="current">Approve agents</li></ol>
+<h1>Proposed team for {{ business_name }}</h1>
+<p class="muted">Nothing is created until you approve. Untick any agent you don't want.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/new/{{ slug }}/approve" class="form">
+  <div class="agent-grid">
+  {% for a in agents %}
+    <div class="agent pick">
+      <header><h3><label><input type="checkbox" name="agent" value="{{ a.slug }}" checked> {{ a.name }}</label></h3>
+        <span class="chip schedule">{{ a.schedule }}</span></header>
+      <p class="muted">{{ a.role }}</p>
+      <div class="chips">{% for t in a.tools %}<span class="chip">{{ t.replace('_', ' ') }}</span>{% endfor %}</div>
+      {% if a.outputs %}<p class="small"><strong>Produces:</strong> {{ a.outputs }}</p>{% endif %}
+      <details><summary class="small">Instructions</summary><p class="small">{{ a.instructions }}</p></details>
+    </div>
+  {% endfor %}
+  </div>
+  <button type="submit">✓ Approve and create agents</button>
+</form>
+{% endblock %}

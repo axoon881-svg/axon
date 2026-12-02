@@ -1,0 +1,55 @@
+# Run on the server from this folder:   docker compose up -d --build
+# Website:   https://YOUR_DOMAIN           (Caddy gets the HTTPS certificate automatically)
+# Dashboard: never public. From your laptop:  ssh -L 8000:127.0.0.1:8000 user@SERVER  then open http://127.0.0.1:8000
+services:
+  site:
+    build: ..
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      COOKIE_SECURE: "1"
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - factory-data:/app/data
+      - factory-businesses:/app/businesses
+    depends_on: [ollama]
+
+  dashboard:
+    build: ..
+    restart: unless-stopped
+    command: ["python", "-m", "factory.main"]
+    env_file: ../.env
+    environment:
+      DASHBOARD_HOST: 0.0.0.0
+      OLLAMA_URL: http://ollama:11434
+    ports:
+      - "127.0.0.1:8000:8000"       # only reachable from the server itself (use the SSH tunnel above)
+    volumes:
+      - factory-data:/app/data
+      - factory-businesses:/app/businesses
+    depends_on: [ollama]
+
+  ollama:                            # free local models; remove this service if you use PROVIDER=anthropic only
+    image: ollama/ollama:0.9.0       # gemma3 needs Ollama 0.6 or newer
+    restart: unless-stopped
+    volumes:
+      - ollama-models:/root/.ollama
+
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env, e.g. axon.uz}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [site]
+
+volumes:
+  factory-data:
+  factory-businesses:
+  ollama-models:
+  caddy-data:

@@ -1,0 +1,46 @@
+# Ready-made teams for common businesses: the client gives only a name and a city, no prompts.
+# n/d = name and one-line description in [en, ru, kk, uz]; agents are catalog keys in priority order
+# (a plan with fewer agent slots gets the first ones); description/request feed the agents' context.
+packs:
+- key: cafe
+  icon: "☕"
+  n: ["Café or restaurant", "Кафе или ресторан", "Кафе не мейрамхана", "Kafe yoki restoran"]
+  d: ["Posts, menu texts, replies to guests, reviews.", "Посты, тексты меню, ответы гостям, отзывы.", "Посттар, мәзір мәтіндері, қонақтарға жауап, пікірлер.", "Postlar, menyu matnlari, mehmonlarga javob, sharhlar."]
+  description: "A café or restaurant in {city}: food, drinks, dine-in and delivery."
+  request: "Plan Instagram and Telegram posts, write menu descriptions and daily specials, answer guests' questions and reply to reviews."
+  agents: [smm-planner, ai-operator, menu-writer, daily-specials, review-replies]
+- key: realtor
+  icon: "🏠"
+  n: ["Real estate agent", "Риелтор", "Риелтор", "Rieltor"]
+  d: ["Listings, buyer follow-ups, prices in your area.", "Объявления, работа с покупателями, цены в районе.", "Хабарландырулар, сатып алушылармен жұмыс, аудан бағалары.", "E’lonlar, xaridorlar bilan ishlash, hududdagi narxlar."]
+  description: "A real estate agency in {city}: sale and rent of apartments, houses and offices."
+  request: "Write property listings, follow up with buyers after viewings, answer client questions, plan posts and track local prices."
+  agents: [property-listing, buyer-followup, ai-operator, realtor-content, property-prices]
+- key: education
+  icon: "🎓"
+  n: ["Education center", "Учебный центр", "Оқу орталығы", "O‘quv markazi"]
+  d: ["Student recruitment, course texts, parent messages.", "Набор учеников, описания курсов, сообщения родителям.", "Оқушы жинау, курс сипаттамалары, ата-аналарға хаттар.", "O‘quvchi qabul qilish, kurs tavsiflari, ota-onalarga xabarlar."]
+  description: "An education center in {city}: language and exam preparation courses for students."
+  request: "Attract new students, describe courses, answer parents' and students' questions, send messages to parents and plan posts."
+  agents: [student-recruitment, ai-operator, course-descriptions, parent-messages, smm-planner]
+- key: shop
+  icon: "🛍️"
+  n: ["Shop or online store", "Магазин или интернет-магазин", "Дүкен не интернет-дүкен", "Do‘kon yoki internet-do‘kon"]
+  d: ["Product texts, marketplace cards, customer replies.", "Описания товаров, карточки маркетплейсов, ответы покупателям.", "Тауар сипаттамалары, маркетплейс карточкалары, жауаптар.", "Mahsulot tavsiflari, marketpleys kartochkalari, javoblar."]
+  description: "A shop in {city} that also sells online and on marketplaces."
+  request: "Write product descriptions and marketplace listings, answer customers, plan posts and sale campaigns."
+  agents: [product-descriptions, ai-operator, marketplace-listing, smm-planner, sale-campaign]
+- key: beauty
+  icon: "💅"
+  n: ["Beauty salon", "Салон красоты", "Сұлулық салоны", "Go‘zallik saloni"]
+  d: ["Booking reminders, service texts, before/after posts.", "Напоминания о записи, описания услуг, посты «до и после».", "Жазылу туралы еске салу, қызмет сипаттамалары, посттар.", "Yozilish eslatmalari, xizmat tavsiflari, postlar."]
+  description: "A beauty salon in {city}: hair, nails, makeup and skin care."
+  request: "Send booking reminders, describe services, answer clients, post before/after photos and fill quiet hours."
+  agents: [booking-reminders, ai-operator, salon-services, before-after, smm-planner]
+- key: clinic
+  icon: "🩺"
+  n: ["Clinic", "Клиника", "Клиника", "Klinika"]
+  d: ["Patient reminders, service pages, answers to patients.", "Напоминания пациентам, описания услуг, ответы пациентам.", "Науқастарға еске салу, қызметтер, жауаптар.", "Bemorlarga eslatma, xizmatlar, javoblar."]
+  description: "A private clinic in {city}: doctors' consultations and diagnostics."
+  request: "Remind patients about appointments, describe services carefully, answer patients' questions and write health posts."
+  agents: [patient-reminders, ai-operator, clinic-services, clinic-faq, health-posts]

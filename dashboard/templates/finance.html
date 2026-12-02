@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Finance · Agent Factory{% endblock %}
+{% block content %}
+{% set cur = '$' %}
+<div class="page-head">
+  <div>
+    <h1>Finance</h1>
+    <p class="muted">Who paid, who owes you, and what you owe. Card payments run in test mode until a provider
+      (Payme, Click, Stripe) is connected. Bank transfers and cash are confirmed here by you.</p>
+  </div>
+</div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<div class="stats">
+  <div class="stat"><span class="num">{{ cur }}{{ '%.0f'|format(s.mrr) }}</span><span class="label">Monthly recurring revenue</span></div>
+  <div class="stat"><span class="num">{{ cur }}{{ '%.0f'|format(s.received_month) }}</span><span class="label">Received this month</span></div>
+  <div class="stat {{ 'attention' if s.receivable }}"><span class="num">{{ cur }}{{ '%.0f'|format(s.receivable) }}</span><span class="label">Clients owe you{% if s.overdue %} · {{ cur }}{{ '%.0f'|format(s.overdue) }} overdue{% endif %}</span></div>
+  <div class="stat"><span class="num">{{ cur }}{{ '%.0f'|format(s.payable) }}</span><span class="label">You owe (unpaid bills)</span></div>
+  <div class="stat"><span class="num">{{ s.active_subs }} / {{ s.trials }}</span><span class="label">Paying clients / on trial</span></div>
+</div>
+
+<h2>Clients</h2>
+<table>
+  <thead><tr><th>Client</th><th>Plan</th><th>Invoiced</th><th>Paid</th><th>Owes you</th><th>Overdue</th></tr></thead>
+  <tbody>
+  {% for c in s.clients %}
+  <tr>
+    <td><strong>{{ c.name }}</strong>{% if c.company %} · {{ c.company }}{% endif %}<div class="muted small">{{ c.email }}</div></td>
+    <td>{{ c.plan or '-' }} {% if c.sub_status %}<span class="status {{ 'done' if c.sub_status == 'active' else ('failed' if c.sub_status == 'past_due' else 'pending') }}">{{ c.sub_status.replace('_', ' ') }}</span>{% endif %}</td>
+    <td>{{ cur }}{{ '%.2f'|format(c.invoiced) }}</td>
+    <td>{{ cur }}{{ '%.2f'|format(c.paid) }}</td>
+    <td>{% if c.owes %}<strong>{{ cur }}{{ '%.2f'|format(c.owes) }}</strong>{% else %}<span class="muted">-</span>{% endif %}</td>
+    <td>{% if c.overdue %}<span class="status failed">{{ cur }}{{ '%.2f'|format(c.overdue) }}</span>{% else %}<span class="muted">-</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">No clients yet. They sign up on the website (port 8080).</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Invoices</h2>
+<table>
+  <thead><tr><th>#</th><th>Client</th><th>Description</th><th>Amount</th><th>Due</th><th>Status</th><th>Confirm payment</th></tr></thead>
+  <tbody>
+  {% for i in s.invoices %}
+  <tr>
+    <td>#{{ i.id }}</td><td>{{ i.client_name }}</td><td>{{ i.description }}</td><td>{{ cur }}{{ '%.2f'|format(i.amount) }}</td>
+    <td>{{ i.due_at[:10] }}</td>
+    <td><span class="status {{ {'paid': 'done', 'unpaid': 'pending'}.get(i.status, '') }}">{{ i.status }}</span></td>
+    <td>{% if i.status == 'unpaid' %}
+      <form method="post" action="/finance/invoices/{{ i.id }}/paid" class="inline-form">
+        <select name="method"><option value="bank_transfer">Bank transfer</option><option value="cash">Cash</option></select>
+        <input name="reference" placeholder="Reference" size="10">
+        <button class="secondary">Mark paid</button>
+      </form>{% else %}<span class="muted small">{{ (i.paid_at or '')[:10] }}</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="muted">No invoices yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>Payments received</h2>
+<table>
+  <thead><tr><th>Date</th><th>Client</th><th>Amount</th><th>Method</th><th>Reference</th><th>Recorded by</th></tr></thead>
+  <tbody>
+  {% for p in s.payments %}
+  <tr><td>{{ p.received_at[:10] }}</td><td>{{ p.client_name }}</td><td>{{ cur }}{{ '%.2f'|format(p.amount) }}</td>
+    <td>{{ p.method.replace('_', ' ') }}{% if p.method == 'test' %} <span class="status pending">test mode</span>{% endif %}</td>
+    <td>{{ p.reference }}</td><td class="muted">{{ p.recorded_by }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No payments yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2 id="payables">Bills you owe</h2>
+<form method="post" action="/finance/payables" class="inline-form add-bill">
+  <input name="vendor" placeholder="Who (e.g. Hosting, contractor)" required>
+  <input name="description" placeholder="What for">
+  <input name="amount" placeholder="Amount" required size="8" inputmode="decimal">
+  <input name="due_at" type="date">
+  <button>Add bill</button>
+</form>
+<table>
+  <thead><tr><th>Vendor</th><th>For</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for b in s.payables %}
+  <tr><td>{{ b.vendor }}</td><td>{{ b.description }}</td><td>{{ cur }}{{ '%.2f'|format(b.amount) }}</td><td>{{ b.due_at[:10] }}</td>
+    <td><span class="status {{ 'done' if b.status == 'paid' else 'pending' }}">{{ b.status }}</span></td>
+    <td>{% if b.status == 'unpaid' %}<form method="post" action="/finance/payables/{{ b.id }}/pay"><button class="secondary">Mark paid</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No bills recorded.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

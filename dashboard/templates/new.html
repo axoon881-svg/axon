@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}New business · Agent Factory{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / New business</p>
+<ol class="steps"><li class="current">Describe</li><li>Questions</li><li>Approve agents</li></ol>
+<h1>Describe the business</h1>
+<p class="muted">Plain words are fine. The factory will ask a few questions, then propose a team of agents.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/new" class="form" data-busy="Thinking of questions…">
+  <label>Business name<input name="name" value="{{ form.name or '' }}" placeholder="e.g. Nukus Coffee" required maxlength="80"></label>
+  <label>What does it do?<textarea name="description" rows="3" required placeholder="e.g. A coffee shop in Nukus, Karakalpakstan, serving coffee, tea and pastries.">{{ form.description or '' }}</textarea></label>
+  <label>What should the agents help with?<textarea name="goals" rows="3" placeholder="e.g. Get more local customers, answer Instagram questions, plan weekly promotions.">{{ form.goals or '' }}</textarea></label>
+  <button type="submit">Next: questions →</button>
+  <p class="busy-note muted small" hidden>The model is thinking. With a local model this can take a minute.</p>
+</form>
+{% endblock %}

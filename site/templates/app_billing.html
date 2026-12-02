@@ -1,0 +1,62 @@
+{% extends "app_base.html" %}
+{% from "_price.html" import price, switch with context %}
+{% block title %}{{ L.ui.billing_h1 }} · {{ c.brand }}{% endblock %}
+{% block portal %}
+{% set u = L.ui %}
+<h1 class="h-page">{{ u.billing_h1 }}</h1>
+{% if paid %}<p class="notice ok">{{ u.paid_notice }}</p>{% endif %}
+{% if request.query_params.get('back') %}<p class="notice">{{ u.pay_back_notice }}</p>{% endif %}
+
+{% set unpaid = invoices | selectattr('status', 'equalto', 'unpaid') | list %}
+{% if unpaid %}
+<h2 class="h-sec">{{ u.to_pay }}</h2>
+{% for inv in unpaid %}{% set amount = c.currency_symbol ~ '%.2f'|format(inv.amount) %}
+<article class="card invoice">
+  <div><b>{{ inv.description }}</b><p class="muted small">{{ u.invoice }} #{{ inv.id }} · {{ u.due }} {{ inv.due_at[:10] }}</p></div>
+  <b class="money">{% if providers and uzs.get(inv.id) %}{{ uzs[inv.id]|thousands }} so‘m{% else %}{{ amount }}{% endif %}</b>
+  <div class="pay-options">
+    {% if providers and uzs.get(inv.id) %}
+      {% for p in providers if p in ('click', 'payme') %}<a class="btn {{ 'btn-primary' if loop.first else 'btn-secondary' }} pay-{{ p }}" href="/app/billing/go/{{ inv.id }}/{{ p }}">{{ u.pay_with.format(p=p|capitalize) }}</a>{% endfor %}
+      {% if 'uzum' in providers %}<details class="pay-app"><summary class="small">{{ u.pay_with.format(p='Uzum Bank') }}</summary>
+        <p class="small muted">{{ u.pay_in_app.format(bank='Uzum Bank', id=inv.id, amount=(uzs[inv.id]|thousands) ~ ' so‘m')|safe }}</p></details>{% endif %}
+      {% if 'kaspi' in providers and kzt.get(inv.id) %}<details class="pay-app"><summary class="small">{{ u.pay_with.format(p='Kaspi') }}</summary>
+        <p class="small muted">{{ u.pay_in_app.format(bank='Kaspi.kz', id=inv.id, amount=(kzt[inv.id]|thousands) ~ ' ₸')|safe }}</p></details>{% endif %}
+    {% else %}
+    <form method="post" action="/app/billing/pay/{{ inv.id }}"><button class="btn btn-primary">{{ u.pay_now }}</button></form>
+    {% endif %}
+    <details><summary class="small">{{ u.bank_transfer }}</summary>
+      <p class="small muted">{{ u.bank_text.format(amount=amount, id=inv.id)|safe }}</p></details>
+  </div>
+</article>
+{% endfor %}
+{% if not providers %}<p class="note">{{ u.test_note }}</p>{% endif %}
+{% endif %}
+
+<div class="pricing-head"><h2 class="h-sec">{{ u.plans_h }}</h2>{{ switch() }}</div>
+<div class="grid-3">
+  {% for key in ['starter', 'business', 'pro'] %}{% set p = plans[key] %}{% set pt = L.plans[key] %}
+  {% set current = sub and sub.plan == key %}
+  <article class="card price {{ 'featured' if current }}">
+    {% if current %}<span class="status ok">{{ u.your_plan }} · {{ L.status.get(sub.status, sub.status) }}</span>{% endif %}
+    <h3>{{ pt.name }}</h3>
+    <p class="amount">{{ price(key) }}<span>{{ u.per_month_long }}</span></p>
+    <ul>{% for f in pt.features %}<li>{{ f }}</li>{% endfor %}</ul>
+    {% if not current %}
+    <form method="post" action="/app/billing/plan"><input type="hidden" name="plan" value="{{ key }}">
+      <button class="btn {{ 'btn-primary' if key == 'business' else 'btn-secondary' }}">{{ u.switch_to }} {{ pt.name }}</button></form>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+<h2 class="h-sec">{{ u.history }}</h2>
+<table class="table">
+  <thead><tr><th>{{ u.col_invoice }}</th><th>{{ u.col_description }}</th><th>{{ u.col_amount }}</th><th>{{ u.col_status }}</th><th>{{ u.col_due }}</th></tr></thead>
+  <tbody>
+  {% for inv in invoices %}
+  <tr><td>#{{ inv.id }}</td><td>{{ inv.description }}</td><td>{{ c.currency_symbol }}{{ '%.2f'|format(inv.amount) }}</td>
+      <td><span class="status {{ 'ok' if inv.status == 'paid' }}">{{ L.status.get(inv.status, inv.status) }}</span></td><td>{{ inv.due_at[:10] }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">{{ u.no_invoices }} {% if sub and sub.plan == 'trial' %}{{ u.on_trial }}{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

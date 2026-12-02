@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agent-factory": {
+      "type": "stdio",
+      "command": "C:\\Users\\Aqilbek\\agent-factory\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\Aqilbek\\agent-factory\\mcp_server.py"],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ biz.name }} · Agent Factory{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / {{ biz.name }}</p>
+<div class="page-head">
+  <div>
+    <h1>{{ biz.name }}</h1>
+    <p class="muted">{{ biz.description }}</p>
+    {% if biz.goals %}<p class="goals"><strong>Goals:</strong> {{ biz.goals }}</p>{% endif %}
+  </div>
+</div>
+
+<h2>Agents</h2>
+{% if agents %}
+<div class="agent-grid">
+  {% for a in agents %}{% set d = details[a.id] %}
+  <section class="agent">
+    <header>
+      <h3>{{ a.name }}</h3>
+      <span class="status {{ a.status }}">{{ a.status }}</span>
+    </header>
+    <p class="muted">{{ a.role }}</p>
+    <div class="chips">
+      <span class="chip schedule">{{ d.schedule }}</span>
+      {% for t in d.tools %}<span class="chip">{{ t.replace('_', ' ') }}</span>{% endfor %}
+    </div>
+    <footer>
+      <div class="last-run">
+        {% if a.last_run_id %}Last run <a href="/runs/{{ a.last_run_id }}">#{{ a.last_run_id }}</a>
+          <span class="status {{ a.last_status }}">{{ a.last_status }}</span>
+        {% else %}<span class="muted">Never run</span>{% endif %}
+      </div>
+      <div class="actions">
+        {% if a.status == 'stopped' %}
+        <form method="post" action="/agents/{{ a.id }}/start"><button>▶ Start</button></form>
+        {% elif a.status == 'starting' %}
+        <span class="muted">starting…</span>
+        {% elif a.status == 'running' %}
+        <form method="post" action="/agents/{{ a.id }}/stop"><button class="secondary">■ Stop</button></form>
+        {% else %}
+        <span class="muted">stopping…</span>
+        {% endif %}
+      </div>
+    </footer>
+  </section>
+  {% endfor %}
+</div>
+{% if auto_refresh %}<p class="muted small">An agent is working. This page refreshes every 5 seconds.</p>{% endif %}
+{% else %}
+<p class="empty">No agents yet. <a href="/new">Create the team</a>.</p>
+{% endif %}
+
+<h2>Runs</h2>
+{% include "_runs.html" %}
+{% endblock %}

@@ -1,0 +1,108 @@
+# Ready-made Nexora team from the project brief. Loaded with:  python -m factory.cli template nexora
+# You still approve each agent before anything is generated.
+business:
+  name: Nexora
+  description: >-
+    Global consulting company helping small and medium businesses (SMBs) grow: strategy, operations,
+    market entry and digital transformation.
+  goals: >-
+    Find SMB clients who need consulting, reach them with personalised outreach and short proposals,
+    answer client questions quickly in English, Russian, Turkish and Uzbek, and track consulting
+    market trends and competitor offers.
+
+agents:
+  - name: Lead Finder
+    role: Finds small and medium businesses that are likely to need consulting and records why they fit.
+    schedule: daily
+    workflow: lead_finder          # guided steps when running on a local model
+    target_leads: 10
+    max_leads_per_query: 2         # spread leads across countries and industries
+    target_countries: [Türkiye, Uzbekistan, Kazakhstan, UAE]
+    search_queries:
+      - private language school Tashkent
+      - training center Almaty courses
+      - private school Istanbul education
+      - education center Astana
+      - language school Ankara
+      - private kindergarten Dubai
+      - real estate agency Istanbul
+      - real estate developer Tashkent
+      - real estate agency Almaty
+      - property management company Dubai
+      - construction company Samarkand
+      - family business Tashkent manufacturer
+    tools: [web_search, web_read, read_files, spreadsheet_export]
+    outputs: outputs/lead-finder/leads.xlsx with columns name, website, country, industry, contact, source, reason_fit
+    instructions: >-
+      First read outputs/lead-finder/leads.xlsx with read_files (if it exists) so you never add a company twice.
+      Use web_search to find small and medium businesses (roughly 10-500 employees) showing signs they need
+      consulting: expanding to new markets, hiring managers, raising funding, launching products, struggling
+      reviews, or digital transformation. Prefer the regions and industries in the owner's clarifications.
+      Open each company's own website with web_read to confirm what it does and find a PUBLIC business contact
+      (contact page, info@ address, business phone or contact form). Never guess or invent an email address;
+      if none is published, write "contact form: <url>" or leave contact empty.
+      In reason_fit, write one concrete sentence linking a fact you saw to a Nexora service.
+      Save each batch with spreadsheet_export (filename "leads", mode "append", the exact columns listed in
+      outputs). Aim for 10 well-qualified new leads per run, quality over quantity. Finish with a short summary.
+
+  - name: Proposal Writer
+    role: Drafts a personalised outreach message and a short service proposal for each new lead.
+    schedule: daily
+    workflow: proposal_writer
+    max_leads_per_run: 5
+    ollama_model: gemma3:4b   # best of the local models at Turkish/Russian/Uzbek writing
+    tools: [read_files, web_read, email_draft, save_document]
+    outputs: one email draft (approval queue) and documents/proposal-<company>.md per lead
+    instructions: >-
+      Read outputs/lead-finder/leads.xlsx with read_files, then list outputs/proposal-writer/documents to see
+      which companies already have a proposal; skip those. Work on at most 5 new leads per run.
+      For each lead, open its website with web_read and pick one or two specific facts to personalise with.
+      Write a short, warm outreach email (under 150 words) in the language that best fits the company's
+      country (English by default; Russian, Turkish or Uzbek where natural), offering a free 30-minute call,
+      and save it with email_draft (context = company name and reason_fit). Only use a published contact;
+      if the lead has no email, address the draft to the contact form URL so the owner can paste it.
+      Then save a one-page proposal with save_document (filename "proposal-<company>") containing: the
+      situation we observed, 2-3 recommended services, a simple 3-step engagement plan, and next step.
+      Do not quote prices or promise results. Finish with a list of the drafts you created.
+
+  - name: Inbox Assistant
+    role: Drafts replies to incoming client questions in English, Russian, Turkish and Uzbek.
+    schedule: manual
+    workflow: inbox_assistant
+    ollama_model: gemma3:4b   # multilingual: EN/RU/TR/UZ
+    tools: [inbox, read_files, email_draft]
+    outputs: one reply draft per incoming message, in the client's language
+    instructions: >-
+      Use inbox action "list" to see waiting messages, then "read" each one. Detect the client's language and
+      reply in the SAME language (English, Russian, Turkish or Uzbek; for Uzbek, match the client's script,
+      Latin or Cyrillic). Answer clearly and politely using only what you know about Nexora from the business
+      description and clarifications; if you don't know something (prices, availability, specific
+      commitments), say a consultant will confirm it and propose a short call instead of guessing.
+      Save each reply with email_draft (to = the sender's address from the message, subject "Re: ...",
+      context = the message file name and a one-line summary of the question), then mark the message with
+      inbox action "done". Never promise discounts, deadlines or contracts. Finish with a short list of
+      messages handled and anything that needs the owner's personal attention.
+
+  - name: Market Researcher
+    role: Writes a weekly summary of consulting market trends and competitor offers.
+    schedule: weekly
+    workflow: market_researcher
+    pages_to_read: 6
+    search_queries:
+      - SME consulting trends 2026
+      - management consulting Türkiye SMEs
+      - consulting services Uzbekistan small business
+      - business consulting Kazakhstan SME
+      - consulting packages Dubai SMEs
+      - AI adoption small business consulting
+    tools: [web_search, web_read, read_files, save_document]
+    outputs: documents/weekly-report-<YYYY-MM-DD>.md
+    instructions: >-
+      List outputs/market-researcher/documents with read_files and read the most recent report, so this week
+      focuses on what is new. Use web_search and web_read to find, from the last 7-14 days: trends in SMB
+      consulting (AI adoption, market entry, operations), notable news in the owner's focus regions, and
+      what competing consulting firms currently offer (services, packages, published prices, promotions).
+      Write a concise report with save_document (filename "weekly-report-<today's date>") with sections:
+      Key trends (3-5 bullets), Competitor offers (table: firm, offer, price if public, source link),
+      Opportunities for Nexora (3 concrete ideas), and Sources. Every claim needs a source link; do not
+      invent figures. Finish with the three most important takeaways.
