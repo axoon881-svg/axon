@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% from "_price.html" import price, switch with context %}
+{% block content %}
+{% set u = L.ui %}
+<section class="stage" aria-label="{{ c.brand }}">
+  <div class="girih" aria-hidden="true"></div>
+  <div class="stage-orb" aria-hidden="true">
+    <svg class="star-ring" viewBox="0 0 200 200"><g fill="none" stroke-width=".5">
+      <rect x="45" y="45" width="110" height="110" stroke="#e0b25a"/>
+      <rect x="45" y="45" width="110" height="110" stroke="#e0b25a" transform="rotate(45 100 100)"/>
+      <circle cx="100" cy="100" r="78" stroke="#2ec4b6" stroke-dasharray="2 3"/>
+      <circle cx="100" cy="100" r="92" stroke="#e0b25a" stroke-opacity=".45"/></g></svg>
+    <i class="big-orb"></i>
+  </div>
+  <div class="wrap stage-copy">
+    <p class="kicker">{{ u.hero_kicker.format(n=agent_total) }}</p>
+    <h1>{{ L.tagline1 }}<br><span class="grad-text">{{ L.tagline2 }}</span></h1>
+    <p class="stage-lead">{{ u.hero_lead }}</p>
+    <div class="hero-cta center">
+      <a class="btn btn-primary btn-lg" href="/signup">{{ u.hero_cta }}</a>
+    </div>
+    <p class="stage-note">{{ u.hero_p1 }} · {{ u.hero_p3 }}</p>
+  </div>
+  <div class="floaters" aria-hidden="true">
+    <div class="fl f1"><b>{{ icons_small.find|safe }} {{ u.fl_1_t }}</b><span><i class="live-dot"></i>{{ u.fl_1 }}</span></div>
+    <div class="fl f2"><b>{{ icons_small.operator|safe }} {{ u.fl_2_t }}</b><span><i class="live-dot"></i>{{ u.fl_2 }}</span></div>
+    <div class="fl f3"><b>{{ icons_small.write|safe }} {{ u.fl_3_t }}</b><span>{{ u.fl_3 }}</span></div>
+    <div class="fl f4"><b>{{ icons_small.smm|safe }} {{ u.fl_4_t }}</b><span>{{ u.fl_4 }}</span></div>
+  </div>
+  <div class="stage-stats">
+    <a href="/agents"><b>{{ agent_total }}</b><span>{{ u.hs_agents }}</span></a>
+    <div><b>4</b><span>{{ u.hs_langs }}</span></div>
+    <div><b>6 {{ u.hs_min }}</b><span>{{ u.hs_leads }}</span></div>
+    <div><b>−95%</b><span>{{ u.hs_save }}</span></div>
+  </div>
+</section>
+
+<section id="why" class="wrap section">
+  <p class="eyebrow">{{ u.why_eyebrow }}</p>
+  <h2>{{ u.why_h2 }}</h2>
+  <div class="why-tbl" role="table">
+    <div class="why-row head" role="row"><span role="columnheader">{{ u.why_col_need }}</span><span role="columnheader">{{ u.why_col_gpt }}</span><span role="columnheader" class="ax">Axon</span></div>
+    {% for i in range(1, 7) %}
+    <div class="why-row" role="row">
+      <span role="cell">{{ u['why_%d'|format(i)] }}</span>
+      <span role="cell" class="no"><b class="x">✗</b>{{ u['why_%d_gpt'|format(i)] }}</span>
+      <span role="cell" class="ax"><b class="ok">✓</b>{{ u['why_%d_ax'|format(i)] }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="demo" class="wrap section">
+  <p class="eyebrow">{{ u.demo_h }}</p>
+  <div class="shot-glow"><div class="shot" aria-label="{{ c.brand }}">
+    <div class="shot-bar"><span></span><span></span><span></span><code>axon · new team</code></div>
+    <div class="shot-body single">
+      <div class="shot-main">
+        <div class="chat">
+          <div class="msg me"><b>{{ u.mock_you }}</b><p>{{ u.mock_request }}</p></div>
+          <div class="msg ai"><b>{{ c.brand }}</b><p>{{ u.mock_intro|safe }}</p>
+            <div class="picks">
+              <span class="pick on"><span class="tick">✓</span><span>{{ u.mock_pick1|safe }}</span></span>
+              <span class="pick on"><span class="tick">✓</span><span>{{ u.mock_pick2|safe }}</span></span>
+              <span class="pick"><span class="tick"></span><span>{{ u.mock_pick3|safe }}</span></span>
+            </div>
+            <span class="btn btn-primary btn-sm">{{ u.mock_button }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section id="outcomes" class="wrap section">
+  <p class="eyebrow">{{ u.outcome_eyebrow }}</p>
+  <h2>{{ u.outcome_h2 }}</h2>
+  <div class="grid-3">
+    {% for i in range(1, 4) %}
+    <article class="card outcome"><span class="outcome-n">0{{ i }}</span><h3>{{ u['outcome_%d_t'|format(i)] }}</h3><p>{{ u['outcome_%d'|format(i)] }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="services" class="wrap section">
+  <p class="eyebrow">{{ u.services_eyebrow }}</p>
+  <h2>{{ u.services_h2 }}</h2>
+  <div class="grid-3">
+    {% for sid in c.services %}{% set s = L.services[sid] %}
+    <article class="card service">
+      <div class="svc-head"><span class="svc-ico svc-{{ sid }}" aria-hidden="true">{{ icons[sid]|safe }}</span>
+        <div><h3>{{ s.title }}</h3><span class="svc-agent">{{ s.agent }}</span></div></div>
+      <p>{{ s.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="cat-cloud">
+    {% for k, label in cats.items() %}<a class="cat-chip" href="/agents#{{ k }}">{{ label }}</a>{% endfor %}
+    <a class="btn btn-secondary" href="/agents">{{ u.catalog_link.format(n=agent_total) }}</a>
+  </div>
+</section>
+
+<section id="templates" class="wrap section">
+  <p class="eyebrow">{{ u.packs_eyebrow }}</p>
+  <h2>{{ u.packs_h2 }}</h2>
+  <p class="sub">{{ u.packs_land_sub }}</p>
+  <div class="grid-3">
+    {% for p in packs %}
+    <a class="card pack-tile" href="/signup">
+      <span class="pack-ico pk-{{ p.key }}" aria-hidden="true">{{ pack_icons[p.key]|safe }}</span>
+      <h3>{{ p.name }}</h3><p>{{ p.blurb }}</p>
+      <span class="pack-go">{{ u.pack_agents.format(n=p.agents|length) }} · {{ u.pack_land_btn }} →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="setup" class="wrap section">
+  {% set q = request.query_params.get('setup', '') %}
+  {% set cur = c.prices.default.get(lang, 'USD') %}
+  <div class="setup card">
+    <div class="setup-copy">
+      <p class="eyebrow">{{ u.setup_eyebrow }}</p>
+      <h2>{{ u.setup_h2 }}</h2>
+      <p class="sub">{{ u.setup_sub }}</p>
+      <ul class="setup-list">
+        {% for i in range(1, 5) %}<li><span class="vs-check">✓</span>{{ u['setup_%d'|format(i)] }}</li>{% endfor %}
+      </ul>
+      <p class="setup-price"><b>{% if cur == 'UZS' %}{{ c.setup.price_uzs|thousands }} {{ u.cur_UZS }}{% elif cur == 'KZT' %}{{ c.setup.price_kzt|thousands }} ₸{% else %}${{ c.setup.price_usd }}{% endif %}</b> · {{ u.setup_once }}</p>
+    </div>
+    <form method="post" action="/setup-request" class="form setup-form">
+      {% if q == 'ok' %}<p class="notice ok">{{ u.setup_ok }}</p>{% elif q == 'invalid' %}<p class="error">{{ u.setup_invalid }}</p>{% endif %}
+      <label>{{ u.setup_name }}<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>{{ u.setup_contact }}<input name="contact" required maxlength="80" placeholder="+998 90 123 45 67 / @username"></label>
+      <label>{{ u.setup_business }}<input name="business" maxlength="120"></label>
+      <label>{{ u.setup_message }}<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      <button type="submit" class="btn btn-primary btn-lg">{{ u.setup_btn }}</button>
+    </form>
+  </div>
+</section>
+
+<section id="compare" class="wrap section">
+  <p class="eyebrow">{{ u.compare_eyebrow }}</p>
+  <h2>{{ u.compare_h2 }}</h2>
+  {% set human_total = c.compare | sum(attribute='human_cost') %}
+  {% set ai_price = plans.business.price|int %}
+  {% set saving = ((1 - ai_price / human_total) * 100)|round|int %}
+  <div class="vs">
+    <article class="vs-card team">
+      <p class="vs-label">{{ u.team_title }}</p>
+      <p class="vs-price"><b>{{ c.currency_symbol }}{{ human_total }}</b><span>{{ u.per_month }}</span></p>
+      <p class="vs-sub">{{ u.total_human }}</p>
+      <ul class="vs-list">
+        {% for r in c.compare %}{% set t = L.compare[r.id] %}
+        <li><span class="vs-dot"></span><div><b>{{ t.role }}</b> <span class="vs-cost">{{ c.currency_symbol }}{{ r.human_cost }}</span><em>{{ t.human }}</em></div></li>
+        {% endfor %}
+      </ul>
+    </article>
+    <div class="vs-mid" aria-hidden="true">VS</div>
+    <article class="vs-card ai">
+      <span class="save-badge">{{ u.save_badge.format(p=saving) }}</span>
+      <p class="vs-label">{{ u.ai_title }} · {{ L.plans.business.name }}</p>
+      <p class="vs-price"><b>{{ c.currency_symbol }}{{ ai_price }}</b><span>{{ u.per_month }}</span></p>
+      <p class="vs-sub">{{ u.total_ai }}</p>
+      <ul class="vs-list">
+        {% for r in c.compare %}{% set t = L.compare[r.id] %}
+        <li><span class="vs-check">✓</span><div><b>{{ t.role }}</b><em>{{ t.ai }}</em></div></li>
+        {% endfor %}
+      </ul>
+    </article>
+  </div>
+  <p class="note">{{ u.compare_note }}</p>
+</section>
+
+<section id="how" class="wrap section">
+  <p class="eyebrow">{{ u.how_eyebrow }}</p>
+  <h2>{{ u.how_h2 }}</h2>
+  <div class="grid-4">
+    {% for i in range(1, 5) %}
+    <article class="card"><span class="step">0{{ i }}</span><h3>{{ u['how_%d_t'|format(i)] }}</h3><p>{{ u['how_%d'|format(i)] }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="grid-2">
+    <article class="card big"><p class="eyebrow">{{ u.offline_eyebrow }}</p><h3>{{ u.offline_h3 }}</h3><p>{{ u.offline_text }}</p></article>
+    <article class="card big"><p class="eyebrow">{{ u.safe_eyebrow }}</p><h3>{{ u.safe_h3 }}</h3><p>{{ u.safe_text }}</p></article>
+  </div>
+</section>
+
+<section class="wrap section">
+  <p class="eyebrow">{{ u.case_eyebrow }}</p>
+  <h2>{{ c.case.name }}</h2>
+  <p class="sub">{{ L.case_text }}</p>
+  <div class="grid-4">
+    {% for s in c.case.stats %}<article class="card stat-card"><b>{{ s.value }}</b><p>{{ L.case_stats[s.id] }}</p></article>{% endfor %}
+  </div>
+</section>
+
+{% if c.offer.guarantee or c.offer.founding_spots %}
+<section id="founding" class="wrap section">
+  <div class="grid-2">
+    {% if c.offer.guarantee %}
+    <article class="card big promise"><div class="seal" aria-hidden="true">14</div>
+      <p class="eyebrow">{{ u.guarantee_eyebrow }}</p><h3>{{ u.guarantee_h3 }}</h3><p>{{ u.guarantee_text }}</p></article>
+    {% endif %}
+    {% if c.offer.founding_spots %}
+    <article class="card big founding">
+      <p class="eyebrow">{{ u.founding_eyebrow }}</p>
+      <h3>{{ u.founding_h3.format(n=c.offer.founding_spots) }}</h3>
+      <p>{{ u.founding_text.format(n=c.offer.founding_spots) }}</p>
+      <div class="spots" aria-hidden="true">{% for i in range(c.offer.founding_spots) %}<i class="{{ 'taken' if i < c.offer.founding_taken }}"></i>{% endfor %}</div>
+      <a class="btn btn-primary" href="/signup?plan=business">{{ u.founding_btn }}</a>
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section id="pricing" class="wrap section">
+  <p class="eyebrow">{{ u.pricing_eyebrow }}</p>
+  <h2>{{ u.pricing_h2 }}</h2>
+  <div class="pricing-head"><p class="sub">{{ u.pricing_sub }}</p>{{ switch() }}</div>
+  <div class="grid-3">
+    {% for key in ['starter', 'business', 'pro'] %}{% set p = plans[key] %}{% set pt = L.plans[key] %}
+    <article class="card price {{ 'featured' if key == 'business' }}">
+      {% if key == 'business' %}<span class="status ok">{{ u.most_popular }}</span>{% endif %}
+      <h3>{{ pt.name }}</h3>
+      <p class="muted">{{ pt.blurb }}</p>
+      <p class="amount">{{ price(key) }}<span>{{ u.per_month_long }}</span></p>
+      <ul>{% for f in pt.features %}<li>{{ f }}</li>{% endfor %}</ul>
+      <a class="btn {{ 'btn-primary' if key == 'business' else 'btn-secondary' }}" href="/signup?plan={{ key }}">{{ u.choose }} {{ pt.name }}</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="faq" class="wrap section">
+  <p class="eyebrow">{{ u.faq_eyebrow }}</p>
+  <h2>{{ u.faq_h2 }}</h2>
+  <div class="faq">
+    {% for fid in c.faq %}{% set f = L.faq[fid] %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}{% if fid == 'languages' %} {{ u.beta_note }}{% endif %}</p></details>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="cta">
+    <div><h2>{{ u.cta_h2 }}</h2><p class="sub">{{ u.cta_sub }}</p></div>
+    <a class="btn btn-primary btn-lg" href="/signup">{{ u.start_free }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Factory — Autonomous AI Team Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            void: '#06070B',
+            surface: '#0C0E14',
+            elevated: '#11141D',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #06070B;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(255, 255, 255, 0.18);
+      --ink: #F5F7FA;
+      --ink-soft: #A7B0C0;
+      --ink-dim: #737D91;
+      --accent-indigo: #818CF8;
+      --accent-cyan: #2DD4BF;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fullscreen Interactive Server-Grid Motion Background */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Atmospheric Depth Vignette & Top Horizon Light */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 42% at 50% -6%, rgba(129, 140, 248, 0.16) 0%, rgba(45, 212, 191, 0.05) 45%, rgba(6, 7, 11, 0) 78%),
+        radial-gradient(40% 35% at 88% 85%, rgba(45, 212, 191, 0.08) 0%, rgba(6, 7, 11, 0) 70%);
+    }
+
+    /* Precision Glass Surface with Cursor-Tracked Specular Spotlight */
+    .surface-card {
+      position: relative;
+      background: rgba(13, 16, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 240ms ease,
+                  background-color 240ms ease,
+                  box-shadow 280ms ease;
+      overflow: hidden;
+    }
+    .surface-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms ease;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(129, 140, 248, 0.13),
+        rgba(45, 212, 191, 0.04) 40%,
+        transparent 72%
+      );
+    }
+    .surface-card-hover:hover {
+      border-color: var(--border-hi);
+      background: rgba(17, 21, 32, 0.82);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 22px 44px -22px rgba(0, 0, 0, 0.85);
+    }
+    .surface-card-hover:hover::before {
+      opacity: 1;
+    }
+
+    /* Primary & Secondary Precision Buttons */
+    .btn-primary {
+      position: relative;
+      background: #F5F7FA;
+      color: #06070B;
+      border-radius: 9999px;
+      font-weight: 600;
+      overflow: hidden;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background-color 180ms ease;
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(129, 140, 248, 0.25) 50%, transparent 75%);
+      transform: translateX(-100%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 12px 30px -10px rgba(129, 140, 248, 0.45);
+    }
+    .btn-primary:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-hi);
+      color: #FFFFFF;
+    }
+
+    /* Sliding Spring Nav Pill Indicator */
+    .nav-shell {
+      position: relative;
+      background: rgba(13, 16, 24, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    #nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+      pointer-events: none;
+    }
+
+    /* Multi-Page View Choreography */
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: pageBlurIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageBlurIn {
+      0% { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* Staggered Children Reveal */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: staggerUp 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes staggerUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animated SVG Signal Path (Server Orchestration Flow) */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .signal-line {
+      stroke-dasharray: 6 10;
+      animation: dashFlow 1.8s linear infinite;
+    }
+    .signal-line-fast {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    /* Live Telemetry Pulse */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .spin-ring { animation: spinRing 0.9s linear infinite; }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .chat-msg-enter { animation: msgPop 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes typingDot {
+      0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    .typing-dot { animation: typingDot 1.1s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Input Animated Border Focus */
+    .prompt-frame {
+      background: rgba(12, 15, 22, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 220ms ease, box-shadow 260ms ease;
+    }
+    .prompt-frame:focus-within {
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.14), 0 24px 60px -20px rgba(0, 0, 0, 0.95);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-panel.open { grid-template-rows: 1fr; }
+    .faq-panel-inner { overflow: hidden; }
+
+    /* Subtle Headline Gradient Sheen */
+    .headline-metal {
+      background: linear-gradient(180deg, #FFFFFF 22%, #A6B0C3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid #818CF8;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-view.active, .stagger-item, .signal-line, .pulse-dot, .spin-ring, .chat-msg-enter, .typing-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-screen selection:bg-indigo-500/30 selection:text-white">
+  <!-- Interactive 60fps Server Mesh & Signal Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- STICKY MINIMALIST HEADER WITH SPRING-SLIDING PILL -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06070B]/70 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <button type="button" data-route="product" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-xl bg-white/[0.07] border border-white/15 flex items-center justify-center text-white group-hover:border-indigo-400/50 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 4.6L18.4 9.4l-4.6 1.8L12 15.8l-1.8-4.6-4.6-1.8 4.6-1.8L12 3z" />
+          </svg>
+        </span>
+        <span class="text-[15px] font-semibold tracking-tight text-white">Agent Factory</span>
+      </button>
+
+      <!-- Desktop Sliding-Pill Navigation (Opens Separate Pages) -->
+      <nav id="desktop-nav" aria-label="Main navigation" class="hidden md:flex items-center p-1 rounded-full nav-shell">
+        <div id="nav-indicator" aria-hidden="true"></div>
+        <button type="button" data-route="product" aria-current="page" class="nav-item relative z-10 px-4 py-1.5 text-[13px] font-medium text-white transition-colors">Product</button>
+        <button type="button" data-route="demo" class="nav-item relative z-10 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white transition-colors">Live Demo</button>
+        <button type="button" data-route="templates" class="nav-item relative z-10 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white transition-colors">Templates</button>
+        <button type="button" data-route="pricing" class="nav-item relative z-10 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white transition-colors">Pricing</button>
+        <button type="button" data-route="docs" class="nav-item relative z-10 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white transition-colors">Docs</button>
+      </nav>
+
+      <!-- Right Action + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-route="start" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-[13px] btn-primary">
+          Get started
+        </button>
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] flex items-center justify-center text-white">
+          <svg id="icon-menu-open" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8" /><line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#080A10]/95 backdrop-blur-xl">
+      <nav aria-label="Mobile navigation" class="max-w-6xl mx-auto px-5 py-4 flex flex-col gap-1">
+        <button type="button" data-route="product" class="text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Product</button>
+        <button type="button" data-route="demo" class="text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10">Live Demo</button>
+        <button type="button" data-route="templates" class="text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10">Templates</button>
+        <button type="button" data-route="pricing" class="text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10">Pricing</button>
+        <button type="button" data-route="docs" class="text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10">Docs</button>
+        <button type="button" data-route="start" class="mt-2 w-full py-2.5 text-sm btn-primary">Get started</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN MULTI-PAGE STAGE -->
+  <main class="relative z-10 flex-1">
+
+    <!-- =====================================================
+         PAGE 1: PRODUCT (HOME)
+         ===================================================== -->
+    <section id="page-product" data-page="product" class="page-view active py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Hero -->
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="stagger-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300 mb-7" style="animation-delay: 40ms">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 pulse-dot" aria-hidden="true"></span>
+            <span>Master agent v1 is live</span>
+            <span class="text-white/20" aria-hidden="true">|</span>
+            <span class="font-mono text-[11px] text-slate-400">cluster: ist-01</span>
+          </div>
+
+          <h1 class="stagger-item text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.035em] leading-[1.06] headline-metal" style="animation-delay: 110ms">
+            Build an AI team for any business in seconds.
+          </h1>
+
+          <p class="stagger-item mt-5 text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto" style="animation-delay: 180ms">
+            Describe what you do. The master agent designs, wires, and deploys isolated runtimes for your business.
+          </p>
+        </div>
+
+        <!-- Prompt Bar -->
+        <div class="stagger-item mt-10 max-w-2xl mx-auto" style="animation-delay: 240ms">
+          <form id="generator-form" class="prompt-frame rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2" novalidate>
+            <label for="business-input" class="sr-only">Describe your business</label>
+            <div class="flex items-center gap-3 flex-1 px-3.5 py-2">
+              <span class="font-mono text-xs text-indigo-400 select-none" aria-hidden="true">&gt;_</span>
+              <input
+                id="business-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Describe your business…"
+                class="w-full bg-transparent text-[15px] text-white placeholder-slate-500 focus:outline-none"
+              />
+            </div>
+            <button type="submit" id="generate-btn" class="btn-primary px-6 py-3 text-sm shrink-0">
+              Generate
+            </button>
+          </form>
+
+          <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+            <span>Presets:</span>
+            <button type="button" class="prompt-chip px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 hover:border-white/25 hover:text-white transition-colors" data-prompt="Specialty coffee shop with table bookings">Cafe</button>
+            <button type="button" class="prompt-chip px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 hover:border-white/25 hover:text-white transition-colors" data-prompt="Real estate agency in Istanbul">Real estate</button>
+            <button type="button" class="prompt-chip px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 hover:border-white/25 hover:text-white transition-colors" data-prompt="IELTS education center">Education</button>
+            <button type="button" class="prompt-chip px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 hover:border-white/25 hover:text-white transition-colors" data-prompt="Online clothing store">Online store</button>
+          </div>
+        </div>
+
+        <!-- Animated Server Orchestration Topology Connector -->
+        <div class="hidden lg:block max-w-4xl mx-auto mt-8 -mb-1" aria-hidden="true">
+          <svg id="topology-svg" class="w-full h-14 overflow-visible" viewBox="0 0 900 56" fill="none">
+            <path class="topo-path signal-line" d="M450 0 C450 28, 112 18, 112 56" stroke="url(#sigGrad)" stroke-width="1.35" />
+            <path class="topo-path signal-line" d="M450 0 C450 28, 338 22, 338 56" stroke="url(#sigGrad)" stroke-width="1.35" />
+            <path class="topo-path signal-line" d="M450 0 C450 28, 562 22, 562 56" stroke="url(#sigGrad)" stroke-width="1.35" />
+            <path class="topo-path signal-line" d="M450 0 C450 28, 788 18, 788 56" stroke="url(#sigGrad)" stroke-width="1.35" />
+            <circle cx="450" cy="4" r="3.5" fill="#818CF8" />
+            <defs>
+              <linearGradient id="sigGrad" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818CF8" stop-opacity="0.7" />
+                <stop offset="1" stop-color="#2DD4BF" stop-opacity="0.25" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Active Runtime Team Grid -->
+        <div class="mt-8 lg:mt-0">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+            <div class="flex items-center gap-2.5 text-xs">
+              <span class="font-mono uppercase tracking-wider text-slate-500">Runtime Blueprint</span>
+              <span class="text-white/20">/</span>
+              <span id="team-context-badge" class="font-medium text-slate-200">Default 4-agent cluster</span>
+            </div>
+            <button type="button" id="reset-team-btn" class="hidden text-xs font-medium text-indigo-300 hover:text-white transition-colors">
+              Reset cluster
+            </button>
+          </div>
+
+          <!-- 1.5s Animated Synthesis Console -->
+          <div id="thinking-loader" class="hidden surface-card p-8 sm:p-10 text-center" role="status" aria-live="polite">
+            <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/15 flex items-center justify-center mx-auto">
+              <svg class="w-5 h-5 text-indigo-400 spin-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="mt-4 text-base font-medium text-white">Master agent is thinking…</p>
+            <p id="thinking-substep" class="mt-1.5 font-mono text-xs text-slate-400">[01] Parsing business topology…</p>
+            <div class="mt-5 max-w-xs mx-auto h-1 rounded-full bg-white/10 overflow-hidden">
+              <div id="thinking-bar" class="h-full w-0 bg-gradient-to-r from-indigo-400 to-teal-300 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <!-- 4 Agent Cards -->
+          <div id="agent-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Minimalist Architecture Steps + Quiet Next-Page Actions -->
+        <div class="mt-16 pt-12 border-t border-white/[0.07] grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="surface-card surface-card-hover p-6">
+            <p class="font-mono text-[11px] text-indigo-300">01 / TELL</p>
+            <h2 class="mt-2.5 text-base font-semibold text-white">Single-sentence spec</h2>
+            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">Describe your operations once. The orchestrator infers roles, guardrails, and memory scopes.</p>
+          </div>
+          <div class="surface-card surface-card-hover p-6">
+            <p class="font-mono text-[11px] text-teal-300">02 / REVIEW</p>
+            <h2 class="mt-2.5 text-base font-semibold text-white">Inspect &amp; tune</h2>
+            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">Edit instructions, attach knowledge files, and simulate real customer threads before going live.</p>
+          </div>
+          <div class="surface-card surface-card-hover p-6">
+            <p class="font-mono text-[11px] text-slate-300">03 / LAUNCH</p>
+            <h2 class="mt-2.5 text-base font-semibold text-white">Zero-downtime deploy</h2>
+            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">Bind Telegram, Instagram, WhatsApp, and Gmail with isolated webhooks and live logs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 2: LIVE DEMO (UZBEK BOOKING + INFRASTRUCTURE)
+         ===================================================== -->
+    <section id="page-demo" data-page="demo" class="page-view py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 lg:pt-2">
+            <p class="font-mono text-xs text-teal-300 uppercase tracking-wider">Live execution</p>
+            <h1 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] headline-metal">
+              Lead Qualifier in real time.
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
+              Watch the Lead Qualifier respond to a prospective student in Uzbek, extract level and score targets, and commit a consultation slot to Google Calendar.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <button type="button" id="replay-chat-btn" class="btn-primary px-5 py-2.5 text-xs inline-flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" />
+                </svg>
+                Replay trace
+              </button>
+              <button type="button" id="toggle-translation-btn" aria-pressed="false" class="btn-ghost px-5 py-2.5 text-xs">
+                <span id="translation-btn-label">Show English subtitles</span>
+              </button>
+            </div>
+
+            <!-- Integrations Grid -->
+            <div class="mt-10 pt-8 border-t border-white/[0.08]">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-4">Native connectors</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  Telegram
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
+                  Instagram
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg>
+                  WhatsApp
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  Gmail
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+                  Google Sheets
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                  Google Calendar
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12H12l4.5-6"/><path d="M12 12l4.5 6"/></svg>
+                  n8n
+                </div>
+                <div class="surface-card surface-card-hover px-3.5 py-2.5 text-xs font-medium text-slate-200 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                  Ollama
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Chat + Live Event Stream -->
+          <div class="lg:col-span-7 flex justify-center lg:justify-end">
+            <div class="w-full max-w-[410px] surface-card p-2.5">
+              <div class="rounded-[14px] bg-[#07090F] border border-white/[0.07] overflow-hidden flex flex-col">
+                <div class="px-4 py-3.5 border-b border-white/[0.07] flex items-center justify-between bg-white/[0.02]">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white text-void text-xs font-bold flex items-center justify-center">LQ</div>
+                    <div>
+                      <p class="text-sm font-semibold text-white leading-tight">Lead Qualifier</p>
+                      <p class="text-[11px] text-teal-300 flex items-center gap-1.5 mt-0.5 font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full bg-teal-400 pulse-dot"></span>
+                        tg-webhook · active
+                      </p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400 px-2 py-0.5 rounded-md bg-white/[0.05] border border-white/10">UZ</span>
+                </div>
+
+                <div id="chat-messages" class="p-4 space-y-3 h-[390px] overflow-y-auto flex flex-col" aria-live="polite"></div>
+
+                <div id="chat-typing" class="hidden px-4 pb-3">
+                  <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/[0.06] border border-white/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300 typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300 typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-300 typing-dot"></span>
+                  </div>
+                </div>
+
+                <div class="px-4 py-3 border-t border-white/[0.07] flex items-center justify-between text-xs text-slate-500">
+                  <span>Xabar yozing…</span>
+                  <span class="font-mono text-[11px] text-slate-400">Encrypted</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 3: TEMPLATES
+         ===================================================== -->
+    <section id="page-templates" data-page="templates" class="page-view py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="font-mono text-xs text-indigo-300 uppercase tracking-wider">Blueprints</p>
+            <h1 class="mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] headline-metal">Production templates.</h1>
+            <p class="mt-3 text-sm sm:text-base text-slate-400">Load any verified 4-agent cluster directly into the orchestrator.</p>
+          </div>
+
+          <div id="template-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter templates">
+            <button type="button" data-category="all" aria-pressed="true" class="filter-chip px-3.5 py-1.5 text-xs btn-primary">All</button>
+            <button type="button" data-category="Real estate" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">Real estate</button>
+            <button type="button" data-category="Food" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">Food</button>
+            <button type="button" data-category="Education" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">Education</button>
+            <button type="button" data-category="E-commerce" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">E-commerce</button>
+            <button type="button" data-category="Health" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">Health</button>
+            <button type="button" data-category="Marketing" aria-pressed="false" class="filter-chip px-3.5 py-1.5 text-xs btn-ghost">Marketing</button>
+          </div>
+        </div>
+
+        <div id="templates-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 4: PRICING + FAQ
+         ===================================================== -->
+    <section id="page-pricing" data-page="pricing" class="page-view py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <p class="font-mono text-xs text-teal-300 uppercase tracking-wider">Pricing</p>
+            <h1 class="mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] headline-metal">Predictable infrastructure.</h1>
+          </div>
+
+          <div class="inline-flex items-center p-1 rounded-full nav-shell self-start sm:self-auto" role="group" aria-label="Billing interval">
+            <button type="button" id="billing-monthly" aria-pressed="true" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-void">Monthly</button>
+            <button type="button" id="billing-yearly" aria-pressed="false" class="px-4 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white">Yearly</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="surface-card surface-card-hover p-6 flex flex-col">
+            <h2 class="text-sm font-semibold text-white">Free</h2>
+            <p class="mt-1 text-xs text-slate-400">Prototype your first AI cluster.</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-3xl font-semibold tracking-tight text-white">$—</span>
+              <span class="text-xs text-slate-500">/ mo</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-500 billing-note">No card required</p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-300 flex-1">
+              <li>1 workspace cluster</li>
+              <li>Up to 2 active agents</li>
+              <li>Sandbox testing</li>
+            </ul>
+            <button type="button" data-select-plan="Free" class="mt-7 w-full py-2.5 text-xs btn-ghost">Start Free</button>
+          </div>
+
+          <div class="surface-card surface-card-hover p-6 flex flex-col">
+            <h2 class="text-sm font-semibold text-white">Starter</h2>
+            <p class="mt-1 text-xs text-slate-400">Deploy on core channels.</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-3xl font-semibold tracking-tight text-white">$—</span>
+              <span class="text-xs text-slate-500">/ mo</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-500 billing-note">Billed monthly</p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-300 flex-1">
+              <li>Up to 4 active agents</li>
+              <li>Telegram &amp; Gmail</li>
+              <li>Sheets &amp; Calendar sync</li>
+            </ul>
+            <button type="button" data-select-plan="Starter" class="mt-7 w-full py-2.5 text-xs btn-ghost">Choose Starter</button>
+          </div>
+
+          <div class="surface-card surface-card-hover p-6 flex flex-col border-indigo-400/50 bg-indigo-500/[0.08]">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-semibold text-white">Pro</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-void">Popular</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-300">Full omnichannel runtime.</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-3xl font-semibold tracking-tight text-white">$—</span>
+              <span class="text-xs text-slate-400">/ mo</span>
+            </div>
+            <p class="mt-1 text-[11px] text-teal-300 billing-note">Billed monthly</p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-100 flex-1">
+              <li>Unlimited custom agents</li>
+              <li>Telegram, Instagram, WhatsApp &amp; Gmail</li>
+              <li>n8n webhooks &amp; Ollama endpoints</li>
+              <li>Knowledge base files</li>
+            </ul>
+            <button type="button" data-select-plan="Pro" class="mt-7 w-full py-2.5 text-xs btn-primary">Choose Pro</button>
+          </div>
+
+          <div class="surface-card surface-card-hover p-6 flex flex-col">
+            <h2 class="text-sm font-semibold text-white">Agency</h2>
+            <p class="mt-1 text-xs text-slate-400">Multi-tenant client clusters.</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-3xl font-semibold tracking-tight text-white">$—</span>
+              <span class="text-xs text-slate-500">/ mo</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-500 billing-note">Billed monthly</p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-300 flex-1">
+              <li>Isolated client workspaces</li>
+              <li>White-label portals</li>
+              <li>Dedicated onboarding</li>
+            </ul>
+            <button type="button" data-select-plan="Agency" class="mt-7 w-full py-2.5 text-xs btn-ghost">Contact Agency</button>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="mt-16 pt-12 border-t border-white/[0.07] max-w-3xl">
+          <h2 class="text-xl font-semibold tracking-tight text-white">Questions</h2>
+          <div class="mt-6 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+            <div>
+              <button type="button" class="faq-trigger w-full py-4 text-left flex items-center justify-between gap-4" aria-expanded="true" aria-controls="faq-1">
+                <span class="text-sm font-medium text-white">How does the master agent provision a team from one sentence?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="faq-1" class="faq-panel open"><div class="faq-panel-inner"><p class="pb-4 text-sm text-slate-400 leading-relaxed">The orchestrator parses your business description into four isolated agent specs with scoped prompts, handoff rules, and channel connectors.</p></div></div>
+            </div>
+            <div>
+              <button type="button" class="faq-trigger w-full py-4 text-left flex items-center justify-between gap-4" aria-expanded="false" aria-controls="faq-2">
+                <span class="text-sm font-medium text-white">Can I edit prompts and permissions before launching?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="faq-2" class="faq-panel"><div class="faq-panel-inner"><p class="pb-4 text-sm text-slate-400 leading-relaxed">Yes. Every agent opens in a review workspace where you can modify instructions, upload documents, and test conversations safely.</p></div></div>
+            </div>
+            <div>
+              <button type="button" class="faq-trigger w-full py-4 text-left flex items-center justify-between gap-4" aria-expanded="false" aria-controls="faq-3">
+                <span class="text-sm font-medium text-white">Which languages are supported natively?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="faq-3" class="faq-panel"><div class="faq-panel-inner"><p class="pb-4 text-sm text-slate-400 leading-relaxed">Agents communicate fluently in English, Kazakh, Uzbek, Turkish, Russian, and major European languages, auto-matching each user.</p></div></div>
+            </div>
+            <div>
+              <button type="button" class="faq-trigger w-full py-4 text-left flex items-center justify-between gap-4" aria-expanded="false" aria-controls="faq-4">
+                <span class="text-sm font-medium text-white">How do Telegram, Instagram, and Gmail connections work?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="faq-4" class="faq-panel"><div class="faq-panel-inner"><p class="pb-4 text-sm text-slate-400 leading-relaxed">Connect Telegram via BotFather token, Instagram and WhatsApp via Meta permissions, and Gmail, Sheets, and Calendar via OAuth.</p></div></div>
+            </div>
+            <div>
+              <button type="button" class="faq-trigger w-full py-4 text-left flex items-center justify-between gap-4" aria-expanded="false" aria-controls="faq-5">
+                <span class="text-sm font-medium text-white">Can I route models through local Ollama or n8n?</span>
+                <svg class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="faq-5" class="faq-panel"><div class="faq-panel-inner"><p class="pb-4 text-sm text-slate-400 leading-relaxed">Yes. Pro and Agency plans support private Ollama endpoints and n8n webhook actions for custom infrastructure pipelines.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 5: DOCS
+         ===================================================== -->
+    <section id="page-docs" data-page="docs" class="page-view py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <aside class="md:col-span-3">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-3">Documentation</p>
+            <div id="docs-nav" class="flex md:flex-col gap-1 overflow-x-auto pb-2 md:pb-0">
+              <button type="button" data-doc="quickstart" class="doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium bg-white/10 text-white border border-white/10 whitespace-nowrap">Quickstart</button>
+              <button type="button" data-doc="architecture" class="doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white whitespace-nowrap">Runtime Architecture</button>
+              <button type="button" data-doc="channels" class="doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white whitespace-nowrap">Channel Connectors</button>
+              <button type="button" data-doc="self-hosting" class="doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white whitespace-nowrap">n8n &amp; Ollama</button>
+            </div>
+          </aside>
+          <article id="docs-content" class="md:col-span-9 surface-card p-7 sm:p-10 space-y-5"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 6: GET STARTED
+         ===================================================== -->
+    <section id="page-start" data-page="start" class="page-view py-16 sm:py-24">
+      <div class="max-w-md mx-auto px-5">
+        <div class="surface-card p-7 sm:p-9">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-teal-300">Provision workspace</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-tight text-white">Your first AI team is one sentence away.</h1>
+          <p class="mt-2 text-sm text-slate-400">Configure your cluster plan and business prompt.</p>
+
+          <form id="onboarding-form" class="mt-6 space-y-4">
+            <div>
+              <label for="onboard-plan" class="block text-xs font-medium text-slate-300 mb-1.5">Plan</label>
+              <select id="onboard-plan" class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090F] border border-white/15 text-sm text-white focus:outline-none focus:border-indigo-400">
+                <option value="Free">Free</option>
+                <option value="Starter">Starter</option>
+                <option value="Pro" selected>Pro (Popular)</option>
+                <option value="Agency">Agency</option>
+              </select>
+            </div>
+            <div>
+              <label for="onboard-biz" class="block text-xs font-medium text-slate-300 mb-1.5">Business sentence</label>
+              <input id="onboard-biz" type="text" required placeholder="e.g. IELTS education center in Istanbul" class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090F] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+            <div>
+              <label for="onboard-email" class="block text-xs font-medium text-slate-300 mb-1.5">Work email</label>
+              <input id="onboard-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090F] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            </div>
+            <button type="submit" class="w-full py-3 text-sm btn-primary mt-2">Deploy workspace</button>
+          </form>
+
+          <div id="onboarding-success" class="hidden mt-6 p-4 rounded-xl bg-teal-500/10 border border-teal-400/30 text-sm text-white">
+            <p class="font-medium text-teal-200">Workspace queued for provisioning.</p>
+            <p id="onboarding-summary" class="mt-1 text-xs text-slate-300"></p>
+            <button type="button" data-route="product" class="mt-4 text-xs font-medium text-white underline underline-offset-4">Back to Product</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/[0.07] py-7 mt-auto">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 Agent Factory &middot; Istanbul</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <button type="button" data-route="product" class="hover:text-white transition-colors">Product</button>
+        <button type="button" data-route="demo" class="hover:text-white transition-colors">Live Demo</button>
+        <button type="button" data-route="templates" class="hover:text-white transition-colors">Templates</button>
+        <button type="button" data-route="pricing" class="hover:text-white transition-colors">Pricing</button>
+        <button type="button" data-route="docs" class="hover:text-white transition-colors">Docs</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-white text-void px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    (() => {
+      // ============================================================
+      // 1. LIVE 60FPS SERVER-MESH & SIGNAL MOTION CANVAS BACKGROUND
+      // ============================================================
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: -999, y: -999, tx: -999, ty: -999 };
+      const CELL = 56;
+      const pulses = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        // Update cursor-tracked spotlight on hovered surface cards
+        document.querySelectorAll('.surface-card-hover').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      }, { passive: true });
+
+      function spawnPulse() {
+        const horiz = Math.random() > 0.45;
+        const cols = Math.ceil(width / CELL);
+        const rows = Math.ceil(height / CELL);
+        const speed = 1.4 + Math.random() * 1.6;
+        pulses.push({
+          horiz,
+          x: horiz ? -60 : Math.floor(Math.random() * cols) * CELL,
+          y: horiz ? Math.floor(Math.random() * rows) * CELL : -60,
+          speed,
+          len: 55 + Math.random() * 70,
+          hue: Math.random() > 0.5 ? '129, 140, 248' : '45, 212, 191',
+          alpha: 0.22 + Math.random() * 0.22,
+        });
+      }
+      for (let i = 0; i < 9; i++) spawnPulse();
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let animFrameId = null;
+
+      function drawBackground() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Smooth pointer follow
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+
+        // Subtle architectural server grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += CELL) {
+          ctx.moveTo(x + 0.5, 0);
+          ctx.lineTo(x + 0.5, height);
+        }
+        for (let y = 0; y <= height; y += CELL) {
+          ctx.moveTo(0, y + 0.5);
+          ctx.lineTo(width, y + 0.5);
+        }
+        ctx.stroke();
+
+        // Precision intersection nodes illuminated near pointer
+        for (let x = 0; x <= width; x += CELL) {
+          for (let y = 0; y <= height; y += CELL) {
+            const dx = x - pointer.x;
+            const dy = y - pointer.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 220) {
+              const strength = 1 - dist / 220;
+              ctx.fillStyle = `rgba(129, 140, 248, ${0.08 + strength * 0.42})`;
+              ctx.beginPath();
+              ctx.arc(x + 0.5, y + 0.5, 1.3 + strength * 1.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // Traveling server data pulses along grid lines
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const p = pulses[i];
+          if (p.horiz) {
+            p.x += p.speed;
+            const grad = ctx.createLinearGradient(p.x - p.len, p.y, p.x, p.y);
+            grad.addColorStop(0, `rgba(${p.hue}, 0)`);
+            grad.addColorStop(1, `rgba(${p.hue}, ${p.alpha})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(p.x - p.len, p.y + 0.5);
+            ctx.lineTo(p.x, p.y + 0.5);
+            ctx.stroke();
+            if (p.x - p.len > width) pulses.splice(i, 1);
+          } else {
+            p.y += p.speed;
+            const grad = ctx.createLinearGradient(p.x, p.y - p.len, p.x, p.y);
+            grad.addColorStop(0, `rgba(${p.hue}, 0)`);
+            grad.addColorStop(1, `rgba(${p.hue}, ${p.alpha})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(p.x + 0.5, p.y - p.len);
+            ctx.lineTo(p.x + 0.5, p.y);
+            ctx.stroke();
+            if (p.y - p.len > height) pulses.splice(i, 1);
+          }
+        }
+        if (pulses.length < 11 && Math.random() < 0.06) spawnPulse();
+
+        if (!prefersReduced) {
+          animFrameId = requestAnimationFrame(drawBackground);
+        }
+      }
+      drawBackground();
+
+      // ============================================================
+      // 2. DATA & BLUEPRINTS
+      // ============================================================
+      const ICONS = {
+        target: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+        headset: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg>',
+        fileText: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+        penTool: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>',
+        calendar: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>',
+        utensils: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+        building: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg>',
+        graduation: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+        shoppingBag: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>',
+        heartPulse: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+        megaphone: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/></svg>',
+      };
+
+      const DEFAULT_AGENTS = [
+        { name: 'Lead Qualifier', icon: 'target', desc: 'Qualifies inbound leads and books consultations.', channel: 'Telegram · Instagram' },
+        { name: 'Support Desk', icon: 'headset', desc: 'Resolves FAQs and routes escalations cleanly.', channel: 'WhatsApp · Gmail' },
+        { name: 'Documents', icon: 'fileText', desc: 'Generates quotes and syncs structured records.', channel: 'Sheets · Drive' },
+        { name: 'Content Writer', icon: 'penTool', desc: 'Drafts updates, captions, and launch emails.', channel: 'Instagram · Email' },
+      ];
+
+      const BLUEPRINTS = [
+        {
+          label: 'Hospitality & Food cluster',
+          keywords: ['cafe', 'coffee', 'restaurant', 'bakery', 'food', 'bistro', 'pizza'],
+          agents: [
+            { name: 'Table Host', icon: 'calendar', desc: 'Books tables and sends guest reminders.', channel: 'WhatsApp · Calendar' },
+            { name: 'Menu Concierge', icon: 'utensils', desc: 'Answers menu and allergen questions.', channel: 'Telegram · Instagram' },
+            { name: 'Prep & Vendor Docs', icon: 'fileText', desc: 'Logs inventory notes and catering quotes.', channel: 'Sheets · Gmail' },
+            { name: 'Local Promo Writer', icon: 'penTool', desc: 'Writes weekly specials and review replies.', channel: 'Instagram' },
+          ],
+        },
+        {
+          label: 'Real Estate cluster',
+          keywords: ['real estate', 'property', 'apartment', 'broker', 'rental', 'housing'],
+          agents: [
+            { name: 'Buyer Qualifier', icon: 'target', desc: 'Captures budget, district, and timeline.', channel: 'WhatsApp · Instagram' },
+            { name: 'Viewing Scheduler', icon: 'calendar', desc: 'Books property tours to your calendar.', channel: 'Calendar · Telegram' },
+            { name: 'Listing Docs', icon: 'building', desc: 'Prepares property briefs and CRM rows.', channel: 'Sheets · Gmail' },
+            { name: 'Listing Copywriter', icon: 'penTool', desc: 'Writes clean multilingual property copy.', channel: 'Portals · Email' },
+          ],
+        },
+        {
+          label: 'Education & Consulting cluster',
+          keywords: ['consulting', 'education', 'school', 'course', 'academy', 'ielts', 'tutor', 'student'],
+          agents: [
+            { name: 'Admissions Qualifier', icon: 'graduation', desc: 'Checks student level and target score.', channel: 'Telegram · Instagram' },
+            { name: 'Consultation Booker', icon: 'calendar', desc: 'Schedules free placement consultations.', channel: 'Calendar · WhatsApp' },
+            { name: 'Syllabus & Proposals', icon: 'fileText', desc: 'Drafts study plans and enrollment notes.', channel: 'Gmail · Sheets' },
+            { name: 'Study Content Writer', icon: 'penTool', desc: 'Creates weekly lessons and updates.', channel: 'Telegram · Email' },
+          ],
+        },
+        {
+          label: 'E-commerce cluster',
+          keywords: ['online store', 'ecommerce', 'e-commerce', 'shop', 'store', 'clothing', 'retail', 'brand'],
+          agents: [
+            { name: 'Shopping Assistant', icon: 'shoppingBag', desc: 'Recommends sizes and bundles in chat.', channel: 'Instagram · WhatsApp' },
+            { name: 'Order Support', icon: 'headset', desc: 'Tracks deliveries and handles returns.', channel: 'Gmail · WhatsApp' },
+            { name: 'Catalog & Invoices', icon: 'fileText', desc: 'Keeps SKU sheets and quotes synced.', channel: 'Sheets · n8n' },
+            { name: 'Product Copywriter', icon: 'penTool', desc: 'Writes product pages and launch emails.', channel: 'Storefront · Email' },
+          ],
+        },
+      ];
+
+      const TEMPLATES = [
+        { category: 'Real estate', title: 'Brokerage Lead & Viewing Team', icon: 'building', desc: 'Qualify apartment buyers, schedule tours, and log leads in Sheets.', agents: ['Buyer Qualifier', 'Viewing Scheduler', 'Listing Docs', 'Copywriter'], prompt: 'Real estate agency in Istanbul' },
+        { category: 'Food', title: 'Cafe & Restaurant Guest Desk', icon: 'utensils', desc: 'Book tables, answer allergen questions, and draft weekly specials.', agents: ['Table Host', 'Menu Concierge', 'Vendor Docs', 'Promo Writer'], prompt: 'Specialty coffee shop with table bookings' },
+        { category: 'Education', title: 'Academy Admissions Team', icon: 'graduation', desc: 'Reply to students in Uzbek or English and book level-check calls.', agents: ['Admissions', 'Booker', 'Syllabus Docs', 'Study Writer'], prompt: 'IELTS education center' },
+        { category: 'E-commerce', title: 'Online Store Sales & Support', icon: 'shoppingBag', desc: 'Recommend sizes in DMs, track orders, and write product copy.', agents: ['Shop Assistant', 'Order Support', 'Catalog Docs', 'Copywriter'], prompt: 'Online clothing store' },
+        { category: 'Health', title: 'Clinic Intake & Patient Care', icon: 'heartPulse', desc: 'Collect booking preferences and send calm visit reminders.', agents: ['Patient Intake', 'Booking Desk', 'Prep Docs', 'Updates'], prompt: 'Private dental clinic with appointment reminders' },
+        { category: 'Marketing', title: 'Agency Operations Team', icon: 'megaphone', desc: 'Capture campaign briefs, organize reports, and draft copy.', agents: ['Brief Qualifier', 'Client Desk', 'Report Docs', 'Campaign Writer'], prompt: 'Digital marketing consulting agency' },
+      ];
+
+      const CHAT_SCRIPT = [
+        { sender: 'user', text: "Assalomu alaykum! IELTS kurslari va narxlari haqida ma'lumot olsam bo'ladimi?", en: 'Hello! Could I get information about your IELTS courses and pricing?', time: '09:41' },
+        { sender: 'agent', text: "Va alaykum assalom! Albatta. Hozirgi ingliz tili darajangiz qanday va maqsadingiz nechchi ball?", en: 'Hello! Of course. What is your current English level and target score?', time: '09:41' },
+        { sender: 'user', text: 'Intermediate darajadaman, 7.0+ ball olishim kerak.', en: 'I am Intermediate and need 7.0+.', time: '09:42' },
+        { sender: 'agent', text: "Ajoyib maqsad! Sizga 3 oylik Intensive IELTS guruhi mos keladi. Bepul daraja aniqlash konsultatsiyasini ertaga soat 15:00 ga belgilab qo'yaymi?", en: 'Great goal! Our 3-month Intensive IELTS group fits best. Shall I book a free consultation for tomorrow at 15:00?', time: '09:42' },
+        { sender: 'user', text: 'Ha, ertaga 15:00 menga qulay.', en: 'Yes, tomorrow at 15:00 works for me.', time: '09:42' },
+        { sender: 'agent', text: "Kelishdik! Ertaga soat 15:00 ga band qilindi. Telegram orqali eslatma yuboraman.", en: 'Confirmed! Booked for tomorrow at 15:00. I will send a Telegram reminder.', time: '09:43', booking: true },
+      ];
+
+      const DOCS_DATA = {
+        quickstart: `
+          <h1 class="text-2xl font-semibold tracking-tight text-white">Quickstart</h1>
+          <p class="text-sm text-slate-400 leading-relaxed">Agent Factory turns one plain-language sentence into an isolated cluster of four production agents.</p>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-300">
+            <li>Describe your business on the <strong class="text-white font-medium">Product</strong> page.</li>
+            <li>Review generated roles, prompts, and tool scopes.</li>
+            <li>Bind Telegram, Instagram, WhatsApp, or Gmail to go live.</li>
+          </ol>
+        `,
+        architecture: `
+          <h1 class="text-2xl font-semibold tracking-tight text-white">Runtime Architecture</h1>
+          <p class="text-sm text-slate-400 leading-relaxed">Each workspace runs isolated agent containers with scoped memory, structured tool calling, and deterministic webhook queues.</p>
+          <div class="p-4 rounded-xl bg-[#07090F] border border-white/10 font-mono text-xs text-teal-300 space-y-1">
+            <p>orchestrator.compile(prompt) &rarr; 4 agent specs</p>
+            <p>runtime.isolate(workspace_id) &rarr; dedicated queues</p>
+            <p>connectors.bind([telegram, instagram, gmail, calendar])</p>
+          </div>
+        `,
+        channels: `
+          <h1 class="text-2xl font-semibold tracking-tight text-white">Channel Connectors</h1>
+          <p class="text-sm text-slate-400 leading-relaxed">Attach messaging and Workspace channels without maintaining your own webhook servers.</p>
+          <ul class="list-disc pl-5 space-y-2 text-sm text-slate-300">
+            <li><strong class="text-white">Telegram:</strong> BotFather token with instant webhook registration.</li>
+            <li><strong class="text-white">Instagram &amp; WhatsApp:</strong> Official Meta Business OAuth flow.</li>
+            <li><strong class="text-white">Google Workspace:</strong> OAuth bindings for Gmail, Sheets, and Calendar.</li>
+          </ul>
+        `,
+        'self-hosting': `
+          <h1 class="text-2xl font-semibold tracking-tight text-white">n8n &amp; Local Ollama</h1>
+          <p class="text-sm text-slate-400 leading-relaxed">Pro and Agency plans route custom actions through n8n webhooks and support private inference via Ollama.</p>
+          <div class="p-4 rounded-xl bg-[#07090F] border border-white/10 font-mono text-xs text-indigo-300 space-y-1">
+            <p>OLLAMA_HOST=https://llm.internal.company</p>
+            <p>N8N_WEBHOOK_URL=https://flows.company/webhook/agent</p>
+          </div>
+        `,
+      };
+
+      // ============================================================
+      // 3. MULTI-PAGE ROUTER + SPRING SLIDING NAV PILL
+      // ============================================================
+      const pages = document.querySelectorAll('.page-view');
+      const navIndicator = document.getElementById('nav-indicator');
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+
+      const generatorForm = document.getElementById('generator-form');
+      const businessInput = document.getElementById('business-input');
+      const generateBtn = document.getElementById('generate-btn');
+      const thinkingLoader = document.getElementById('thinking-loader');
+      const thinkingBar = document.getElementById('thinking-bar');
+      const thinkingSubstep = document.getElementById('thinking-substep');
+      const agentCardsGrid = document.getElementById('agent-cards-grid');
+      const teamContextBadge = document.getElementById('team-context-badge');
+      const resetTeamBtn = document.getElementById('reset-team-btn');
+      const chatMessagesEl = document.getElementById('chat-messages');
+      const chatTypingEl = document.getElementById('chat-typing');
+      const replayChatBtn = document.getElementById('replay-chat-btn');
+      const toggleTranslationBtn = document.getElementById('toggle-translation-btn');
+      const translationBtnLabel = document.getElementById('translation-btn-label');
+      const templatesGrid = document.getElementById('templates-grid');
+      const templateFilters = document.getElementById('template-filters');
+      const billingMonthlyBtn = document.getElementById('billing-monthly');
+      const billingYearlyBtn = document.getElementById('billing-yearly');
+      const docsContent = document.getElementById('docs-content');
+      const onboardForm = document.getElementById('onboarding-form');
+      const onboardSuccess = document.getElementById('onboarding-success');
+      const onboardSummary = document.getElementById('onboarding-summary');
+      const onboardPlan = document.getElementById('onboard-plan');
+      const onboardBiz = document.getElementById('onboard-biz');
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+      }
+
+      function moveNavIndicator(route) {
+        const activeBtn = desktopNav.querySelector(`.nav-item[data-route="${route}"]`);
+        if (!activeBtn) {
+          navIndicator.style.opacity = '0';
+          return;
+        }
+        navIndicator.style.opacity = '1';
+        navIndicator.style.width = activeBtn.offsetWidth + 'px';
+        navIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      }
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconMenuOpen.classList.toggle('hidden', open);
+        iconMenuClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      let chatPlayedOnce = false;
+      function navigateTo(route, updateHash = true) {
+        const valid = ['product', 'demo', 'templates', 'pricing', 'docs', 'start'];
+        const target = valid.includes(route) ? route : 'product';
+
+        setMobileMenu(false);
+        pages.forEach((p) => p.classList.toggle('active', p.getAttribute('data-page') === target));
+
+        desktopNav.querySelectorAll('.nav-item').forEach((btn) => {
+          const active = btn.getAttribute('data-route') === target;
+          if (active) {
+            btn.setAttribute('aria-current', 'page');
+            btn.classList.add('text-white');
+            btn.classList.remove('text-slate-400');
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.classList.remove('text-white');
+            btn.classList.add('text-slate-400');
+          }
+        });
+
+        requestAnimationFrame(() => moveNavIndicator(target));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        if (updateHash) {
+          const nextHash = target === 'product' ? '#/' : `#/${target}`;
+          if (window.location.hash !== nextHash) history.replaceState(null, '', nextHash);
+        }
+
+        if (target === 'demo' && !chatPlayedOnce) {
+          chatPlayedOnce = true;
+          playChatDemo();
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        const current = document.querySelector('.page-view.active')?.getAttribute('data-page') || 'product';
+        moveNavIndicator(current);
+      });
+
+      document.addEventListener('click', (e) => {
+        const routeBtn = e.target.closest('[data-route]');
+        if (!routeBtn) return;
+        navigateTo(routeBtn.getAttribute('data-route'));
+      });
+
+      window.addEventListener('hashchange', () => {
+        const raw = window.location.hash.replace(/^#\/?/, '') || 'product';
+        navigateTo(raw, false);
+      });
+
+      mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+
+      // ============================================================
+      // 4. AGENT CARDS + 1.5s ORCHESTRATION SYNTHESIS
+      // ============================================================
+      function renderAgents(list, animate = false) {
+        agentCardsGrid.innerHTML = list
+          .map((a, idx) => `
+            <article class="surface-card surface-card-hover p-5 flex flex-col justify-between ${animate ? 'stagger-item' : ''}" ${animate ? `style="animation-delay:${idx * 70}ms"` : ''}>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-indigo-300">
+                    ${ICONS[a.icon] || ICONS.target}
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-teal-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400 pulse-dot"></span>
+                    Active
+                  </span>
+                </div>
+                <h3 class="text-sm font-semibold text-white">${a.name}</h3>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">${a.desc}</p>
+              </div>
+              <p class="mt-4 pt-3 border-t border-white/[0.07] font-mono text-[11px] text-slate-500">${a.channel}</p>
+            </article>
+          `)
+          .join('');
+      }
+      renderAgents(DEFAULT_AGENTS, false);
+
+      let genTimers = [];
+      function clearGenTimers() {
+        genTimers.forEach((t) => clearTimeout(t));
+        genTimers = [];
+      }
+
+      function matchBlueprint(raw) {
+        const q = raw.trim().toLowerCase();
+        for (const bp of BLUEPRINTS) {
+          if (bp.keywords.some((k) => q.includes(k))) return bp;
+        }
+        const label = raw.trim().slice(0, 36) + (raw.trim().length > 36 ? '…' : '');
+        return {
+          label: `${label} cluster`,
+          agents: [
+            { name: 'Lead Qualifier', icon: 'target', desc: `Qualifies inquiries for "${label}" and books calls.`, channel: 'Telegram · Instagram' },
+            { name: 'Support Desk', icon: 'headset', desc: 'Resolves common questions and routes tickets.', channel: 'WhatsApp · Gmail' },
+            { name: 'Documents', icon: 'fileText', desc: 'Prepares quotes and syncs client rows to Sheets.', channel: 'Sheets · Drive' },
+            { name: 'Content Writer', icon: 'penTool', desc: 'Drafts updates and customer emails.', channel: 'Instagram · Email' },
+          ],
+        };
+      }
+
+      function setTopologySpeed(fast) {
+        document.querySelectorAll('.topo-path').forEach((el) => {
+          el.classList.toggle('signal-line-fast', fast);
+          el.classList.toggle('signal-line', !fast);
+        });
+      }
+
+      function runGeneration(text) {
+        const cleaned = text.trim();
+        if (!cleaned) {
+          businessInput.focus();
+          showToast('Describe your business first.');
+          return;
+        }
+        clearGenTimers();
+        generateBtn.disabled = true;
+        setTopologySpeed(true);
+        agentCardsGrid.classList.add('hidden');
+        thinkingLoader.classList.remove('hidden');
+        thinkingBar.style.width = '24%';
+        thinkingSubstep.textContent = '[01] Parsing business topology…';
+
+        genTimers.push(setTimeout(() => {
+          thinkingBar.style.width = '68%';
+          thinkingSubstep.textContent = '[02] Allocating 4 isolated agent runtimes…';
+        }, 480));
+
+        genTimers.push(setTimeout(() => {
+          thinkingBar.style.width = '96%';
+          thinkingSubstep.textContent = '[03] Binding Telegram, Instagram & Gmail webhooks…';
+        }, 1020));
+
+        genTimers.push(setTimeout(() => {
+          const bp = matchBlueprint(cleaned);
+          thinkingLoader.classList.add('hidden');
+          agentCardsGrid.classList.remove('hidden');
+          teamContextBadge.textContent = bp.label;
+          resetTeamBtn.classList.remove('hidden');
+          renderAgents(bp.agents, true);
+          setTopologySpeed(false);
+          generateBtn.disabled = false;
+          thinkingBar.style.width = '0%';
+        }, 1500));
+      }
+
+      generatorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runGeneration(businessInput.value);
+      });
+
+      document.querySelectorAll('.prompt-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.getAttribute('data-prompt') || '';
+          businessInput.value = prompt;
+          runGeneration(prompt);
+        });
+      });
+
+      resetTeamBtn.addEventListener('click', () => {
+        clearGenTimers();
+        setTopologySpeed(false);
+        businessInput.value = '';
+        thinkingLoader.classList.add('hidden');
+        agentCardsGrid.classList.remove('hidden');
+        teamContextBadge.textContent = 'Default 4-agent cluster';
+        resetTeamBtn.classList.add('hidden');
+        renderAgents(DEFAULT_AGENTS, true);
+      });
+
+      // ============================================================
+      // 5. UZBEK LIVE CHAT
+      // ============================================================
+      let showSubtitles = false;
+      let chatTimers = [];
+
+      function appendBubble(msg) {
+        const row = document.createElement('div');
+        const isUser = msg.sender === 'user';
+        row.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'} chat-msg-enter`;
+
+        const booking = msg.booking
+          ? `<div class="mt-2 p-3 rounded-xl bg-teal-500/10 border border-teal-400/30 text-left w-full max-w-[250px]">
+               <p class="text-xs font-semibold text-teal-200">Consultation Booked</p>
+               <p class="text-[11px] text-slate-300 mt-0.5">IELTS Level Check · Tomorrow, 15:00</p>
+             </div>`
+          : '';
+
+        row.innerHTML = `
+          <div class="max-w-[85%] px-3.5 py-2.5 text-[13px] leading-relaxed rounded-2xl ${isUser ? 'bg-white text-void font-medium rounded-br-sm' : 'bg-white/[0.06] border border-white/10 text-slate-100 rounded-bl-sm'}">
+            <p>${msg.text}</p>
+            <p class="chat-subtitle mt-1.5 pt-1.5 border-t ${isUser ? 'border-black/15 text-slate-700' : 'border-white/10 text-slate-400'} text-[11px] ${showSubtitles ? '' : 'hidden'}">${msg.en}</p>
+          </div>
+          ${booking}
+          <span class="mt-1 px-1 font-mono text-[10px] text-slate-500">${msg.time}</span>
+        `;
+        chatMessagesEl.appendChild(row);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function playChatDemo() {
+        chatTimers.forEach((t) => clearTimeout(t));
+        chatTimers = [];
+        chatMessagesEl.innerHTML = '';
+        chatTypingEl.classList.add('hidden');
+
+        let t = 240;
+        CHAT_SCRIPT.forEach((msg) => {
+          if (msg.sender === 'agent') {
+            chatTimers.push(setTimeout(() => {
+              chatTypingEl.classList.remove('hidden');
+              chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            }, t));
+            t += 850;
+            chatTimers.push(setTimeout(() => {
+              chatTypingEl.classList.add('hidden');
+              appendBubble(msg);
+            }, t));
+            t += 600;
+          } else {
+            chatTimers.push(setTimeout(() => appendBubble(msg), t));
+            t += 550;
+          }
+        });
+      }
+
+      replayChatBtn.addEventListener('click', playChatDemo);
+      toggleTranslationBtn.addEventListener('click', () => {
+        showSubtitles = !showSubtitles;
+        toggleTranslationBtn.setAttribute('aria-pressed', String(showSubtitles));
+        translationBtnLabel.textContent = showSubtitles ? 'Hide English subtitles' : 'Show English subtitles';
+        chatMessagesEl.querySelectorAll('.chat-subtitle').forEach((el) => el.classList.toggle('hidden', !showSubtitles));
+      });
+
+      // ============================================================
+      // 6. TEMPLATES, PRICING, FAQ, DOCS, ONBOARDING
+      // ============================================================
+      function renderTemplates(cat) {
+        const items = cat === 'all' ? TEMPLATES : TEMPLATES.filter((t) => t.category === cat);
+        templatesGrid.innerHTML = items
+          .map((t, idx) => `
+            <article class="surface-card surface-card-hover p-6 flex flex-col justify-between stagger-item" style="animation-delay:${idx * 55}ms">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-teal-300">
+                    ${ICONS[t.icon] || ICONS.target}
+                  </div>
+                  <span class="font-mono text-[11px] text-slate-400">${t.category}</span>
+                </div>
+                <h2 class="text-base font-semibold text-white">${t.title}</h2>
+                <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">${t.desc}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${t.agents.map((a) => `<span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-[11px] text-slate-300">${a}</span>`).join('')}
+                </div>
+              </div>
+              <button type="button" data-use-template="${t.prompt}" class="use-template-btn mt-6 w-full py-2.5 text-xs btn-ghost">
+                Load blueprint
+              </button>
+            </article>
+          `)
+          .join('');
+      }
+      renderTemplates('all');
+
+      templateFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        const cat = btn.getAttribute('data-category');
+        templateFilters.querySelectorAll('.filter-chip').forEach((c) => {
+          const active = c === btn;
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active ? 'filter-chip px-3.5 py-1.5 text-xs btn-primary' : 'filter-chip px-3.5 py-1.5 text-xs btn-ghost';
+        });
+        renderTemplates(cat);
+      });
+
+      templatesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.use-template-btn');
+        if (!btn) return;
+        const prompt = btn.getAttribute('data-use-template') || '';
+        navigateTo('product');
+        businessInput.value = prompt;
+        setTimeout(() => runGeneration(prompt), 140);
+      });
+
+      function setBilling(yearly) {
+        billingMonthlyBtn.setAttribute('aria-pressed', String(!yearly));
+        billingYearlyBtn.setAttribute('aria-pressed', String(yearly));
+        billingMonthlyBtn.className = yearly
+          ? 'px-4 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white'
+          : 'px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-void';
+        billingYearlyBtn.className = yearly
+          ? 'px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-void'
+          : 'px-4 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white';
+        document.querySelectorAll('.billing-note').forEach((el, i) => {
+          el.textContent = i === 0 ? 'No card required' : yearly ? 'Billed annually' : 'Billed monthly';
+        });
+      }
+      billingMonthlyBtn.addEventListener('click', () => setBilling(false));
+      billingYearlyBtn.addEventListener('click', () => setBilling(true));
+
+      document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          onboardPlan.value = btn.getAttribute('data-select-plan');
+          onboardBiz.value = businessInput.value;
+          onboardForm.classList.remove('hidden');
+          onboardSuccess.classList.add('hidden');
+          navigateTo('start');
+        });
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+          const chev = trigger.querySelector('.faq-chevron');
+          const open = trigger.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('.faq-trigger').forEach((o) => {
+            if (o !== trigger) {
+              o.setAttribute('aria-expanded', 'false');
+              document.getElementById(o.getAttribute('aria-controls')).classList.remove('open');
+              o.querySelector('.faq-chevron').classList.remove('rotate-180');
+            }
+          });
+          trigger.setAttribute('aria-expanded', String(!open));
+          panel.classList.toggle('open', !open);
+          chev.classList.toggle('rotate-180', !open);
+        });
+      });
+
+      function renderDoc(key) {
+        docsContent.innerHTML = DOCS_DATA[key] || DOCS_DATA.quickstart;
+        document.querySelectorAll('.doc-tab').forEach((btn) => {
+          const active = btn.getAttribute('data-doc') === key;
+          btn.className = active
+            ? 'doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium bg-white/10 text-white border border-white/10 whitespace-nowrap'
+            : 'doc-tab text-left px-3.5 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white whitespace-nowrap';
+        });
+      }
+      renderDoc('quickstart');
+
+      document.getElementById('docs-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.doc-tab');
+        if (!btn) return;
+        renderDoc(btn.getAttribute('data-doc'));
+      });
+
+      onboardForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const plan = onboardPlan.value;
+        const biz = onboardBiz.value.trim();
+        onboardForm.classList.add('hidden');
+        onboardSummary.textContent = `${plan} cluster · "${biz}"`;
+        onboardSuccess.classList.remove('hidden');
+        showToast('Workspace queued.');
+      });
+
+      const initialHash = window.location.hash.replace(/^#\/?/, '') || 'product';
+      navigateTo(initialHash, false);
+      window.addEventListener('load', () => moveNavIndicator(initialHash));
+    })();
+  </script>
+</body>
+</html>

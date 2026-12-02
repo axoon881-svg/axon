@@ -63,7 +63,7 @@
   if (reduce) return;
 
   // headline: split into words that rise in
-  const h1 = document.querySelector(".stage h1, .hero h1");
+  const h1 = document.querySelector(".stage:not(.ix) h1, .hero h1");
   if (h1) {
     let i = 0;
     const walk = node => [...node.childNodes].forEach(n => {

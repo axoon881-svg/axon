@@ -1,0 +1,55 @@
+{% extends "app_base.html" %}
+{% block title %}{{ L.ui.review_h1 }} · {{ c.brand }}{% endblock %}
+{% macro pick(a, on) %}{% set at = atext(a.library_key or a.slug) %}
+<label class="card pick-card {{ 'is-rec' if a.recommended or a.why }}" data-search="{{ ((at.name or a.name) ~ ' ' ~ (at.role or a.role) ~ ' ' ~ a.name)|lower }}">
+  <div class="pick-top">
+    <span class="check"><input type="checkbox" name="agent" value="{{ a.slug }}" {{ 'checked' if on }}> <b>{{ at.name or a.name }}</b></span>
+    <span class="status">{{ L.status.get(a.schedule, a.schedule) }}</span>
+  </div>
+  <p>{{ at.role or a.role }}</p>
+  {% if a.why %}<p class="why"><span>{{ L.ui.why }}</span> {{ a.why }}</p>{% endif %}
+  {% if at.outputs or a.outputs %}<p class="small muted">{{ L.ui.produces }} {{ at.outputs or a.outputs }}</p>{% endif %}
+</label>
+{% endmacro %}
+{% block portal %}
+{% set u = L.ui %}
+<ol class="steps"><li class="done">{{ u.step_describe }}</li><li class="done">{{ u.step_questions }}</li><li class="current">{{ u.step_approve }}</li></ol>
+<h1 class="h-page">{{ u.review_h1 }}</h1>
+<p class="muted">{{ u.review_sub }}
+  {% if ent and ent.active and ent.plan.max_agents %}{{ u.room_left.format(plan=L.plans[ent.plan.key].name, n=ent.agents_left)|safe }}{% endif %}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/app/new/{{ slug }}/approve" class="form wide">
+  {% set top = (agents | selectattr('recommended') | list) + (agents | rejectattr('recommended') | selectattr('why') | list) %}
+  <div class="grid-2">
+    {% for a in top %}{{ pick(a, (a.slug in chosen) if chosen is defined else a.recommended) }}{% endfor %}
+  </div>
+  <button type="submit" class="btn btn-primary btn-lg">{{ u.approve_btn }}</button>
+
+  <div class="catalog-head">
+    <h2 class="h-sec">{{ u.catalog_more.format(n=agent_total) }}</h2>
+    <input type="search" class="catalog-search" placeholder="{{ u.catalog_search }}" aria-label="{{ u.catalog_search }}">
+  </div>
+  {% for cat_key, cat_label in cats.items() %}
+  {% set group = agents | rejectattr('recommended') | rejectattr('why') | selectattr('category', 'equalto', cat_key) | list %}
+  {% if group %}
+  <details class="cat-group">
+    <summary>{{ cat_label }} <span class="count-pill">{{ group|length }}</span></summary>
+    <div class="grid-2">{% for a in group %}{{ pick(a, chosen is defined and a.slug in chosen) }}{% endfor %}</div>
+  </details>
+  {% endif %}
+  {% endfor %}
+  <button type="submit" class="btn btn-primary btn-lg">{{ u.approve_btn }}</button>
+</form>
+<script>
+  // search across all sections; open the sections that have matches
+  const box = document.querySelector(".catalog-search");
+  box && box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    document.querySelectorAll(".cat-group").forEach(g => {
+      let hits = 0;
+      g.querySelectorAll(".pick-card").forEach(c => { const ok = !q || c.dataset.search.includes(q); c.hidden = !ok; hits += ok; });
+      g.hidden = q && !hits; g.open = !!q && hits > 0;
+    });
+  });
+</script>
+{% endblock %}

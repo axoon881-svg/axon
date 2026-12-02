@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ L.ui.signup_title }} · {{ c.brand }}{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+{% set u = L.ui %}
+<section class="wrap auth">
+  <div class="auth-card">
+    <h1 class="h-auth">{{ u.signup_title }}</h1>
+    <p class="muted">{% if chosen in ['starter', 'business', 'pro'] %}{{ u.signup_plan.format(plan=L.plans[chosen].name)|safe }}{% else %}{{ u.signup_trial }}{% endif %}</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/signup" class="form">
+      <input type="hidden" name="plan" value="{{ chosen }}">
+      <label>{{ u.f_your_name }}<input name="name" value="{{ form.name or '' }}" required autocomplete="name"></label>
+      <label>{{ u.f_company }}<input name="company" value="{{ form.company or '' }}" autocomplete="organization" placeholder="{{ u.optional }}"></label>
+      <label>{{ u.f_email }}<input name="email" type="email" value="{{ form.email or '' }}" required autocomplete="email"></label>
+      <label>{{ u.f_password }}<input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="{{ u.password_hint }}"></label>
+      <button type="submit" class="btn btn-primary btn-lg">{{ u.create_account }}</button>
+    </form>
+    <p class="muted small">{{ u.have_account }} <a class="link" href="/login">{{ u.log_in }}</a></p>
+  </div>
+</section>
+{% endblock %}

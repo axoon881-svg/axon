@@ -23,7 +23,7 @@
   {% endfor %}
 </div>
 
-<details class="own-way" {{ 'open' if form.name }}>
+<details class="own-way" {{ 'open' if form.name or form.description }}>
   <summary>{{ u.pack_or }}</summary>
   <form method="post" action="/app/new" class="form narrow" data-busy="{{ u.busy_questions }}">
     <label>{{ u.f_business_name }}<input name="name" value="{{ form.name or '' }}" required maxlength="80" placeholder="{{ u.f_business_name_ph }}"></label>

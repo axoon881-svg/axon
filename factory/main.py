@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from . import billing, db, designer, generator, intake, llm, runner
+from . import billing, db, designer, generator, intake, llm, network, runner, xray
 from .config import BUSINESSES_DIR, PROJECT_ROOT, get_settings
 
 DASHBOARD_DIR = PROJECT_ROOT / "dashboard"
@@ -85,6 +85,7 @@ def create_app(db_path: Path | None = None, files_root: Path | None = None, run_
                 LEFT JOIN runs r ON r.id = (SELECT MAX(id) FROM runs WHERE agent_id = a.id)
                 WHERE a.business_id = ? ORDER BY a.id""", (biz["id"],)).fetchall()
             runs = _recent_runs(conn, business_id=biz["id"], limit=20)
+            last_xray = xray.latest(conn, biz["id"])
         any_running = any(a["status"] in ("starting", "running", "stopping") for a in agents)
         details = {}
         for a in agents:
@@ -93,8 +94,72 @@ def create_app(db_path: Path | None = None, files_root: Path | None = None, run_
                 details[a["id"]] = {"tools": cfg.get("tools", []), "schedule": cfg.get("schedule", "manual")}
             except Exception:  # a broken agent.yaml must not break the page
                 details[a["id"]] = {"tools": [], "schedule": "manual"}
+        net = network.profile(slug, app.state.files_root)
         return page(request, "business.html", biz=biz, agents=agents, runs=runs, auto_refresh=any_running,
-                    details=details)
+                    details=details, xray=last_xray, xray_headline=_xray_headline(last_xray), net=net)
+
+    # ---------- Money X-Ray: what slow or missing replies cost, and the one-click fix ----------
+
+    @app.post("/business/{slug}/xray")
+    def xray_run(slug: str):
+        with _conn(app) as conn:
+            if conn.execute("SELECT 1 FROM businesses WHERE slug = ?", (slug,)).fetchone() is None:
+                raise HTTPException(404, "Business not found")
+            xray.run(conn, slug, app.state.files_root)
+        return RedirectResponse(f"/business/{slug}/xray", status_code=303)
+
+    @app.get("/business/{slug}/xray")
+    def xray_page(request: Request, slug: str, added: str = ""):
+        with _conn(app) as conn:
+            biz = conn.execute("SELECT * FROM businesses WHERE slug = ?", (slug,)).fetchone()
+            if biz is None:
+                raise HTTPException(404, "Business not found")
+            rep = xray.latest(conn, biz["id"])
+            team = {r["slug"] for r in conn.execute("SELECT slug FROM agents WHERE business_id = ?", (biz["id"],))}
+        fix = [f for f in (rep or {}).get("findings", []) if f["fix"] != "knowledge"]
+        return page(request, "xray.html", biz=biz, rep=rep, headline=_xray_headline(rep),
+                    can_fix=bool(fix) and "ai-operator" not in team, added=added)
+
+    @app.post("/business/{slug}/xray/fix")
+    def xray_fix(slug: str):
+        with _conn(app) as conn:
+            if conn.execute("SELECT 1 FROM businesses WHERE slug = ?", (slug,)).fetchone() is None:
+                raise HTTPException(404, "Business not found")
+            try:
+                added = xray.apply_fix(conn, slug, app.state.files_root)
+            except ValueError as e:
+                raise HTTPException(400, str(e))
+        return RedirectResponse(f"/business/{slug}/xray?added={quote(','.join(added))}", status_code=303)
+
+    # ---------- Axon Network: businesses send each other customers ----------
+
+    @app.get("/network")
+    def network_page(request: Request, error: str = ""):
+        with _conn(app) as conn:
+            mem = network.members(conn, app.state.files_root)
+            refs = network.referrals(conn)
+            bal = network.balances(conn)
+        return page(request, "network.html", members=mem, refs=refs, balances=bal, error=error)
+
+    @app.post("/network/scan/{slug}")
+    def network_scan(slug: str):
+        with _conn(app) as conn:
+            try:
+                network.scan(conn, slug, app.state.files_root)
+            except ValueError as e:
+                return RedirectResponse(f"/network?error={quote(str(e))}", status_code=303)
+        return RedirectResponse("/network", status_code=303)
+
+    @app.post("/network/referrals/{ref_id}/close")
+    async def network_close(request: Request, ref_id: int):
+        form = await _read_form(request)
+        try:
+            amount = None if form.get("outcome") == "lost" else float(form.get("amount", "0").replace(",", ".") or 0)
+            with _conn(app) as conn:
+                network.close(conn, ref_id, amount)
+        except ValueError as e:
+            return RedirectResponse(f"/network?error={quote(str(e))}", status_code=303)
+        return RedirectResponse("/network", status_code=303)
 
     @app.post("/agents/{agent_id}/start")
     def start_agent(agent_id: int):
@@ -288,6 +353,12 @@ def create_app(db_path: Path | None = None, files_root: Path | None = None, run_
         return page(request, "log.html", rows=rows)
 
     return app
+
+
+def _xray_headline(data: dict | None) -> str:
+    if not data:
+        return ""
+    return xray.headline(xray.Report(**{k: v for k, v in data.items() if k in xray.Report.__dataclass_fields__}))
 
 
 STALE_AFTER_MINUTES = 15

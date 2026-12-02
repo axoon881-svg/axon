@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ L.ui.catalog_h1.format(n=agent_total) }} · {{ c.brand }}{% endblock %}
+{% block content %}
+{% set u = L.ui %}
+<section class="hero wrap catalog-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>{{ u.catalog_h1.format(n=agent_total) }}</h1>
+  <p class="lead">{{ u.catalog_sub }}</p>
+  <div class="catalog-tools">
+    <input type="search" class="catalog-search" placeholder="{{ u.catalog_search }}" aria-label="{{ u.catalog_search }}" autofocus>
+    <div class="cat-cloud filters">
+      <button type="button" class="cat-chip on" data-cat="">{{ u.catalog_all }} <span>{{ agent_total }}</span></button>
+      {% for k, label in cats.items() %}<button type="button" class="cat-chip" data-cat="{{ k }}">{{ label }} <span>{{ (library | selectattr('category', 'equalto', k) | list) | length }}</span></button>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap catalog">
+  {% for k, label in cats.items() %}
+  <div class="cat-block" id="{{ k }}" data-cat="{{ k }}">
+    <h2 class="h-sec">{{ label }}</h2>
+    <div class="grid-3">
+      {% for a in library if a.category == k %}{% set at = atext(a.key) %}
+      <article class="card agent-tile" data-search="{{ ((at.name or a.name) ~ ' ' ~ (at.role or a.role) ~ ' ' ~ a.name)|lower }}">
+        <div class="pick-top"><h3>{{ at.name or a.name }}</h3>
+          {% if a.workflow in ['researcher', 'lead_finder', 'market_researcher'] %}<span class="status web">{{ u.web }}</span>{% endif %}</div>
+        <p>{{ at.role or a.role }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="cta catalog-cta">
+    <div><h2>{{ u.cta_h2 }}</h2><p class="sub">{{ u.cta_sub }}</p></div>
+    <a class="btn btn-primary btn-lg" href="/signup">{{ u.catalog_cta }}</a>
+  </div>
+</section>
+<script>
+  (() => {
+    const box = document.querySelector(".catalog-search"), chips = [...document.querySelectorAll(".filters .cat-chip")];
+    let cat = (location.hash || "").slice(1);
+    const apply = () => {
+      const q = box.value.trim().toLowerCase();
+      chips.forEach(c => c.classList.toggle("on", c.dataset.cat === cat));
+      document.querySelectorAll(".cat-block").forEach(b => {
+        let hits = 0;
+        b.querySelectorAll(".agent-tile").forEach(t => { const ok = !q || t.dataset.search.includes(q); t.hidden = !ok; hits += ok; });
+        b.hidden = (cat && b.dataset.cat !== cat) || !hits;
+      });
+    };
+    chips.forEach(c => c.addEventListener("click", () => { cat = c.dataset.cat; history.replaceState(null, "", cat ? "#" + cat : location.pathname); apply(); }));
+    box.addEventListener("input", apply);
+    if (cat && !chips.some(c => c.dataset.cat === cat)) cat = "";
+    apply();
+  })();
+</script>
+{% endblock %}

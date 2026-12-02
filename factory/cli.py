@@ -4,6 +4,8 @@
     python -m factory.cli nexora    # Nexora, pre-filled from the project brief
     python -m factory.cli template nexora   # ready-made Nexora team (no Claude call needed)
     python -m factory.cli generate nexora   # (re)generate the approved agents' files
+    python -m factory.cli xray nexora       # Money X-Ray: customers and money lost to slow/missing replies
+    python -m factory.cli network nexora    # Axon Network: find referrals for other members in its chats
 """
 from __future__ import annotations
 
@@ -120,6 +122,17 @@ def main(argv: list[str]) -> int:
     try:
         if cmd == "generate" and len(argv) > 2:
             return generate(db.connect(), argv[2])
+        if cmd == "xray" and len(argv) > 2:
+            from . import xray
+            rep, path = xray.run(db.connect(), argv[2])
+            print(xray.markdown(rep))
+            print(f"Saved {path}")
+            return 0
+        if cmd == "network" and len(argv) > 2:
+            from . import network
+            made = network.scan(db.connect(), argv[2])
+            print(f"{len(made)} new referral(s). Review them in the dashboard: Approvals and Network.")
+            return 0
         if cmd == "template" and len(argv) > 2:
             return run_template(argv[2])
         if cmd in ("new", "nexora"):

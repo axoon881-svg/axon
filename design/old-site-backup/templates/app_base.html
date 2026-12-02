@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body_class %}portal{% endblock %}
+{% block nav %}
+<nav class="nav-links nav-pill portal-nav">
+  <a href="/app" class="{{ 'active' if path == '/app' or path.startswith('/app/b/') }}">{{ L.ui.nav_my_businesses }}</a>
+  <a href="/app/new" class="{{ 'active' if path.startswith('/app/new') }}">{{ L.ui.nav_new_agents }}</a>
+  <a href="/app/billing" class="{{ 'active' if path.startswith('/app/billing') }}">{{ L.ui.nav_billing }}</a>
+  <a href="/agents">{{ L.ui.nav_catalog }}</a>
+</nav>
+{% endblock %}
+{% block content %}
+{% set u = L.ui %}
+<div class="wrap portal-wrap">
+  {% if ent %}
+  <div class="plan-strip {{ 'warn' if not ent.active }}">
+    {% if ent.active %}{% set pn = L.plans[ent.plan.key].name %}
+      <span>{% if ent.plan.max_agents %}{{ u.strip_plan.format(plan=pn, agents=ent.agents, max_agents=ent.plan.max_agents, businesses=ent.businesses, max_businesses=ent.plan.max_businesses)|safe }}{% else %}{{ u.strip_plan_unlimited.format(plan=pn, agents=ent.agents, businesses=ent.businesses, max_businesses=ent.plan.max_businesses)|safe }}{% endif %}
+        {% if ent.status == 'trialing' %}{{ u.strip_trial_ends.format(date=ent.renews_at[:10]) }}{% endif %}</span>
+      <a class="link" href="/app/billing">{{ u.upgrade if ent.plan.key in ['trial', 'starter'] else u.nav_billing }}</a>
+    {% else %}
+      <span>{% if ent.status == 'pending_payment' %}{{ u.strip_pending }}{% elif ent.status == 'past_due' %}{{ u.strip_overdue }}{% else %}{{ u.strip_ended }}{% endif %}
+        {{ u.strip_paused }}</span>
+      <a class="btn btn-primary btn-sm" href="/app/billing">{{ u.go_billing }}</a>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% block portal %}{% endblock %}
+</div>
+{% endblock %}

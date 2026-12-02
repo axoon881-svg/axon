@@ -237,9 +237,9 @@ def create_site(db_path: Path | None = None, files_root: Path | None = None, run
         return page(request, "app_home.html", businesses=my_businesses(c, cid), pending=pending)
 
     @app.get("/app/new")
-    def app_new(request: Request):
+    def app_new(request: Request, need: str = ""):
         require_client(request)
-        return page(request, "app_new.html", form={}, error=None)
+        return page(request, "app_new.html", form={"description": need.strip()[:300]} if need.strip() else {}, error=None)
 
     def new_business_problem(request: Request, c, cid: int, name: str, need_text: tuple = ()) -> str | None:
         """Why this client may not create/update a business with this name (None = allowed).
