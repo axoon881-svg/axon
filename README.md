@@ -55,6 +55,14 @@ python -m venv .venv
 
 All commands below use `.\.venv\Scripts\python.exe`; tables shorten it to `python`.
 
+**Quick start without commands:**
+
+- Double-click `start.bat`. It starts the website (8080) and the dashboard (8000) and opens the website.
+  The first run also makes `.venv` and installs packages.
+- Or in VS Code: open the folder, go to Run and Debug (Ctrl+Shift+D), pick **Website (8080)**,
+  **Dashboard (8000)** or **Website + Dashboard**, and press F5. The browser opens by itself.
+  On a new computer, run the task **Setup (venv + requirements)** first (Terminal > Run Task).
+
 ### 2. Choose the model provider
 
 **Default: Ollama (free, runs on your laptop).** Install Ollama from https://ollama.com and pull a

@@ -1,0 +1,53 @@
+{
+  // F5 (or Run > Start Debugging) runs the chosen item and opens it in the browser.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Website (8080)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "factory.site_app",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "Uvicorn running on (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Dashboard (8000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "factory.main",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "envFile": "${workspaceFolder}/.env",
+      "justMyCode": true,
+      "serverReadyAction": {
+        "pattern": "Uvicorn running on (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q", "--deselect", "tests/test_llm.py::test_live_ollama_hello"],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Website + Dashboard",
+      "configurations": ["Website (8080)", "Dashboard (8000)"],
+      "stopAll": true
+    }
+  ]
+}

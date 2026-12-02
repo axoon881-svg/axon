@@ -1,0 +1,20 @@
+{
+  // Terminal > Run Task... (no debugger). "Setup" makes .venv and installs requirements on a new computer.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup (venv + requirements)",
+      "type": "shell",
+      "command": "if (-not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt; if (-not (Test-Path .env)) { Copy-Item .env.example .env }",
+      "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -q --deselect tests/test_llm.py::test_live_ollama_hello",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
