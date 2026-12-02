@@ -50,6 +50,21 @@
 <p class="empty">No agents yet. <a href="/new">Create the team</a>.</p>
 {% endif %}
 
+<h2>Money X-Ray</h2>
+<section class="xray-box">
+  {% if xray %}
+  <p class="xray-headline">{{ xray_headline }}</p>
+  <p class="muted small">Last checked {{ xray.created_at[:16].replace('T', ' ') }} · <a href="/business/{{ biz.slug }}/xray">See the full report</a></p>
+  {% else %}
+  <p>Find out how many customers this business loses because nobody answered, or answered too late.</p>
+  {% endif %}
+  <form method="post" action="/business/{{ biz.slug }}/xray" data-busy="Checking chats…"><button>{{ 'Check again' if xray else 'Run Money X-Ray' }}</button></form>
+</section>
+
+<h2>Axon Network</h2>
+<p class="muted">{% if net.join %}On the network. Offers: {{ net.offers|join(', ') }}{% if net.commission_pct %} · pays {{ net.commission_pct|round(1) }}% for a buyer{% endif %}. <a href="/network">Open the network</a>
+{% else %}Not on the network. Add a <code>network:</code> section to this business's business.yaml to send and receive customers.{% endif %}</p>
+
 <h2>Runs</h2>
 {% include "_runs.html" %}
 {% endblock %}

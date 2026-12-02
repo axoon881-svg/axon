@@ -188,6 +188,33 @@ CREATE TABLE IF NOT EXISTS pay_transactions (             -- Payme / Click trans
     UNIQUE (provider, ext_id)
 );
 
+CREATE TABLE IF NOT EXISTS xray_reports (                 -- Money X-Ray: customers/money lost to slow or missing replies
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    business_id    INTEGER NOT NULL REFERENCES businesses(id),
+    created_at     TEXT NOT NULL,
+    lost_customers REAL NOT NULL DEFAULT 0,
+    lost_money     REAL NOT NULL DEFAULT 0,
+    currency       TEXT NOT NULL DEFAULT 'USD',
+    data           TEXT NOT NULL                   -- JSON report
+);
+
+CREATE TABLE IF NOT EXISTS network_referrals (            -- Axon Network: one business's customer needs what another sells
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    from_business INTEGER NOT NULL REFERENCES businesses(id),   -- where the customer wrote
+    to_business   INTEGER NOT NULL REFERENCES businesses(id),   -- who sells what the customer needs
+    need          TEXT NOT NULL,                   -- the matched offer keyword
+    excerpt       TEXT NOT NULL DEFAULT '',        -- what the customer wrote (no contact details)
+    source_key    TEXT NOT NULL,                   -- message identity, so a message is suggested only once
+    commission_pct REAL NOT NULL DEFAULT 0,
+    approval_id   INTEGER REFERENCES approvals(id),
+    status        TEXT NOT NULL DEFAULT 'suggested',   -- suggested | converted | lost
+    sale_amount   REAL NOT NULL DEFAULT 0,
+    commission    REAL NOT NULL DEFAULT 0,
+    created_at    TEXT NOT NULL,
+    closed_at     TEXT,
+    UNIQUE (from_business, to_business, source_key)
+);
+
 CREATE TABLE IF NOT EXISTS action_log (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     ts          TEXT NOT NULL,

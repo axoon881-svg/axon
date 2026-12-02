@@ -26,5 +26,8 @@
 - [ ] Pick one niche and one channel for the first 100 customers; measure cost per customer
 - [ ] Open numbers: local salaries, competitor prices, conversion, churn (`/founder-competitors`, `/founder-cfo`)
 
+## Customer insight
+Owners' pains, fears, desires and own words: see [`board/customers.md`](board/customers.md).
+
 ## The strongest version the board can see
 Not "an AI team for every business" but **"verified leads and first messages, in Russian, Uzbek and Turkish, for Central Asian businesses that sell B2B — drafts you approve, data that stays yours."** Start with one hero agent (Lead Finder + Outreach Writer), one niche reachable through Nexora's network, a small founding cohort at a locked price with a hands-on guarantee, and add SMM and the operator once the first job reliably delights. This is narrower than the pitch, on purpose.

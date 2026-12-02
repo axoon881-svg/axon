@@ -1,0 +1,36 @@
+{% extends "app_base.html" %}
+{% block title %}{{ L.ui.nav_new_agents }} · {{ c.brand }}{% endblock %}
+{% block portal %}
+{% set u = L.ui %}
+<h1 class="h-page">{{ u.packs_h1 }}</h1>
+<p class="muted">{{ u.packs_sub }}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="packs">
+  {% for p in packs %}
+  <details class="pack card" {{ 'open' if open_pack == p.key }}>
+    <summary>
+      <span class="pack-ico pk-{{ p.key }}" aria-hidden="true">{{ pack_icons[p.key]|safe }}</span>
+      <span class="pack-txt"><b>{{ p.name }}</b><span>{{ p.blurb }}</span></span>
+      <span class="pack-n">{{ u.pack_agents.format(n=p.agents|length) }}</span>
+    </summary>
+    <form method="post" action="/app/new/pack" class="pack-form" data-busy="{{ u.pack_busy }}">
+      <input type="hidden" name="pack" value="{{ p.key }}">
+      <label>{{ u.f_business_name }}<input name="name" required maxlength="80" placeholder="{{ u.f_business_name_ph }}"></label>
+      <label>{{ u.pack_city }}<input name="city" maxlength="60" placeholder="{{ u.pack_city_ph }}"></label>
+      <button type="submit" class="btn btn-primary">{{ u.pack_btn }}</button>
+    </form>
+  </details>
+  {% endfor %}
+</div>
+
+<details class="own-way" {{ 'open' if form.name }}>
+  <summary>{{ u.pack_or }}</summary>
+  <form method="post" action="/app/new" class="form narrow" data-busy="{{ u.busy_questions }}">
+    <label>{{ u.f_business_name }}<input name="name" value="{{ form.name or '' }}" required maxlength="80" placeholder="{{ u.f_business_name_ph }}"></label>
+    <label>{{ u.f_description }}<textarea name="description" rows="3" required placeholder="{{ u.f_description_ph }}">{{ form.description or '' }}</textarea></label>
+    <label>{{ u.f_request }}<textarea name="request" rows="4" required placeholder="{{ u.f_request_ph }}">{{ form.request or '' }}</textarea></label>
+    <button type="submit" class="btn btn-primary btn-lg">{{ u.next }}</button>
+    <p class="busy-note muted small" hidden>{{ u.busy_note }}</p>
+  </form>
+</details>
+{% endblock %}

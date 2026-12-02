@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Money X-Ray · {{ biz.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Businesses</a> / <a href="/business/{{ biz.slug }}">{{ biz.name }}</a> / Money X-Ray</p>
+<h1>Money X-Ray</h1>
+<p class="muted">Counted from your real customer chats: your Telegram bot, chat exports in
+  <code>businesses/{{ biz.slug }}/xray/</code> and the inbox folder. Nothing was sent to anyone.</p>
+
+{% if added %}<p class="xray-box">Done: <strong>{{ added.replace(',', ', ') }}</strong> was added to the team. <a href="/business/{{ biz.slug }}">Start it on the business page</a>.</p>{% endif %}
+
+{% if not rep %}
+<p class="empty">No X-Ray yet.</p>
+<form method="post" action="/business/{{ biz.slug }}/xray" data-busy="Checking chats…"><button>Run Money X-Ray</button></form>
+{% else %}{% set s = rep.settings %}
+<section class="xray-hero {{ 'ok' if not rep.findings }}">
+  <p class="xray-headline">{{ headline }}</p>
+  {% if rep.findings %}
+  <ul class="findings">{% for f in rep.findings %}<li>{{ f.text }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if can_fix %}
+  <form method="post" action="/business/{{ biz.slug }}/xray/fix" data-busy="Building the agent…">
+    <button>Stop this: add an AI Operator</button>
+    <span class="muted small">It drafts a reply to every customer within a minute, day and night. You approve each reply.</span>
+  </form>
+  {% endif %}
+</section>
+
+{% if rep.inquiries %}
+<div class="stats">
+  <div class="stat"><div class="num">{{ rep.inquiries }}</div><div class="label">conversations</div></div>
+  <div class="stat"><div class="num">{{ rep.leads }}</div><div class="label">interested customers</div></div>
+  <div class="stat {{ 'attention' if rep.unanswered_leads }}"><div class="num">{{ rep.unanswered_leads }}</div><div class="label">never answered</div></div>
+  <div class="stat {{ 'attention' if rep.slow_leads }}"><div class="num">{{ rep.slow_leads }}</div><div class="label">answered after {{ s.slow_minutes }} min</div></div>
+  <div class="stat"><div class="num">{{ rep.median_delay_min if rep.median_delay_min is not none else '–' }}</div><div class="label">typical reply, minutes</div></div>
+</div>
+
+{% if rep.examples %}
+<h2>Customers nobody answered</h2>
+{% for e in rep.examples %}<blockquote class="lost"><span class="muted small">{{ e.when }} · {{ e.where }}</span><br>{{ e.text }}</blockquote>{% endfor %}
+{% endif %}
+
+<h2>How the estimate is calculated</h2>
+<p class="muted">(never answered {{ rep.unanswered_leads }} + late {{ rep.slow_leads }} × 0.5) × {{ s.conversion }} who usually buy
+  = <strong>{{ rep.lost_customers }}</strong> customers × average order {{ s.average_order|int }} {{ s.currency }}
+  = <strong>{{ rep.lost_money|int }} {{ s.currency }}</strong>.
+  Set <code>average_order</code>, <code>conversion</code>, <code>work_hours</code> and <code>utc_offset</code> under
+  <code>xray:</code> in business.yaml to match your numbers.</p>
+{% endif %}
+<form method="post" action="/business/{{ biz.slug }}/xray" data-busy="Checking chats…"><button class="secondary">Check again</button></form>
+{% endif %}
+{% endblock %}

@@ -143,3 +143,19 @@ article.draft pre.body { white-space: pre-wrap; font-family: inherit; background
 .inline-form button { padding: .3rem .8rem; font-size: .85rem; }
 .add-bill { margin: 0 0 .8rem; }
 .add-bill input[name=vendor] { min-width: 220px; }
+
+/* Money X-Ray and Axon Network */
+.xray-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow); }
+.xray-box p { margin: 0 0 .6rem; }
+.xray-headline { font-size: 1.15rem; font-weight: 700; }
+.xray-hero { background: var(--panel); border: 1px solid var(--warn); border-radius: var(--radius); padding: 1.3rem 1.4rem; box-shadow: var(--shadow); }
+.xray-hero.ok { border-color: var(--ok); }
+.xray-hero .xray-headline { font-size: 1.35rem; margin: 0 0 .8rem; }
+.findings { padding-left: 1.2rem; }
+.findings li { margin: .3rem 0; }
+blockquote.lost { margin: .4rem 0; padding: .4rem .8rem; border-left: 3px solid var(--warn); background: var(--warn-bg); border-radius: 6px; }
+.inline-form { display: flex; gap: .4rem; align-items: center; margin: 0; }
+.inline-form input { width: 7rem; }
+.status.suggested { background: var(--warn-bg); color: var(--warn); }
+.status.converted { background: var(--ok-bg); color: var(--ok); }
+.status.lost { background: var(--bad-bg); color: var(--bad); }

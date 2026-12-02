@@ -1,0 +1,14 @@
+{# Monthly price of a plan in $, so'm and tenge; motion.js / the switch swaps the shown currency. #}
+{% macro price(key) -%}
+{%- set usd = '$' ~ (plans[key].price|int) -%}
+{%- set uzs = (c.prices.UZS[key]|thousands) ~ ' ' ~ L.ui.cur_UZS -%}
+{%- set kzt = (c.prices.KZT[key]|thousands) ~ ' ' ~ L.ui.cur_KZT -%}
+{%- set cur = c.prices.default.get(lang, 'USD') -%}
+<b class="price-v" data-usd="{{ usd }}" data-uzs="{{ uzs }}" data-kzt="{{ kzt }}">{{ usd if cur == 'USD' else (uzs if cur == 'UZS' else kzt) }}</b>
+{%- endmacro %}
+{% macro switch() -%}
+{%- set cur = c.prices.default.get(lang, 'USD') -%}
+<div class="cur-switch" role="group" aria-label="{{ L.ui.currency }}" data-default="{{ cur|lower }}">
+  {% for code, label in [('uzs', 'UZS'), ('kzt', 'KZT'), ('usd', 'USD')] %}<button type="button" data-cur="{{ code }}" class="{{ 'on' if code == cur|lower }}">{{ label }}</button>{% endfor %}
+</div>
+{%- endmacro %}

@@ -1,0 +1,114 @@
+{% extends "app_base.html" %}
+{% block title %}{{ b.name }} · {{ c.brand }}{% endblock %}
+{% block portal %}
+{% set u = L.ui %}
+<p class="crumbs"><a href="/app">{{ u.nav_my_businesses }}</a> / {{ b.name }}</p>
+<div class="page-head">
+  <div><h1 class="h-page">{{ b.name }}</h1><p class="muted">{{ b.description }}</p></div>
+  <a class="btn btn-secondary" href="/app/new">{{ u.add_agents }}</a>
+</div>
+
+{% set pk = request.query_params.get('pack', '') %}
+{% if pk %}{% set got, total = (pk.split('-') + ['0', '0'])[:2] %}
+<p class="notice ok">{{ u.pack_done.format(n=got) }}{% if got|int < total|int %} {{ u.pack_limited.format(n=got, m=total) }} <a class="link" href="/app/billing">{{ u.upgrade }}</a>{% endif %}</p>
+{% endif %}
+<h2 class="h-sec">{{ u.agents_h }}</h2>
+<div class="grid-2">
+  {% for a in agents %}{% set at = atext(a.slug) %}
+  <article class="card agent-card">
+    <div class="pick-top"><h3>{{ at.name or a.name }}</h3><span class="status {{ 'ok' if a.status == 'running' }}">{{ L.status.get(a.status, a.status) }}</span></div>
+    <p>{{ at.role or a.role }}</p>
+    {% if a.run_id %}<p class="small last">{{ u.last_run }} <span class="status {{ 'ok' if a.run_status == 'done' }}">{{ L.status.get(a.run_status, a.run_status) }}</span>
+      {{ (a.run_summary or '').split('\n')[0][:120] }}</p>{% else %}<p class="small muted">{{ u.not_run }}</p>{% endif %}
+    {% set pi = plan_info.get(a.id, {}) %}
+    {% if pi.schedule in ['daily', 'weekly'] %}
+    <p class="small auto-line"><span class="auto-dot {{ 'on' if auto.autorun }}"></span>
+      {{ u.auto_daily if pi.schedule == 'daily' else u.auto_weekly }}{% if auto.autorun %} · {{ u.auto_next }} {{ pi.next }}{% else %} · {{ u.auto_paused }}{% endif %}</p>
+    {% endif %}
+    <div class="actions">
+      {% if a.status == 'stopped' %}
+        <form method="post" action="/app/agents/{{ a.id }}/start"><button class="btn btn-primary btn-sm">{{ u.run_now }}</button></form>
+      {% elif a.status == 'running' %}
+        <form method="post" action="/app/agents/{{ a.id }}/stop"><button class="btn btn-secondary btn-sm">{{ u.stop }}</button></form>
+        <span class="muted small">{{ u.working }}</span>
+      {% else %}<span class="muted small">{{ L.status.get(a.status, a.status) }}…</span>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <p class="muted">{{ u.no_agents }} <a class="link" href="/app/new">{{ u.add_some }}</a>.</p>
+  {% endfor %}
+</div>
+
+<h2 class="h-sec" id="automation">{{ u.auto_h }}</h2>
+{% if auto_msg == 'ok' %}<p class="notice ok">{{ u.auto_saved }}</p>{% endif %}
+<form method="post" action="/app/b/{{ b.slug }}/automation" class="card auto-card">
+  <label class="switch-row"><input type="checkbox" name="autorun" value="1" {{ 'checked' if auto.autorun }}>
+    <span><b>{{ u.auto_run_t }}</b><span class="muted small">{{ u.auto_run_d }}</span></span></label>
+  <label class="switch-row"><input type="checkbox" name="report" value="1" {{ 'checked' if auto.report }}>
+    <span><b>{{ u.auto_rep_t }}</b><span class="muted small">{% if tg and tg.owner_chat_id %}{{ u.auto_rep_d }}{% else %}{{ u.auto_rep_need_tg }}{% endif %}</span></span></label>
+  <button class="btn btn-primary btn-sm">{{ u.auto_save }}</button>
+</form>
+
+<h2 class="h-sec" id="knowledge">{{ u.kn_h }} {% if kn.prices or kn.faq or kn.contacts or kn.rules %}<span class="status ok">{{ u.kn_filled }}</span>{% else %}<span class="status">{{ u.kn_empty }}</span>{% endif %}</h2>
+<p class="muted small">{{ u.kn_sub }}</p>
+{% if kn_msg == 'ok' %}<p class="notice ok">{{ u.kn_saved }}</p>{% elif kn_msg in ['type', 'big'] %}<p class="error">{{ u.kn_bad_file }}</p>{% endif %}
+<form method="post" action="/app/b/{{ b.slug }}/knowledge" enctype="multipart/form-data" class="card kn-form">
+  <div class="kn-grid">
+    {% for f in ['prices', 'faq', 'contacts', 'rules'] %}
+    <label>{{ u['kn_' ~ f] }}<textarea name="{{ f }}" rows="{{ 7 if f in ['prices', 'faq'] else 4 }}" maxlength="8000" placeholder="{{ u['kn_' ~ f ~ '_ph'] }}">{{ kn[f] }}</textarea></label>
+    {% endfor %}
+  </div>
+  <div class="kn-upload">
+    <label class="kn-file">{{ u.kn_file }} <input type="file" name="file" accept=".txt,.csv,.xlsx,.md"></label>
+    <select name="file_to" aria-label="{{ u.kn_file_to }}">{% for f in ['prices', 'faq', 'contacts', 'rules'] %}<option value="{{ f }}">→ {{ u['kn_' ~ f] }}</option>{% endfor %}</select>
+    <button class="btn btn-primary">{{ u.kn_save }}</button>
+  </div>
+</form>
+
+<h2 class="h-sec" id="telegram">{{ u.tg_h }}</h2>
+<div class="card tg-card">
+  {% if tg %}
+    <p><span class="status ok">{{ u.tg_on }}</span> <b>@{{ tg.username }}</b></p>
+    {% if tg.owner_chat_id %}
+      <p class="muted small">{{ u.tg_owner_ok }}</p>
+      <p class="small">{{ u.tg_stats.format(p=tg_stats.get('pending', 0), s=tg_stats.get('sent', 0)) }}</p>
+    {% else %}
+      <p>{{ u.tg_link }}</p>
+      <a class="btn btn-primary" href="https://t.me/{{ tg.username }}?start={{ tg.link_code }}" target="_blank" rel="noopener">{{ u.tg_open }} →</a>
+      <p class="small muted">{{ u.tg_code }} <code class="tg-code">{{ tg.link_code }}</code></p>
+    {% endif %}
+    <form method="post" action="/app/b/{{ b.slug }}/telegram/disconnect" style="margin-top:12px"><button class="btn btn-tertiary btn-sm">{{ u.tg_disconnect }}</button></form>
+  {% else %}
+    <p class="muted">{{ u.tg_sub }}</p>
+    {% if tg_error %}<p class="error">{{ u.tg_bad_token }}</p>{% endif %}
+    <form method="post" action="/app/b/{{ b.slug }}/telegram" class="tg-form">
+      <input name="token" required autocomplete="off" spellcheck="false" placeholder="{{ u.tg_token_ph }}" aria-label="{{ u.tg_token }}">
+      <button class="btn btn-primary">{{ u.tg_connect }}</button>
+    </form>
+    <p class="small muted">{{ u.tg_how }}</p>
+  {% endif %}
+</div>
+
+<h2 class="h-sec" id="drafts">{{ u.drafts_h }} {% if drafts %}<span class="count">{{ drafts|length }}</span>{% endif %}</h2>
+<p class="muted small">{{ u.drafts_hint }}</p>
+{% for d in drafts %}{% set p = d.payload|fromjson %}
+<article class="card draft">
+  <div class="pick-top"><span><b>{{ u.to }}</b> {{ p.to }} · <b>{{ p.subject }}</b></span><span class="status">{{ p.language }}</span></div>
+  <pre class="body">{{ p.body }}</pre>
+  <div class="actions">
+    <form method="post" action="/app/drafts/{{ d.id }}/approve"><button class="btn btn-primary btn-sm">{{ u.approve }}</button></form>
+    <form method="post" action="/app/drafts/{{ d.id }}/reject"><button class="btn btn-secondary btn-sm">{{ u.reject }}</button></form>
+    {% if p.to and '@' in p.to %}<a class="btn btn-secondary btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to={{ p.to|urlencode }}&su={{ (p.subject or '')|urlencode }}&body={{ (p.body or '')|urlencode }}" target="_blank" rel="noopener">{{ u.open_gmail }}</a>{% endif %}
+    <button type="button" class="btn btn-tertiary btn-sm" data-copied="{{ u.copied }}" onclick="navigator.clipboard.writeText(this.closest('.draft').querySelector('.body').innerText); this.textContent=this.dataset.copied">{{ u.copy_text }}</button>
+    <span class="muted small">{{ u.by }}: {{ atext(d.agent_slug).name or d.agent_name }}</span>
+  </div>
+</article>
+{% else %}
+<p class="muted">{{ u.no_drafts }}</p>
+{% endfor %}
+
+<h2 class="h-sec">{{ u.files_h }}</h2>
+{% if files %}
+<div class="files">{% for f in files %}<a class="file" href="/app/files/{{ f.id }}"><span class="status">{{ f.kind }}</span> {{ f.path.replace('\\', '/').split('/')[-1] }}</a>{% endfor %}</div>
+{% else %}<p class="muted">{{ u.no_files }}</p>{% endif %}
+{% endblock %}

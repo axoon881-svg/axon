@@ -1,0 +1,18 @@
+{% extends "app_base.html" %}
+{% block title %}{{ L.ui.step_questions }} · {{ c.brand }}{% endblock %}
+{% block portal %}
+{% set u = L.ui %}
+<ol class="steps"><li class="done">{{ u.step_describe }}</li><li class="current">{{ u.step_questions }}</li><li>{{ u.step_approve }}</li></ol>
+<h1 class="h-page">{{ u.questions_h1.format(name=form.name) }}</h1>
+<p class="muted">{{ u.questions_sub }}</p>
+<form method="post" action="/app/new/design" class="form narrow" data-busy="{{ u.busy_choosing }}">
+  <input type="hidden" name="name" value="{{ form.name }}">
+  <input type="hidden" name="description" value="{{ form.description }}">
+  <input type="hidden" name="request" value="{{ form.request }}">
+  {% for q in questions %}
+  <label>{{ loop.index }}. {{ q }}<input type="hidden" name="question" value="{{ q }}"><input name="answer" placeholder="{{ u.your_answer }}"></label>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary btn-lg">{{ u.recommend_btn }}</button>
+  <p class="busy-note muted small" hidden>{{ u.busy_choosing }}</p>
+</form>
+{% endblock %}

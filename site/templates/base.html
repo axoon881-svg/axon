@@ -7,14 +7,19 @@
   <meta name="description" content="{{ L.meta_description }}">
   {% if auto_refresh %}<meta http-equiv="refresh" content="6">{% endif %}
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v={{ asset_v }}">
-  <meta name="theme-color" content="#010102">
+  <meta name="theme-color" content="#06070B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/static/style.css?v={{ asset_v }}">
   <link rel="stylesheet" href="/static/motion.css?v={{ asset_v }}">
   <link rel="stylesheet" href="/static/theme-h.css?v={{ asset_v }}">
+  <link rel="stylesheet" href="/static/theme-infra.css?v={{ asset_v }}">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
-<div class="frieze" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="atmosphere" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="mark brand" href="/" aria-label="{{ c.brand }}"><span class="orb" aria-hidden="true"></span><span class="wordmark">{{ c.brand|lower }}</span></a>
@@ -67,5 +72,6 @@
   }));
 </script>
 <script src="/static/motion.js?v={{ asset_v }}" defer></script>
+<script src="/static/infra.js?v={{ asset_v }}" defer></script>
 </body>
 </html>

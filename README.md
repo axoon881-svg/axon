@@ -166,6 +166,49 @@ The agent drafts a reply in the client's language (English, Russian, Turkish or 
 
 ---
 
+## Money X-Ray (how much slow replies cost)
+
+On a business page, click **Run Money X-Ray** (or `python -m factory.cli xray <business>`). It reads the
+business's real customer chats, with no model call:
+
+- its Telegram bot (customer messages and your Send/Skip taps),
+- chat exports you drop into `businesses\<name>\xray\`: Telegram Desktop (*Settings > Advanced > Export
+  Telegram data*, JSON) or Instagram (*Download your information > Messages*, JSON),
+- the `inbox\` folder.
+
+It counts interested customers (asked a price, an order, an address... in en/ru/uz/kaa/kk/tr), who never got an
+answer, who waited too long and who wrote outside working hours, and estimates the lost customers and money.
+The report shows the formula. **Stop this** adds an AI Operator to the team in one click.
+Set your numbers in `business.yaml`:
+
+```yaml
+xray:
+  average_order: 150000
+  currency: so'm
+  conversion: 0.25
+  work_hours: "09-21"
+  utc_offset: 5
+```
+
+## Axon Network (businesses send each other customers)
+
+When a customer asks one business for something another member sells ("I need a taxi to the airport"),
+a referral note goes to **Approvals** and the **Network** page. Customer contact details are hidden and
+nothing is sent: the owner asks the customer, then introduces them. Record **Sold** with the amount and the
+page keeps who owes whom commission. A business joins with:
+
+```yaml
+network:
+  join: true
+  offers: [taxi, transfer, такси, taksi]
+  commission_pct: 10
+  contact: "@ravshan_taxi"
+```
+
+Scan a business's chats from the Network page or with `python -m factory.cli network <business>`.
+
+---
+
 ## Owner dashboard (port 8000)
 
 ```powershell

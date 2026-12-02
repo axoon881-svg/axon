@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Axon Network · Agent Factory{% endblock %}
+{% block content %}
+<h1>Axon Network</h1>
+<p class="muted">Businesses on the network send each other customers. When a customer asks one business for something
+  another member sells, a referral note appears in <a href="/approvals">Approvals</a>. Nothing is sent automatically and
+  contact details are hidden: ask the customer first, then introduce them.</p>
+{% if error %}<p class="status failed">{{ error }}</p>{% endif %}
+
+<h2>Members</h2>
+{% if members %}
+<table>
+  <thead><tr><th>Business</th><th>Offers</th><th>Pays for a buyer</th><th></th></tr></thead>
+  <tbody>{% for m in members %}
+  <tr><td><a href="/business/{{ m.slug }}">{{ m.name }}</a></td><td>{{ m.offers|join(', ') }}</td>
+    <td>{{ m.commission_pct|round(1) }}%</td>
+    <td><form method="post" action="/network/scan/{{ m.slug }}"><button class="secondary">Find referrals in its chats</button></form></td></tr>
+  {% endfor %}</tbody>
+</table>
+{% else %}
+<p class="empty">No members yet. Add this to a business's <code>business.yaml</code>:</p>
+<pre class="body">network:
+  join: true
+  offers: [taxi, transfer, такси, taksi]
+  commission_pct: 10
+  contact: "@your_telegram"</pre>
+{% endif %}
+
+<h2>Referrals</h2>
+{% if refs %}
+<table>
+  <thead><tr><th>#</th><th>From</th><th>To</th><th>Need</th><th>Customer wrote</th><th>Status</th><th>Outcome</th></tr></thead>
+  <tbody>{% for r in refs %}
+  <tr><td>{{ r.id }}</td><td>{{ r.from_name }}</td><td>{{ r.to_name }}</td><td>{{ r.need }}</td>
+    <td class="summary">{{ r.excerpt }}</td>
+    <td><span class="status {{ r.status }}">{{ r.status }}</span>{% if r.approval_status %}<div class="muted small">note: {{ r.approval_status }}</div>{% endif %}</td>
+    <td>{% if r.status == 'suggested' %}
+      <form class="inline-form" method="post" action="/network/referrals/{{ r.id }}/close">
+        <input name="amount" placeholder="sale amount"><button name="outcome" value="sold">Sold</button>
+        <button class="secondary" name="outcome" value="lost">No sale</button></form>
+      {% elif r.status == 'converted' %}{{ r.sale_amount|int }} · commission {{ r.commission|round(2) }} ({{ r.commission_pct|round(1) }}%){% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table>
+{% else %}<p class="empty">No referrals yet.</p>{% endif %}
+
+{% if balances %}
+<h2>Who owes whom</h2>
+<table>
+  <thead><tr><th>Business</th><th>Customers sent</th><th>Customers received</th><th>Commission earned</th><th>Commission owed</th></tr></thead>
+  <tbody>{% for b in balances %}
+  <tr><td>{{ b.name }}</td><td>{{ b.sent }}</td><td>{{ b.received }}</td><td>{{ b.earned|round(2) }}</td><td>{{ b.owes|round(2) }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+<p class="muted small">Commissions are settled between the businesses themselves; the factory only keeps the record.</p>
+{% endif %}
+{% endblock %}
