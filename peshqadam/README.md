@@ -4,6 +4,8 @@ Kim ko'p to'lasa, o'sha birinchi turadi. An Uzbek pay-to-rank board in the spiri
 shops, Telegram channels, bloggers and services pay in so'm through Click or Payme, and the board
 is ordered by the total each listing has received.
 
+![Desktop](screenshots/desk.png)
+
 ## Run locally
 
 ```bash
