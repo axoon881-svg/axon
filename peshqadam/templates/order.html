@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma: {{ o.title }}{% endblock %}
+{% block main %}
+<section class="order" id="order" data-token="{{ o.token }}" data-status="{{ o.status }}">
+  {% if o.status == "paid" %}
+    <span class="crown big" aria-hidden="true">♛</span>
+    <h1>{{ o.title }} hozir {{ o.rank }}-o'rinda.</h1>
+    <p class="lead">To'lov qabul qilindi: {{ o.amount|som }} so'm. Jami: {{ o.total|som }} so'm.</p>
+    {% set share = o.title ~ " Peshqadam reytingida " ~ o.rank ~ "-o'rinda. Kim o'zib keta oladi?" %}
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener"
+         href="https://t.me/share/url?url={{ site_url|urlencode }}&text={{ share|urlencode }}">Telegram'da ulashish</a>
+      <button class="btn btn-ghost" data-copy="{{ share }} {{ site_url }}">Matnni nusxalash</button>
+      <a class="btn btn-ghost" href="/">Reytingga qaytish</a>
+    </div>
+    <p class="fine">Instagram stories uchun: matnni nusxalang va reyting skrinshotiga qo'shing.</p>
+  {% elif o.status == "pending" %}
+    <h1>To'lov kutilmoqda</h1>
+    <p class="lead">{{ o.title }}: {{ o.amount|som }} so'm. To'lov o'tishi bilan bu sahifa o'zi yangilanadi.</p>
+    <div class="pay-buttons">
+      {% for p in o.pay %}<a class="btn pay-{{ p.provider }}" href="{{ p.url }}">{{ {"click": "Click orqali to'lash", "payme": "Payme orqali to'lash", "dev": "Test to'lov"}[p.provider] }}</a>{% endfor %}
+    </div>
+    {% if not o.pay %}<p class="error">To'lov tizimlari hali ulanmagan. Keyinroq urinib ko'ring.</p>{% endif %}
+  {% else %}
+    <h1>Buyurtma bekor qilindi</h1>
+    <p class="lead">To'lov o'tmadi, puldan hech narsa yechilmadi. Yangi buyurtma bering.</p>
+    <a class="btn" href="/">Reytingga qaytish</a>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/order.js" defer></script>{% endblock %}

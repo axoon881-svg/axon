@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% set first = snap.listings[0] if snap.listings else none %}
+{% block main %}
+<section class="hero">
+  <div class="peshtoq" id="peshtoq" aria-live="polite">
+    <svg class="peshtoq-frame" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="girih" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="#1E8C8A"/>
+          <path d="M20 4 L24 16 L36 20 L24 24 L20 36 L16 24 L4 20 L16 16 Z" fill="#F1E8D6" opacity=".9"/>
+          <path d="M20 11 L22.5 17.5 L29 20 L22.5 22.5 L20 29 L17.5 22.5 L11 20 L17.5 17.5 Z" fill="#142A5C"/>
+          <path d="M0 0 L6 0 L0 6 Z M40 0 L34 0 L40 6 Z M0 40 L6 40 L0 34 Z M40 40 L34 40 L40 34 Z" fill="#C9A24B"/>
+        </pattern>
+      </defs>
+      <path fill-rule="evenodd" fill="url(#girih)"
+        d="M0 0 H400 V520 H0 Z M60 520 V230 C60 140 140 92 200 50 C260 92 340 140 340 230 V520 Z"/>
+      <path fill="none" stroke="#C9A24B" stroke-width="3" d="M60 520 V230 C60 140 140 92 200 50 C260 92 340 140 340 230 V520"/>
+      <rect x="1.5" y="1.5" width="397" height="517" fill="none" stroke="#C9A24B" stroke-width="3"/>
+    </svg>
+    <div class="peshtoq-inner" id="first-slot">
+      {% if first %}
+        <span class="crown" aria-hidden="true">♛</span>
+        <p class="first-label">Hozirgi peshqadam</p>
+        <a class="first-title" href="/go/{{ first.id }}" target="_blank" rel="nofollow sponsored noopener">{{ first.title }}</a>
+        {% if first.tagline %}<p class="first-tagline">{{ first.tagline }}</p>{% endif %}
+        <p class="first-total">{{ first.total|som }} <small>so'm</small></p>
+        <p class="first-host">{{ first.host }}</p>
+      {% else %}
+        <span class="crown" aria-hidden="true">♛</span>
+        <p class="first-label">Bu joy bo'sh</p>
+        <p class="first-title">Siz bo'lishingiz mumkin</p>
+        <p class="first-tagline">{{ min_first|som }} so'mdan</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="pitch">
+    <h1>Kim ko'p to'lasa, o'sha birinchi turadi.</h1>
+    <p class="lead" id="lead">
+      {% if first %}Birinchi o'rinda hozir <b>{{ first.title }}</b>. Uni joyidan siljitish uchun <b class="gold">{{ snap.to_first|som }} so'm</b> yetarli.
+      {% else %}Ro'yxat hali bo'sh. Kim birinchi to'lasa, uning nomi shu peshtoqda turadi.{% endif %}
+    </p>
+    <div class="actions">
+      <button class="btn" data-open="new" data-rank="1">Birinchi o'rinni olish</button>
+      <button class="btn btn-ghost" data-open="new">Boshqa o'ringa qo'shilish</button>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>Jami to'landi</dt><dd>{{ snap.stats.paid|som }} so'm</dd></div>
+      <div><dt>Ro'yxatda</dt><dd>{{ snap.stats.listings }} ta</dd></div>
+      <div><dt>Tashriflar</dt><dd>{{ snap.stats.visits|som }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feed" aria-label="So'nggi to'lovlar">
+  <ul id="feed">
+    {% for e in snap.feed %}
+      <li><b>{{ e.title }}</b> {{ e.amount|som }} so'm to'ladi{% if e.rank_after %} va {{ e.rank_after }}-o'ringa chiqdi{% endif %}</li>
+    {% else %}
+      <li>Hali to'lov yo'q. Birinchisi siz bo'ling.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="board" id="qoshilish">
+  <div class="board-head">
+    <h2>Reyting</h2>
+    <p>Har bir to'lov ro'yxatning jamg'armasiga qo'shiladi. Kimdandir o'tish uchun undan kamida {{ step|som }} so'm ko'p bo'lishi kerak.</p>
+  </div>
+  <ol class="rows" id="rows">
+    {% for l in snap.listings %}{% if not loop.first %}
+    <li class="row">
+      <span class="rank">{{ l.rank }}</span>
+      <div class="who">
+        <a href="/go/{{ l.id }}" target="_blank" rel="nofollow sponsored noopener">{{ l.title }}</a>
+        <span class="tag">{{ l.tagline }}</span>
+      </div>
+      <span class="cat">{{ l.category_name }}</span>
+      <span class="sum">{{ l.total|som }} so'm</span>
+      <button class="btn btn-line" data-open="new" data-rank="{{ l.rank }}">Shu o'rinni olish</button>
+    </li>
+    {% endif %}{% endfor %}
+  </ol>
+  <p class="rows-empty" id="rows-empty" {% if snap.listings|length > 1 %}hidden{% endif %}>
+    Ikkinchi o'rindan pastda hali hech kim yo'q. Joy bo'sh: {{ min_first|som }} so'mdan.
+  </p>
+</section>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+  <form method="dialog" class="modal-close"><button aria-label="Yopish">×</button></form>
+  <h2 id="modal-title">O'rin olish</h2>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="new" aria-selected="true">Yangi ro'yxat</button>
+    <button type="button" role="tab" data-tab="topup" aria-selected="false">Mavjudini ko'tarish</button>
+  </div>
+  <form id="order-form" novalidate>
+    <div class="only-new">
+      <label>Nomi<input name="title" maxlength="40" placeholder="Masalan: Chorsu Non" required></label>
+      <label>Havola<input name="url" placeholder="instagram.com/dokonim yoki t.me/kanalim" required></label>
+      <label>Qisqa tavsif <span class="opt">ixtiyoriy</span><input name="tagline" maxlength="90" placeholder="Samarqand noni, Toshkent bo'ylab yetkazib beramiz"></label>
+      <div class="two">
+        <label>Toifa
+          <select name="category">{% for k, v in categories.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+        </label>
+        <label>Telegram yoki Instagram <span class="opt">ixtiyoriy</span><input name="handle" placeholder="@nomingiz"></label>
+      </div>
+    </div>
+    <div class="only-topup" hidden>
+      <label>Qaysi ro'yxat<select name="listing_id"></select></label>
+    </div>
+    <div class="two">
+      <label>Qaysi o'rin<select name="rank"></select></label>
+      <label>Summa, so'm<input name="amount" inputmode="numeric" required></label>
+    </div>
+    <p class="hint" id="amount-hint"></p>
+    <p class="error" id="form-error" role="alert" hidden></p>
+    <p class="fine">To'langan pul qaytarilmaydi. Boshqalar to'lagan sari o'rningiz o'zgarishi mumkin. <a href="/qoidalar" target="_blank">Qoidalar</a></p>
+    <button class="btn wide" type="submit">To'lovga o'tish</button>
+  </form>
+  <div id="pay-step" hidden>
+    <p class="lead">Buyurtma tayyor: <b id="pay-sum"></b>. To'lov usulini tanlang.</p>
+    <div class="pay-buttons" id="pay-buttons"></div>
+    <p class="fine">To'lovdan keyin sizni natija sahifasiga qaytaramiz.</p>
+  </div>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>window.PQ = {{ {"min_first": min_first, "min_topup": min_topup, "step": step, "board": snap}|tojson }};</script>
+<script src="/static/app.js" defer></script>
+{% endblock %}

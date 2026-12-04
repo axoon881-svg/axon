@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Admin: Peshqadam{% endblock %}
+{% block nav_cta %}{% endblock %}
+{% block main %}
+<section class="admin">
+  <h1>Boshqaruv</h1>
+  <p class="lead">Jami to'landi: {{ stats.paid|som }} so'm. Tashriflar: {{ stats.visits|som }}. Kutilayotgan buyurtmalar: {{ stats.pending }}.
+    To'lov tizimlari: {{ providers|join(", ") if providers else "ulanmagan" }}.</p>
+  <h2>Ro'yxatlar</h2>
+  <table>
+    <thead><tr><th>#</th><th>Nomi va havola</th><th>Jami</th><th>Bosishlar</th><th>Holat</th><th></th></tr></thead>
+    <tbody>
+    {% for l in listings %}
+      <tr class="{{ l.status }}">
+        <td>{{ l.id }}</td>
+        <td>
+          <form method="post" action="/admin/listings/{{ l.id }}" class="edit">
+            <input name="title" value="{{ l.title }}" maxlength="40" aria-label="Nomi">
+            <input name="tagline" value="{{ l.tagline }}" maxlength="90" aria-label="Tavsif">
+            <input name="url" value="{{ l.url }}" aria-label="Havola">
+            <button name="action" value="edit">Saqlash</button>
+          </form>
+          {% if l.handle %}<small>@{{ l.handle }}</small>{% endif %}
+        </td>
+        <td>{{ l.total|som }}</td>
+        <td>{{ l.clicks }}</td>
+        <td>{{ "ko'rinadi" if l.status == "live" else "yashirilgan" }}</td>
+        <td>
+          <form method="post" action="/admin/listings/{{ l.id }}">
+            {% if l.status == "live" %}<button name="action" value="hide">Yashirish</button>
+            {% else %}<button name="action" value="show">Ko'rsatish</button>{% endif %}
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <h2>So'nggi buyurtmalar</h2>
+  <table>
+    <thead><tr><th>#</th><th>Ro'yxat</th><th>Turi</th><th>Summa</th><th>Holat</th><th>Tizim</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr><td>{{ o.id }}</td><td>{{ o.title }}</td><td>{{ "yangi" if o.kind == "new" else "ko'tarish" }}</td>
+        <td>{{ o.amount|som }}</td><td>{{ {"pending": "kutilmoqda", "paid": "to'langan", "cancelled": "bekor"}[o.status] }}</td>
+        <td>{{ o.provider or "" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

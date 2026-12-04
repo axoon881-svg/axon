@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Qoidalar: Peshqadam{% endblock %}
+{% block main %}
+<article class="rules">
+  <h1>Qoidalar</h1>
+  <p class="lead">Peshqadam oddiy: kim ko'p to'lasa, o'sha yuqorida turadi. Quyidagi qoidalar o'zgarmaydi. Agar o'zgartirsak, oldindan e'lon qilamiz va avvalgi to'lovlarga ta'sir qilmaydi.</p>
+  <h2>O'rin qanday belgilanadi</h2>
+  <ul>
+    <li>Har bir ro'yxatga qilingan barcha to'lovlar qo'shilib boradi. O'rin shu jami summa bo'yicha belgilanadi.</li>
+    <li>Yangi ro'yxat uchun eng kam to'lov {{ min_first|som }} so'm, keyingi har bir to'lov {{ min_topup|som }} so'mdan.</li>
+    <li>Summalar {{ step|som }} so'mga karrali bo'ladi. Kimdandir o'tish uchun jami summangiz undan kamida {{ step|som }} so'm ko'p bo'lishi kerak.</li>
+    <li>Summalar teng bo'lsa, birinchi to'lagan yuqorida turadi.</li>
+    <li>Istalgan odam istalgan ro'yxatni ko'tarishi mumkin, masalan do'stingiz sizga sovg'a qilishi mumkin.</li>
+  </ul>
+  <h2>Pul qaytariladimi</h2>
+  <p>Yo'q. To'lov o'tgan zahoti ro'yxat reytingga tushadi, ya'ni xizmat ko'rsatilgan bo'ladi. Boshqalar sizdan ko'p to'lasa, o'rningiz pastga tushadi, bu pul qaytarishga asos emas.</p>
+  <h2>Nima qabul qilinmaydi</h2>
+  <ul>
+    <li>Qimor, bukmeker, kazino va stavkalar.</li>
+    <li>Kattalar uchun kontent, eskort, giyohvand moddalar.</li>
+    <li>Siyosiy, diniy targ'ibot va nafratga undovchi ro'yxatlar.</li>
+    <li>Firibgarlik, soxta hujjatlar, akkaunt buzish xizmatlari.</li>
+    <li>Boshqa birovning nomi yoki brendi ostida ro'yxat.</li>
+  </ul>
+  <p>Bunday ro'yxatni yashiramiz. Bu holatda to'lov bo'yicha alohida, qo'lda qaror qilamiz va siz bilan bog'lanamiz.</p>
+  <h2>Kim xizmat ko'rsatadi</h2>
+  <p>Xizmatni O'zbekiston Respublikasida ro'yxatdan o'tgan MChJ ko'rsatadi. To'lovlar Click va Payme orqali qabul qilinadi, karta ma'lumotlaringiz bizga kelmaydi. Savollar uchun Telegram kanalimizga yozing.</p>
+</article>
+{% endblock %}

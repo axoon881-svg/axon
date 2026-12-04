@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Peshqadam: kim ko'p to'lasa, o'sha birinchi{% endblock %}</title>
+<meta name="description" content="O'zbekistonning ochiq reytingi. Do'koningiz, kanalingiz yoki xizmatingizni qo'shing. Kim ko'p to'lasa, o'sha birinchi turadi.">
+<meta property="og:title" content="Peshqadam: kim ko'p to'lasa, o'sha birinchi">
+<meta property="og:description" content="Birinchi o'rinni egallang va hamma sizni ko'rsin.">
+<meta name="theme-color" content="#142A5C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="28" height="28">Peshqadam</a>
+  <nav>
+    <a href="/qoidalar">Qoidalar</a>
+    {% block nav_cta %}<a class="btn btn-small" href="/#qoshilish">Ro'yxatga qo'shilish</a>{% endblock %}
+  </nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+<footer class="foot">
+  <p>Peshqadam. To'lovlar Click va Payme orqali qabul qilinadi. <a href="/qoidalar">Qoidalar va oferta</a></p>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
